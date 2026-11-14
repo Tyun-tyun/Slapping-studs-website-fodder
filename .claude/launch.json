@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:\\Users\\tyunk\\AppData\\Local\\Temp\\claude\\dfd09ab094310eec\\d20b9a8d-407e-4716-9000-63f78b61e387\\scratchpad\\serve.js",
+        "C:\\Users\\tyunk\\Desktop\\Slapping studs website fodder\\slapping-studs",
+        "5173"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "backup",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:\\Users\\tyunk\\AppData\\Local\\Temp\\claude\\dfd09ab094310eec\\d20b9a8d-407e-4716-9000-63f78b61e387\\scratchpad\\serve.js",
+        "C:\\Users\\tyunk\\Desktop\\Slapping studs website fodder\\slapping-studs-backup-2026-10-30",
+        "5174"
+      ],
+      "port": 5174
+    }
+  ]
+}
