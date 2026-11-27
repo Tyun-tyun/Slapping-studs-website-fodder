@@ -27,8 +27,8 @@ body[data-page="home"] header:not(.collapsed):not(.navopen)::before{opacity:0}
 .bar{position:relative;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 
 .badge{display:flex;align-items:center;gap:12px;text-decoration:none;z-index:2}
-.mark{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid var(--bone);display:grid;place-items:center;background:var(--ink)}
-.mark svg{width:24px;height:24px}
+.mark{width:44px;height:48px;flex:0 0 44px;display:grid;place-items:center}
+.mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1px rgba(237,234,225,.55))}
 .wordmark{line-height:1}
 .wordmark .n{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;text-transform:uppercase;font-size:21px;letter-spacing:0;display:block}
 .wordmark .s{font-family:var(--disp);font-size:13px;font-weight:500;letter-spacing:0;color:var(--gold);display:block;margin-top:3px}
@@ -109,7 +109,7 @@ main{display:block;position:relative;z-index:2}
 
 /* ---------------- footer ----------------------------------- */
 .sitefoot{background:#08090A;padding-block:56px 34px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:34px}
+.fgrid{/* a Bootstrap .row, see grid.css */}
 .fcol h5{font-family:var(--mono);font-size:15px;letter-spacing:0;color:var(--gold);margin:0 0 12px;font-weight:600}
 .fcol a{display:block;font-size:16px;color:rgba(237,234,225,.8);text-decoration:none;padding:5px 0;cursor:pointer}
 .fcol a:hover{color:var(--gold)}
@@ -124,7 +124,6 @@ main{display:block;position:relative;z-index:2}
   .chapnav,.adnav{position:static;flex-direction:row;flex-wrap:wrap}
   .chapnav a,.adnav button{border-left:0;white-space:nowrap;padding:9px 14px 9px 0}
   .rail{position:static}
-  .fgrid{grid-template-columns:1fr 1fr}
   /* The nav folds into a panel under the bar, every sub-page
      listed under its section - no hover on a phone. */
   .navtoggle{display:inline-flex}
@@ -145,7 +144,7 @@ main{display:block;position:relative;z-index:2}
   .wordmark .s{display:none}
   .wordmark .n{font-size:17px}
   .badge{gap:9px}
-  .mark{width:34px;height:34px;flex-basis:34px}
+  .mark{width:36px;height:40px;flex-basis:36px}
   .hactions .chip:not(.chip-join){display:none}
   .chip,.navtoggle{padding:8px 12px;font-size:14px}
 }

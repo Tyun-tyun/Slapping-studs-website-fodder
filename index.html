@@ -20,6 +20,7 @@
      because it is the one that decides how a section is sized. -->
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/grid.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/paper.css">
@@ -42,16 +43,7 @@
 <header id="hdr">
   <div class="bar">
     <a class="badge" href="index.html">
-      <span class="mark">
-        <!-- Placeholder mark. Replace with the real club badge:
-             assets/logo.svg, kept as SVG so it stays sharp. -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#EDEAE1" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 4c1.6 1.2 2.4 2.9 2.6 4.6.9-.6 2-.7 3-.3l2.6 1.1"/>
-          <path d="M6.6 8.6c-.6 1.9-.4 3.9.6 5.6l1.6 2.7"/>
-          <path d="M12.2 9.4l5.4 2.3c1.3.6 2 2 1.7 3.4l-.7 3.3"/>
-          <path d="M8.8 16.9l-1.3 3.2M19.4 18.4l1.1 2"/>
-        </svg>
-      </span>
+      <span class="mark"><img src="assets/logo.svg" alt="" width="44" height="49" decoding="async"></span>
       <span class="wordmark"><span class="n">Slapping Studs</span><span class="s">EST. 1982 · ENSCHEDE</span></span>
     </a>
 
@@ -113,7 +105,7 @@
         <h2 class="disp d3" data-ed="home.newsh">News</h2>
         <a class="tlink" href="news.html">All news</a>
       </div>
-      <div class="frontfeed" id="frontfeed"></div>
+      <div class="frontfeed row row-cols-1 row-cols-md-2 row-cols-lg-3 gx-4 gy-4" id="frontfeed"></div>
       <button class="addtile" data-add="news">+ Add news post</button>
     </div>
   </div>
@@ -184,23 +176,23 @@
         </div>
               </div>
 
-      <div class="joingrid2 even">
-        <div>
+      <div class="joingrid2 even row gx-4 gx-lg-5 gy-4">
+        <div class="col-lg-7">
           <div id="joinform">
             <form id="joinformel" class="bigform" method="post" action="#">
-              <div class="fpair">
-                <div><label for="j-name">Your name</label><input id="j-name" name="name" type="text" autocomplete="name" required></div>
-                <div><label for="j-email">E-mail</label><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@student.utwente.nl" required></div>
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="j-name">Your name</label><input id="j-name" name="name" type="text" autocomplete="name" required></div>
+                <div class="col-sm-6"><label for="j-email">E-mail</label><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@student.utwente.nl" required></div>
               </div>
-              <div class="fpair">
-                <div><label for="j-study">Are you a student?</label>
+              <div class="row g-3">
+                <div class="col-sm-6"><label for="j-study">Are you a student?</label>
                   <select id="j-study" name="study">
                     <option>UT student</option>
                     <option>Saxion student</option>
                     <option>Student elsewhere</option>
                     <option>Not a student</option>
                   </select></div>
-                <div><label for="j-exp">Hockey and skating experience</label>
+                <div class="col-sm-6"><label for="j-exp">Hockey and skating experience</label>
                   <select id="j-exp" name="experience">
                     <option>Never played, cannot skate</option>
                     <option>Can skate, never played hockey</option>
@@ -231,7 +223,7 @@
              rather than beside them. It carries no fixed height —
              it takes whatever the text below it does not, which is
              what keeps this card level with the form. -->
-        <aside class="visitcard">
+        <div class="col-lg-5"><aside class="visitcard">
           <!-- The rink itself (Wikimedia Commons, CC BY-SA - credited
                on the picture). A back end can still swap this slot
                for a map embed; Directions below opens the map. -->
@@ -246,7 +238,7 @@
             <p class="visitmail" data-ed="home.ask">Rather ask a person first? <a href="mailto:bestuur@slappingstuds.nl">bestuur@slappingstuds.nl</a></p>
             <p class="credit">Rink photo: Tubantia, <a href="https://commons.wikimedia.org/wiki/File:IJsbaan_Twente.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
           </div>
-        </aside>
+        </aside></div>
       </div>
     </div>
   </div>
@@ -261,14 +253,14 @@
      own breathing room, and never a screen more. -->
   <footer class="sitefoot">
     <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol">
+      <div class="fgrid row g-4">
+        <div class="fcol col-12 col-lg-3">
           <div class="wordmark"><span class="n">Slapping Studs</span><span class="s">SIJHV &middot; EST. 1982 &middot; ENSCHEDE</span></div>
           <p class="body" data-ed="ft.b">The oldest student ice hockey association in the Netherlands, affiliated with the University of Twente.</p>
         </div>
-        <div class="fcol"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
-        <div class="fcol"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
-        <div class="fcol"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
       </div>
       <div class="fbot">
         <span>Design proposal &middot; 2026 &middot; not the live site</span>
@@ -292,6 +284,7 @@
 <script src="js/auth.js"></script>
 <script src="js/routes.js"></script>
 <script src="js/core.js"></script>
+<script src="js/live-games.js"></script>
 <script src="js/avatar.js"></script>
 <script src="js/deck.js"></script>
 <script src="js/views.js"></script>

@@ -123,14 +123,14 @@
   /* Home front page: the newest story leads, the next three stand
      under it as a row, BBC-style: picture, headline, a line of
      text, then when and what kind. Drafts stay admin-only. */
-  function storyHTML(n){
-    return '<article class="fs" data-item>'+
+  function storyHTML(n,i){
+    return '<div class="col'+(i===0 ? ' col-md-12 col-lg-12' : '')+'"><article class="fs'+(i===0 ? ' fs--lead' : '')+'" data-item>'+
       ph("news:"+n.id, "", n.title)+
       '<h3 class="fs__h"><a href="'+esc(S.postUrl(n.id))+'">'+esc(n.title)+'</a></h3>'+
       '<p class="fs__ex">'+esc(n.excerpt)+'</p>'+
       '<div class="fs__meta">'+esc(n.date)+' <i></i> '+esc(n.tag)+
         (n.status==="draft"?'<span class="draftpill">Draft</span>':'')+'</div>'+
-      tools("news",n.id)+'</article>';
+      tools("news",n.id)+'</article></div>';
   }
   S.renderNews = function(){
     if($("#frontfeed")){
@@ -391,16 +391,16 @@
       return '<section class="posgroup">'+
         '<div class="poshead"><h3>'+esc(g.label)+'</h3>'+
         '<span class="poscount">'+group.length+(f==="All"?"":" · "+esc(f))+'</span></div>'+
-        '<div class="roster">'+group.map(function(p){ return playerCard(p); }).join("")+'</div></section>';
+        '<div class="roster row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 gx-2 gx-md-3 gy-4">'+group.map(function(p){ return '<div class="col">'+playerCard(p)+'</div>'; }).join("")+'</div></section>';
     }).join("") ||
       '<div class="gatemsg"><p>No players in this squad yet.</p></div>';
 
     /* staff sit under the roster, never inside a position group */
     $("#staffgrid").innerHTML = C().staff.map(function(m){
-      return '<div class="pl pl--av staff" data-item>'+
+      return '<div class="col"><div class="pl pl--av staff" data-item>'+
         avatarSlot("staff:"+m.id, m, {staff:true})+
         '<div class="plb"><div class="pn">'+esc(m.name)+'</div>'+
-        '<div class="pp">'+esc(m.role)+'</div></div>'+tools("staff",m.id)+'</div>';
+        '<div class="pp">'+esc(m.role)+'</div></div>'+tools("staff",m.id)+'</div></div>';
     }).join("");
 
     $("#coachpanel").innerHTML = S.can("roster.edit") ?
@@ -412,119 +412,8 @@
   };
 
   /* ---------------- scoring (stats.html) -------------------
-     Its own page under Team now. Scoring is illustrative: the
-     club does not publish per-player statistics, so the table
-     shows the SHAPE with numbers generated from each player id
-     (stable between renders) and says so underneath.
-
-     Filterable by squad — the same team filter players.html
-     uses, its own state key so the two pages never fight over
-     which squad is selected. "All" pools every skater (everyone
-     but goaltenders, who don't score) across all four squads. */
-  S.renderScoring = function(){
-    if(!$("#scoring")) return;                 // only on stats.html
-    var f = S.state.statFilter;
-    var sortKey = S.state.statSort || "pts";
-    var showAll = !!S.state.statAll;
-    var TOP = 15;                              // rows shown before "show all"
-    var teams = ["All","Studs 1","Studs 2","Stallions","Cadets"];
-
-    if($("#statfilters")) $("#statfilters").innerHTML = teams.map(function(t){
-      return '<button class="filt'+(t===f?" on":"")+'" data-sfilt="'+esc(t)+'">'+esc(t)+
-        '<i>'+(t==="All"? C().players.length
-                        : C().players.filter(function(p){return p.team===t;}).length)+'</i></button>';
-    }).join("");
-
-    var scorers = C().players.filter(function(p){
-      return p.pos !== "Goaltender" && (f === "All" || p.team === f);
-    }).map(function(p){
-      var seed = 0; for(var i=0;i<p.id.length;i++) seed += p.id.charCodeAt(i);
-      var gp = 12 + (seed % 4);
-      var g  = p.pos === "Forward" ? (seed % 15) + 2 : (seed % 5);
-      var a  = (seed % 11) + 1;
-      return {p:p, gp:gp, g:g, a:a, pts:g+a, pim:(seed % 9)*2};
-    });
-
-    /* Points is the default order and the tie-breaker for every
-       other column: sort by the chosen stat, then by points, then
-       by goals, so two equal rows never swap between renders. */
-    function by(k){
-      return function(x,y){
-        return (y[k]-x[k]) || (y.pts-x.pts) || (y.g-x.g) || x.p.name.localeCompare(y.p.name);
-      };
-    }
-    var ranked = scorers.slice().sort(by("pts"));   // rank = points order, always
-    var rankOf = {}; ranked.forEach(function(r,i){ rankOf[r.p.id] = i+1; });
-    var rows = scorers.slice().sort(by(sortKey));
-    var max = ranked.length ? Math.max(1, ranked[0].pts) : 1;
-
-    /* --- leaders: the three numbers a scoring page exists for --- */
-    function leaderCard(label, k){
-      var top = scorers.slice().sort(by(k)).slice(0,3);
-      if(!top.length) return "";
-      var l = top[0];
-      /* the figure leads, and the line beside it says what it counts:
-         "27 / Name / most points · Studs 1 · #12" - no label above */
-      return '<div class="leader">'+
-        '<div class="leader__top">'+
-          '<span class="leader__n">'+l[k]+'</span>'+
-          '<span class="leader__who"><b>'+esc(l.p.name)+'</b>'+
-            '<span>Most '+esc(label.toLowerCase())+' &middot; '+esc(l.p.team)+' &middot; #'+(String(l.p.no)==="0"?"&mdash;":esc(l.p.no))+'</span></span>'+
-        '</div>'+
-        '<ol class="leader__next">'+top.slice(1).map(function(r,i){
-          return '<li><span class="ln">'+(i+2)+'</span><span class="lnm">'+esc(r.p.name)+'</span><span class="lv">'+r[k]+'</span></li>';
-        }).join("")+'</ol>'+
-      '</div>';
-    }
-    if($("#leaders")) $("#leaders").innerHTML =
-      leaderCard("Points","pts")+leaderCard("Goals","g")+leaderCard("Assists","a");
-
-    /* --- the table head: click a stat to sort by it --- */
-    var head = [
-      {k:"rk",  t:"Rk",     cls:"prk"},
-      {k:"no",  t:"#",      cls:"pno"},
-      {k:"name",t:"Player", cls:""},
-      {k:"pos", t:"Pos",    cls:"ppos"},
-      {k:"gp",  t:"GP",     cls:"pnum", sort:1},
-      {k:"g",   t:"G",      cls:"pnum", sort:1},
-      {k:"a",   t:"A",      cls:"pnum", sort:1},
-      {k:"pts", t:"Pts",    cls:"ppts", sort:1},
-      {k:"pim", t:"PIM",    cls:"pnum", sort:1}
-    ];
-    if($("#scorehead")) $("#scorehead").innerHTML = '<tr>'+head.map(function(h){
-      var on = h.sort && h.k === sortKey;
-      return '<th class="'+h.cls+(h.sort?' sortable':'')+(on?' on':'')+'"'+
-        (h.sort?' data-ssort="'+h.k+'" title="Sort by '+esc(h.t)+'"':'')+'>'+
-        esc(h.t)+(h.sort?'<i aria-hidden="true"></i>':'')+'</th>';
-    }).join("")+'</tr>';
-
-    var shown = showAll ? rows : rows.slice(0, TOP);
-    $("#scoring").innerHTML = shown.map(function(r){
-      var rk = rankOf[r.p.id];
-      var posK = r.p.pos.charAt(0);
-      return '<tr'+(rk<=3?' class="top3"':'')+'>'+
-        '<td class="prk">'+rk+'</td>'+
-        '<td class="pno">'+(String(r.p.no)==="0"?"&mdash;":esc(r.p.no))+'</td>'+
-        '<td class="pname">'+esc(r.p.name)+
-          (f==="All"?'<span class="psq">'+esc(r.p.team)+'</span>':'')+'</td>'+
-        '<td class="ppos"><span class="pospill pos-'+posK+'">'+posK+'</span></td>'+
-        '<td class="pnum">'+r.gp+'</td>'+
-        '<td class="pnum'+(sortKey==="g"?' sorted':'')+'">'+r.g+'</td>'+
-        '<td class="pnum'+(sortKey==="a"?' sorted':'')+'">'+r.a+'</td>'+
-        '<td class="ppts"><span class="ptsbar" style="--w:'+Math.round(r.pts/max*100)+'%"></span>'+r.pts+'</td>'+
-        '<td class="pnum'+(sortKey==="pim"?' sorted':'')+'">'+r.pim+'</td></tr>';
-    }).join("") || '<tr><td colspan="9" class="pname" style="padding:22px 0;color:var(--ink-m)">No skaters in this squad yet.</td></tr>';
-
-    if($("#scoremore")) $("#scoremore").innerHTML = rows.length > TOP ?
-      '<button class="sshow" data-sshow="1">'+
-        (showAll ? 'Show top '+TOP : 'Show all '+rows.length+' skaters')+
-      '</button>' : '';
-
-    if($("#scoremeta")) $("#scoremeta").innerHTML =
-      '<span>'+scorers.length+' skaters</span>'+
-      '<span>'+scorers.reduce(function(n,r){return n+r.g;},0)+' goals</span>'+
-      '<span>'+scorers.reduce(function(n,r){return n+r.a;},0)+' assists</span>';
-  };
+     Lives in js/stats.js now: the page is counted from the game
+     sheets, and that file defines S.renderScoring. */
 
   /* ---------------- standings -------------------------------
      One table per division, in the order the divisions first
@@ -539,6 +428,10 @@
     if(!host) return;                       // not the games page
 
     var rows = C().standings || [];
+    if(!rows.length){
+      host.innerHTML = '<p class="body">The division tables are kept by IJshockey Nederland; the club does not publish them, so none are shown here. Our own results are on the <a href="'+S.url("games")+'">games page</a>.</p>';
+      return;
+    }
     var divs = [];
     rows.forEach(function(r){ if(divs.indexOf(r.div) < 0) divs.push(r.div); });
 
@@ -1021,8 +914,10 @@
       if($("#gsummary")){
         var w = rows.filter(function(g){return g.outcome==="w";}).length;
         var l = rows.filter(function(g){return g.outcome==="l";}).length;
-        var ups = rows.filter(function(g){return !g.outcome;});
-        var played = rows.length - ups.length;
+        /* upcoming = no score yet and not cancelled; a result carries "3–2" */
+        var done = function(g){ return /ds*[–-]s*d/.test(g.result); };
+        var ups = rows.filter(function(g){ return !done(g) && g.outcome!=="x"; });
+        var played = rows.filter(done).length;
         /* the list runs newest first, so the next game is the last
            upcoming row */
         var nx = ups[ups.length-1];
@@ -1038,9 +933,9 @@
       $("#comps").innerHTML = C().comps.map(function(c){
         /* the first paragraph is the answer in one line, the rest is the detail */
         var ps = String(c.body||"").split(/\n{2,}/).filter(Boolean);
-        return '<div class="pcell'+(c.gold?' gold':'')+'" data-item><h3>'+esc(c.title)+'</h3>'+
+        return '<div class="col"><div class="pcell'+(c.gold?' gold':'')+'" data-item><h3>'+esc(c.title)+'</h3>'+
           '<div class="ptext">'+ps.map(function(p,i){ return '<p class="'+(i?'body':'body lead')+'">'+esc(p)+'</p>'; }).join("")+'</div>'+
-          tools("comps",c.id)+'</div>';
+          tools("comps",c.id)+'</div></div>';
       }).join("");
 
     /* competitions.html gold strip: where each of our squads stands,
@@ -1049,6 +944,20 @@
       var ord = function(n){ n = parseInt(n,10)||0;
         var s = ["th","st","nd","rd"], v = n%100;
         return n+(s[(v-20)%10]||s[v]||s[0]); };
+      /* no league tables are published: the strip shows each squad's
+         record this season, counted from the real results instead */
+      if(!(C().standings||[]).length){
+        var sq = ["Studs 1","Studs 2","Stallions","Cadets"];
+        $("#compstrip").innerHTML = sq.map(function(t){
+          var gs = (C().games||[]).filter(function(g){ return g.team===t && /\d\s*[–-]\s*\d/.test(g.result); });
+          if(!gs.length) return "";
+          var w = gs.filter(function(g){return g.outcome==="w";}).length,
+              l = gs.filter(function(g){return g.outcome==="l";}).length;
+          var d = gs.filter(function(g){return g.outcome==="d";}).length;
+          return statTile(t, w+"–"+l+(d ? "–"+d : ""), gs.length+" played this season");
+        }).join("");
+        return;
+      }
       var ours = (C().standings||[]).filter(function(r){ return r.us; });
       var size = function(div){ return (C().standings||[]).filter(function(r){ return r.div===div; }).length; };
       $("#compstrip").innerHTML = ours.map(function(r){
@@ -1252,7 +1161,7 @@
 
     body.innerHTML = rows.map(function(c){
       var n = Math.max(0, Math.min(3, parseInt(c.shots,10) || 0));
-      var place = (c.media === "side" || c.media === "wide") ? c.media : "row";
+      var place = (c.media === "side" || c.media === "wide") ? c.media : "trio";
 
       var media = "";
       if(n){
@@ -1274,7 +1183,7 @@
       var text  = lead + paras + quote;
 
       var inner = (place === "side" && media)
-        ? mark + h + '<div class="chapsplit"><div>'+text+'</div><div>'+media+'</div></div>'
+        ? mark + h + '<div class="chapsplit row align-items-start gx-4 gx-lg-5 gy-4"><div class="col-lg-9">'+text+'</div><div class="col-lg-3">'+media+'</div></div>'
         : mark + h + text + media;
 
       return '<section class="chapter" id="chap-'+esc(c.id)+'" '+
@@ -1351,11 +1260,11 @@
   S.renderBoard = function(){
     if(!$("#boardgrid")) return;
     $("#boardgrid").innerHTML = C().board.map(function(b){
-      return '<div class="bm" data-item>'+ph("board:"+b.id,"","Portrait")+
-        '<div class="bmb"><div class="bn">'+esc(b.name)+'</div>'+
-        '<div class="br">'+esc(b.role)+'</div>'+
-        '<a class="be" href="mailto:'+esc(b.email)+'">'+esc(b.email)+'</a>'+
-        '<a class="bw" href="#message" data-inbox="'+esc(String(b.email).split("@")[0])+'">Write to '+esc(String(b.name).split(" ")[0])+' &rarr;</a></div>'+tools("board",b.id)+'</div>';
+      return '<div class="bm" data-item><div class="bav">'+S.avatarSVG({id:b.id,name:b.name},{staff:true})+'</div>'+
+        '<div class="bmb"><div class="br">'+esc(b.role)+'</div>'+
+        '<div class="bn">'+esc(b.name)+'</div>'+
+        (b.why ? '<p class="bw">'+esc(b.why)+'</p>' : '')+
+        '<a class="be" href="mailto:'+esc(b.email)+'">'+esc(b.email)+'</a></div>'+tools("board",b.id)+'</div>';
     }).join("");
   };
 
@@ -1580,11 +1489,7 @@
          '<a href="'+pic("promo")+'">Promo &amp; off-ice <span class="gate m">'+(gallery?"Open":"Members")+'</span></a>'+
          '<a href="'+pic("coach")+'">Coach film <span class="gate c">Coach</span></a></div></div>';
 
-    h += '<div class="navitem hasmenu" data-nav="contact"><a href="'+u("contact")+'">Contact</a><div class="menu">'+
-         '<a href="'+u("contact","board")+'">The board</a>'+
-         '<a href="'+u("contact","message")+'">Send a message</a>'+
-         '<a href="'+u("contact","find")+'">Where to find us</a>'+
-         '<a href="'+u("join")+'">Join the Studs</a></div></div>';
+    h += '<div class="navitem" data-nav="contact"><a href="'+u("contact")+'">Contact</a></div>';
 
     if(admin) h += '<div class="navitem admin" data-nav="admin"><a href="'+u("admin")+'">Admin</a></div>';
 
@@ -1683,7 +1588,7 @@
     S.renderEvents();
     S.renderHomeCalendar();
     S.renderPlayers();
-    S.renderScoring();
+    if(S.renderScoring) S.renderScoring();   /* defined in js/stats.js, which only stats.html loads */
     S.renderGames();
     S.renderStandings();
     S.renderTraining();

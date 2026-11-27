@@ -1,0 +1,246 @@
+/* ============================================================
+   rink.css — the stats page (stats.html) in the site's paper
+   manner: ink headers, cards one tone off the page, no outlines,
+   no hairlines between the new blocks - tone and space separate
+   them. Spends the tokens in tokens.css and nothing else; all
+   text is 14px or more, in the two faces the site already uses.
+   ============================================================ */
+
+/* ---- the two filters ------------------------------------- */
+.rk-bar2{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0 0 clamp(22px,3vw,34px)}
+.rk-grp{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rk-lab{font-size:15px;font-weight:600;color:var(--ink-m)}
+.rk-grp .filters{margin-bottom:0}
+
+.rk-empty{margin:0;padding:clamp(28px,4vw,48px) 0;font-size:17px;color:var(--ink-m)}
+
+/* ---- the round picture ----------------------------------- */
+.rk-av{
+  flex:0 0 auto;width:76px;height:76px;border-radius:50%;
+  background-color:var(--ink2);
+}
+.on-bone .rk-av:not(.has-photo){background-color:var(--ink2)}
+.rk-av::before,.rk-av::after{display:none}
+.rk-av .av{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  background:none;
+}
+.rk-av.has-photo .av{display:none}
+
+
+.rk-av--xl{width:120px;height:120px}
+.rk-av--l{width:76px;height:76px}
+.rk-av--s{width:40px;height:40px}
+
+/* ---- section heads: plain display type, no bars ---------- */
+.rk-sec{margin-top:clamp(44px,6vw,76px)}
+.rk-sec__h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin:0 0 clamp(18px,2.2vw,26px)}
+.rk-h{
+  margin:0;font-family:var(--disp);font-stretch:78%;font-weight:800;
+  text-transform:uppercase;font-size:clamp(28px,3vw,40px);line-height:1;color:var(--ink);
+}
+.rk-h--table{margin:clamp(44px,6vw,76px) 0 clamp(18px,2.2vw,26px)}
+
+/* key: a swatch and a word, in sentence case */
+.rk-key{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0;font-size:15px;color:var(--ink-m)}
+.rk-key span{display:inline-flex;align-items:center;gap:8px}
+.rk-key i{width:14px;height:14px;display:inline-block}
+.rk-key .g,.rk-bar .g{background:var(--ink)}
+.rk-key .a,.rk-bar .a{background:var(--gold)}
+.rk-key .us{background:var(--gold)}
+.rk-key .them{background:var(--bone4)}
+
+/* ---- who: name over squad -------------------------------- */
+.rk-who{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rk-who b{
+  font-family:var(--disp);font-stretch:78%;font-weight:800;text-transform:uppercase;
+  font-size:clamp(18px,1.7vw,22px);line-height:1.05;color:var(--ink);
+}
+.rk-who span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-m)}
+
+/* ---- leaders: the hero ----------------------------------- */
+.rk-hero{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,20px);margin:0 0 clamp(12px,1.6vw,20px);
+}
+.rk-top{
+  background:var(--ink);color:var(--bone);min-width:0;
+  padding:clamp(22px,3vw,40px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:space-between;
+  grid-template-areas:"h h" "m f" "x x";gap:clamp(18px,2.4vw,30px) clamp(16px,2vw,28px);
+}
+.rk-top__h{grid-area:h}
+.rk-top__m{grid-area:m;align-self:center}
+.rk-top__f{grid-area:f;flex-direction:column;align-items:flex-end;text-align:right;gap:12px}
+.rk-top .rk-next{grid-area:x}
+.rk-top__h,.rk-sd__h{
+  margin:0;color:var(--gold);font-family:var(--disp);font-stretch:78%;font-weight:800;
+  text-transform:uppercase;font-size:20px;line-height:1;letter-spacing:.01em;
+}
+.rk-top__m{display:flex;align-items:center;gap:clamp(16px,2vw,26px);min-width:0}
+.rk-top .rk-who b{color:var(--bone);font-size:clamp(28px,3.4vw,46px)}
+.rk-top .rk-who span,.rk-sd .rk-who span{color:var(--ice)}
+.rk-top__f{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.rk-top__f .n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(110px,14vw,190px);line-height:.8;color:var(--gold);letter-spacing:-.01em;
+}
+.rk-top__f .u{font-size:18px;color:var(--ice)}
+
+.rk-hero__side{display:grid;grid-template-rows:1fr 1fr;gap:clamp(12px,1.6vw,20px);min-width:0}
+.rk-sd{
+  background:var(--ink2);color:var(--bone);min-width:0;
+  padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:16px;
+}
+.rk-sd__m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.6vw,20px)}
+.rk-sd .rk-who b{color:var(--bone);font-size:clamp(18px,1.8vw,24px)}
+.rk-sd__f{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:6px}
+.rk-sd__f .n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(56px,6vw,84px);line-height:.8;color:var(--bone);
+}
+.rk-sd__f .u{font-size:15px;color:var(--ice)}
+
+.rk-next{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rk-next li{
+  display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;
+  padding:9px 12px;font-size:15px;
+}
+.rk-next--d li{background:var(--ink2)}
+.rk-sd .rk-next--d li{background:var(--ink3)}
+.rk-next--d .n{color:var(--ice)}
+.rk-next--d .nm{color:var(--bone2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-next--d .v{font-weight:700;color:var(--bone)}
+
+/* the quiet three */
+.rk-quiet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.rk-q{background:var(--bone3);padding:20px clamp(18px,2vw,26px);display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);min-width:0}
+.rk-q .n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(44px,4.4vw,60px);line-height:.85;color:var(--ink);flex:0 0 auto;
+}
+.rk-q>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rk-q h3{margin:0;font-size:15px;font-weight:600;color:var(--ink-m)}
+.rk-q b{font-family:var(--disp);font-stretch:82%;font-weight:800;font-size:19px;color:var(--ink)}
+.rk-q span{font-size:14px;color:var(--ink-m)}
+
+/* ---- points race: podium, then slim rows ----------------- */
+.rk-pods{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);align-items:end;
+}
+.rk-pod{
+  background:var(--bone3);padding:26px clamp(14px,2vw,26px) 24px;min-width:0;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+}
+.rk-pod--1{order:2;background:var(--gold);padding-top:36px;padding-bottom:30px}
+.rk-pod--2{order:1}
+.rk-pod--3{order:3}
+.rk-pod .rk-who{align-items:center}
+.rk-pod--1 .rk-who span{color:var(--ink-b)}
+.rk-pod__rk{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--bone);font-size:16px;font-weight:700;
+}
+.rk-pod__n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(60px,6.4vw,92px);line-height:.85;color:var(--ink);
+}
+.rk-pod--1 .rk-pod__n{font-size:clamp(84px,9vw,128px)}
+.rk-pod__ga{font-size:15px;color:var(--ink-m)}
+.rk-pod--1 .rk-pod__ga{color:var(--ink-b)}
+.rk-pod .rk-bar{width:100%}
+.rk-bar{display:flex;height:10px;background:var(--bone)}
+.rk-bar i{display:block;height:100%}
+.rk-pod--1 .rk-bar{background:rgba(17,20,23,.14)}
+.rk-pod--1 .rk-bar .a{background:var(--bone)}
+
+.rk-rows{
+  list-style:none;margin:clamp(12px,1.6vw,20px) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);
+  grid-auto-flow:column;gap:8px clamp(12px,1.6vw,20px);
+}
+.rk-row{
+  display:grid;grid-template-columns:32px 40px minmax(0,1fr) auto;gap:14px;align-items:center;
+  background:var(--bone3);padding:10px 18px 10px 14px;
+}
+.rk-row__rk{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--bone);font-size:15px;font-weight:700;
+}
+.rk-row__m{min-width:0;display:flex;flex-direction:column;gap:7px}
+.rk-row__t{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.rk-row__t b{font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:17px;color:var(--ink)}
+.rk-row__t span{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-m)}
+.rk-row__n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:32px;line-height:1;color:var(--ink);min-width:2ch;text-align:right;
+}
+
+/* ---- awards: a grid of tiles ----------------------------- */
+.rk-awards{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);
+}
+.rk-aw{background:var(--bone3);padding:22px clamp(16px,1.8vw,24px) 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rk-aw__n{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(52px,5vw,72px);line-height:.85;color:var(--ink);margin-bottom:8px;
+}
+.rk-aw__t{margin:0;font-family:var(--disp);font-stretch:82%;font-weight:800;font-size:19px;line-height:1.1;color:var(--ink)}
+.rk-aw__w{font-size:16px;color:var(--ink-b);line-height:1.35}
+.rk-aw__w i{font-style:normal;color:var(--ink-m)}
+.rk-aw__u{font-size:14px;color:var(--ink-m);margin-top:auto;padding-top:6px}
+
+/* ---- team: one ink band ---------------------------------- */
+.rk-team{background:var(--ink);color:var(--bone);padding:clamp(22px,3vw,40px)}
+.rk-team .rk-empty{color:var(--ice);padding:0}
+.rk-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-bottom:clamp(26px,3.4vw,44px)}
+.rk-tile{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rk-tile b{
+  font-family:var(--disp);font-stretch:66%;font-weight:800;
+  font-size:clamp(44px,5vw,72px);line-height:.85;color:var(--bone);
+}
+.rk-tile:first-child b{color:var(--gold)}
+.rk-tile span{font-size:15px;color:var(--ice)}
+.rk-team__c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rk-sub{margin:0 0 8px;font-family:var(--disp);font-stretch:82%;font-weight:800;font-size:19px;color:var(--gold)}
+.rk-team .rk-key{color:var(--ice);margin-bottom:14px}
+.rk-team .rk-key .them{background:rgba(237,234,225,.3)}
+.rk-per{display:flex;flex-direction:column;gap:10px}
+.rk-per__r{display:grid;grid-template-columns:30px minmax(0,1fr) 48px;gap:12px;align-items:center}
+.rk-per__r>b{font-size:15px;color:var(--bone)}
+.rk-per__b{display:flex;flex-direction:column;gap:4px}
+.rk-per__b i{display:block;height:10px;min-width:2px}
+.rk-per__b .us{background:var(--gold)}
+.rk-per__b .them{background:rgba(237,234,225,.3)}
+.rk-per__v{display:flex;flex-direction:column;font-size:14px;line-height:1.35;text-align:right;color:var(--ice)}
+.rk-per__v b{color:var(--bone)}
+.rk-per__v em{font-style:normal}
+.rk-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.4;color:var(--bone2)}
+.rk-notes b{color:var(--gold)}
+
+/* ---- narrower screens ------------------------------------ */
+@media (max-width:1040px){
+  .rk-hero{grid-template-columns:1fr}
+  .rk-hero__side{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rk-awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rk-quiet{grid-template-columns:1fr}
+  .rk-team__c{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .rk-hero__side{grid-template-columns:1fr}
+  .rk-pods{grid-template-columns:1fr;align-items:stretch}
+  .rk-pod--1,.rk-pod--2,.rk-pod--3{order:0}
+  .rk-rows{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+  .rk-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rk-top{grid-template-columns:1fr;grid-template-areas:"h" "m" "f" "x"}
+  .rk-top__f{align-items:flex-start;text-align:left}
+  .rk-top__m{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){
+  .rk-awards{grid-template-columns:1fr}
+  .rk-row{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:10px;padding:10px 12px 10px 10px}
+  .rk-sd__m{grid-template-columns:auto minmax(0,1fr)}
+  .rk-sd__f{grid-column:1 / -1;align-items:flex-start;text-align:left}
+}

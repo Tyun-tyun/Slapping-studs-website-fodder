@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ===== SHARED HEAD - identical on every page except the four
+     values below. When this becomes templated, these are the
+     variables: title, description, robots, body[data-page|data-nav]. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hockey 101 &mdash; The Slapping Studs</title>
+<meta name="description" content="Never watched ice hockey? The rink, the rules, the words and the referee signals - everything you need to follow a Slapping Studs game, and what to do when you want to play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+
+<!-- Load order matters: tokens define the variables everything
+     else uses, and every file after it only spends those values.
+     paper.css follows components.css because it is a second set of
+     components - the same system worked on paper - and not an
+     override of the first. deck.css is last of the layout files
+     because it is the one that decides how a section is sized. -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/grid.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/admin.css">
+<!-- ===== /SHARED HEAD ===== -->
+
+<!-- ===== PAGE-LOCAL STYLES - Hockey 101 only =====
+     The page is worked on paper from top to bottom, the way
+     training.html, stats.html and history.html are: bone for the
+     ground, ink for text, the dark gold for accents that are read
+     and the jersey gold for surfaces (the strip, the active chip).
+     The interactive drawings (zones, positions, gear) are unique to
+     this page, so their styles live here rather than in paper.css.
+     All classes are prefixed hk- so nothing collides with the shared
+     sheets (.rail, .stat, .rule and .dot already mean other things
+     there). -->
+<style>
+/* Type on this page uses five steps only: the page title, the .d3
+   section heading, a display sub-heading, 17px body and 15px for
+   captions and small text. Sections are told apart by space and by
+   one step in tone (bone / bone3), never by a hairline. Every rink
+   is a sheet of ice one tone off the paper it lies on. */
+.hk-sub{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.4vw,32px);line-height:1;color:var(--ink);margin:0 0 12px}
+.hk-sub.violation{color:var(--gold-d)}
+.hk-text{font-size:17px;line-height:1.6;color:var(--ink-b);max-width:52ch;margin:0}
+.hk-caption{font-size:15px;line-height:1.55;color:var(--ink-m);margin:14px 0 0;max-width:62ch}
+body[data-page="hockey"] .phead{margin-bottom:clamp(28px,4vw,52px)}
+
+/* drawings: SVG text scales with its viewBox, so each diagram sets
+   a size that lands at 14-18px on screen; phones get a bigger one
+   and lose the long in-drawing notes (the caption carries them). */
+.hk svg text{font-family:var(--disp);font-size:16px;letter-spacing:0;text-transform:none}
+.hk svg text.hk-strong{font-weight:700}
+.hk-hero-rink text{font-size:18px}
+#zone-rink text{font-size:17px}
+.hk-icon text{font-size:15px}
+
+/* The drawings were made for a dark ground. On paper their light
+   strokes and text flip to ink and the gold to the dark gold - the
+   same swap the scoring pages make. The gear figures keep their own
+   colours, so the swap is limited to the rinks and the rule icons. */
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) [stroke^="rgba(237"]{stroke:rgba(17,20,23,.34)}
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) [stroke="var(--ice)"]{stroke:var(--ink-m)}
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) [fill="var(--ice)"]{fill:var(--ink-m)}
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) [stroke="var(--gold)"]{stroke:var(--gold-d)}
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) [fill="var(--gold)"]{fill:var(--gold-d)}
+.hk :is(.hk-hero-rink,.hk-dia,#zone-rink,#position-rink,.icon) text[fill^="rgba(237"]{fill:var(--ink-b)}
+.hk .hk-sheet{fill:var(--bone3)}
+
+/* ---------- page head: title and lead on the left, the rink drawn
+     to scale on the right; the gold strip under both ------------- */
+.hk-photo{margin:0}
+.hk-hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,4.4vw,72px);align-items:end}
+.hk-hero-rink{width:100%;display:block;margin:0}
+.hk-hero-fig .hk-caption{max-width:60ch}
+
+/* ---------- section rail (in-page nav): the squad-filter chips of
+     the stats page, on the second paper tone ---------------------- */
+.hk-rail{display:block;position:sticky;top:var(--hdr);z-index:40;background:var(--bone2)}
+.hk-rail .wrap{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:56px;padding-block:8px}
+.hk-tab{background:transparent;border:0;color:var(--ink-b);font-family:var(--disp);font-size:15px;letter-spacing:0;font-weight:600;cursor:pointer;white-space:nowrap;padding:9px 16px;transition:background .15s,color .15s}
+.hk-tab:hover{background:var(--bone4);color:var(--ink)}
+.hk-tab.active{background:var(--gold);color:#141210}
+.hk-tab:focus-visible,.hk-item:focus-visible,.hk-toggle button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+body[data-page="hockey"] .panel[id]:not(#what){scroll-margin-top:calc(var(--hdr) + 60px)}
+
+/* ---------- basics: three rules on the paper, then the two calls,
+     each with its words on the left and the play drawn on the right */
+.hk-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+.hk-quick .icon{width:44px;height:44px;display:block;margin-bottom:18px}
+.hk-call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,4.4vw,72px);align-items:center;margin-top:clamp(56px,7vw,104px)}
+.hk-call svg{width:100%;display:block}
+/* the long notes inside the two drawings ran across the rink lines;
+   the caption under each drawing says the same thing */
+.hk .hk-dia .hk-note{display:none}
+
+/* ---------- drawing + legend (zones, positions, gear) ------------
+     The drawing on one side, every entry of its legend readable on
+     the other. Tapping either side marks the pair: nothing is hidden
+     behind a tap, the tap only shows what belongs together. */
+.hk-pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4.4vw,72px);align-items:center}
+.hk-pair svg{width:100%;display:block}
+.hk-list{display:flex;flex-direction:column;gap:2px}
+.hk-item{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:16px;align-items:start;width:100%;text-align:left;background:transparent;border:0;padding:14px 16px;margin:0;color:inherit;font:inherit;cursor:pointer;transition:background .15s}
+.hk-item:hover,.hk-item.active{background:var(--bone3)}
+.hk-item .key{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bone);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.hk-item.active .key:not(.key--sq){background:var(--gold);color:#141210}
+.hk-item .key--sq{border-radius:0;width:34px;height:34px}
+.hk-item .key--def{background:var(--ice)}
+.hk-item .key--neutral{background:var(--bone4)}
+.hk-item .key--off{background:var(--gold)}
+.hk-item .nm{display:block;font-size:17px;font-weight:700;line-height:1.3;color:var(--ink);padding-top:5px}
+.hk-item .ds{display:block;font-size:15px;line-height:1.5;color:var(--ink-b);margin-top:4px}
+
+/* zones: a quiet tint at rest, the full colour when picked */
+.zone-hotspot{cursor:pointer}
+.zone-tint{transition:fill .18s}
+.zone-tint[data-zone="def"]{fill:rgba(147,169,184,.22)}
+.zone-tint[data-zone="neutral"]{fill:rgba(17,20,23,0)}
+.zone-tint[data-zone="off"]{fill:rgba(247,195,37,.24)}
+.zone-tint[data-zone="def"]:is(.hover,.active){fill:rgba(147,169,184,.7)}
+.zone-tint[data-zone="neutral"]:is(.hover,.active){fill:var(--bone4)}
+.zone-tint[data-zone="off"]:is(.hover,.active){fill:rgba(247,195,37,.8)}
+
+/* positions: dark discs with light letters, gold when picked */
+.pos-dot{cursor:pointer}
+.pos-dot circle{fill:var(--ink);stroke:var(--ink);transition:fill .15s,stroke .15s}
+.pos-dot:hover circle,.pos-dot.active circle{fill:var(--gold);stroke:var(--gold)}
+.hk .pos-dot text{font-size:15px;font-weight:700;fill:var(--bone);pointer-events:none}
+.hk .pos-dot:hover text,.hk .pos-dot.active text{fill:#141210}
+
+/* ---------- glossary: heading on the left, the words on the right */
+.panel.bone.hk-tone{background:var(--bone3)}
+.hk-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,96px);align-items:start}
+body[data-page="hockey"] .hk-split .phead{margin-bottom:0}
+.hk-glossary{display:grid;gap:clamp(22px,2.6vw,32px)}
+.hk-term{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 28px;align-items:baseline}
+.hk-term .word{margin:0}
+.hk-term .def{font-size:17px;line-height:1.6;color:var(--ink-b);max-width:60ch;margin:0}
+
+/* ---------- referee signals: picture beside its words, no boxes */
+.hk-sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(24px,3vw,48px)}
+.hk-sig{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px}
+.hk-sig > *{grid-column:2}
+.hk-sig .sig-name{grid-row:2}
+.hk-sig .sig-desc{grid-row:3}
+.hk-sig .sig-tag{grid-row:4}
+.hk-sig .sig-fig{grid-column:1;grid-row:1 / -1;height:178px;display:flex;align-items:flex-end;justify-content:center}
+.hk-sig .sig-fig img{zoom:.5;max-width:none;max-height:none;width:auto;height:auto;flex:none}
+/* animated signals: a strip of frames, played in steps while on screen */
+.sig-anim{width:calc(var(--cw) * .5px);height:165px;flex:none;background:var(--sprite) 100% 0 / calc(var(--n) * 100%) 100% no-repeat}
+.sig-anim.armed{animation:sig-play4 4.4s step-end infinite paused}
+.sig-anim.armed[data-n="3"]{animation-name:sig-play3}
+.sig-anim.armed.live{animation-play-state:running}
+@keyframes sig-play4{0%{background-position-x:0}10%{background-position-x:33.333%}18%{background-position-x:66.667%}26%{background-position-x:100%}90%{background-position-x:0}}
+@keyframes sig-play3{0%{background-position-x:0}12%{background-position-x:50%}24%{background-position-x:100%}90%{background-position-x:0}}
+.hk-sig .sig-name{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.hk-sig .sig-desc{font-size:15px;line-height:1.5;color:var(--ink-b)}
+.hk-sig .sig-tag{font-size:15px;font-weight:600;color:var(--gold-d);margin-top:8px}
+
+/* ---------- gear: the figure on the left, its seven pieces listed
+     on the right under the same numbers as the pins ---------------- */
+.hk-toggle{display:inline-flex;gap:6px;margin-bottom:clamp(20px,3vw,36px)}
+.hk-toggle button{background:var(--bone3);border:0;color:var(--ink-b);font-family:var(--disp);font-size:15px;letter-spacing:0;font-weight:600;padding:10px 22px;cursor:pointer;transition:background .15s,color .15s}
+.hk-toggle button:hover{background:var(--bone4);color:var(--ink)}
+.hk-toggle button.active{background:var(--gold);color:#141210}
+.hk-equiplayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4.4vw,72px);align-items:center}
+.hk-figure{width:100%;max-width:420px;display:block;margin:0 auto}
+.hk-figure[hidden]{display:none}
+.hotspot{cursor:pointer;outline:none;transition:opacity .18s}
+.hk-figure.has-active .hotspot:not(.active){opacity:.38}
+.hotspot:hover,.hotspot.active,.hotspot:focus-visible{filter:url(#hk-glow)}
+.hk-pin{pointer-events:none;transition:opacity .18s}
+.hk-figure.has-active .hk-pin:not(.active){opacity:.3}
+.hk-pin circle{fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+.hk .hk-pin text{font-size:13px;font-weight:700;fill:var(--bone);text-anchor:middle;dominant-baseline:central}
+.hk-pin.active circle{fill:var(--gold);stroke:var(--gold)}
+.hk .hk-pin.active text{fill:#141210}
+.hk-pin line{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2;opacity:.6}
+.hk-px .hotspot{opacity:1}
+.hk-px.has-active .hotspot:not(.active){opacity:0}
+.hk-px.has-active .hk-base{opacity:.34}
+.hk-px .hk-base{transition:opacity .18s}
+.hk-ice{stroke:var(--ink-m);stroke-width:1;opacity:.6}
+.hk-ln{stroke:#0B0D0F;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hk-ln2{stroke:#0B0D0F;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.hk-sh{fill:#D9A81C}
+.hk-list--gear{margin:18px -16px 0}
+.hk-list--gear .hk-item{padding-block:10px}
+.hk-fact{margin:20px 0 0;font-size:15px;color:var(--ink-m);line-height:1.6;max-width:52ch}
+.hk-fact b{color:var(--gold-d);font-weight:700}
+
+/* ---------- the ice machine: a 3D model built from the four-view
+     drawing (js/zamboni.js), on a sheet one tone off the paper, with
+     its facts beside it. On a wide screen the block pins under the
+     rail and each step of the scroll turns the machine to the next
+     view; on a phone, or with reduced motion, nothing pins and the
+     facts are a plain list. Without WebGL the drawing is left out. */
+.hk-zam-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"view head" "view facts";grid-template-rows:auto auto;align-content:center;column-gap:clamp(28px,4.4vw,72px)}
+.hk-zam-head{grid-area:head}
+body[data-page="hockey"] .hk-zam-head .phead{margin-bottom:clamp(24px,3vw,40px)}
+.hk-zam-view{grid-area:view;align-self:center;display:none;position:relative;background:var(--bone3);aspect-ratio:16/11;max-height:calc(100svh - var(--hdr) - 120px)}
+.hk-zam.has-3d .hk-zam-view{display:block}
+.hk-zam:not(.has-3d) .hk-zam-stage{grid-template-columns:1fr;grid-template-areas:"head" "facts"}
+.hk-zam-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hk-zam:not(.is-pinned) .hk-zam-view canvas{cursor:grab}
+.hk-zam-facts{grid-area:facts;display:grid;gap:clamp(28px,3vw,40px)}
+.hk-zam-fig{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;font-size:clamp(44px,4.6vw,68px);line-height:.95;color:var(--ink);margin:0 0 10px}
+.hk-zam-fig small{font-size:.5em;font-weight:800}
+.hk-zam-step{display:none;font-size:15px;color:var(--ink-m);margin:0 0 14px}
+.hk-zam.is-pinned{height:calc(100svh - var(--hdr) - 56px + 280vh)}
+.hk-zam.is-pinned .hk-zam-stage{position:sticky;top:calc(var(--hdr) + 56px);height:calc(100svh - var(--hdr) - 56px)}
+.hk-zam.is-pinned .hk-zam-facts{gap:0;min-height:15em;align-items:start}
+.hk-zam.is-pinned .hk-zam-fact{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.hk-zam.is-pinned .hk-zam-fact.active{opacity:1;visibility:visible}
+.hk-zam.is-pinned .hk-zam-fig{font-size:clamp(64px,7.4vw,116px)}
+.hk-zam.is-pinned .hk-zam-step{display:block}
+body[data-page="hockey"] #machine > .panel__in{padding-block:clamp(20px,3vw,44px)}
+
+/* ---------- three blocks, one after another: each opens with a band on
+     the second paper tone, the block's number set large beside its title.
+     Block 1 is for someone who has never seen a game, block 2 for someone
+     who is getting interested, block 3 for those who want to play or do. */
+.hk-hero{display:block}
+.hk-bh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3.4vw,52px);align-items:center}
+.hk-bn{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;font-size:clamp(72px,9vw,124px);line-height:.78;color:var(--gold-d);margin:0}
+body[data-page="hockey"] .hk-bh .pagesub{max-width:44ch}
+
+/* the rink: red and blue as on real ice, on a sheet one tone off the paper */
+.hk{--rink-red:#BB3A32;--rink-blue:#3566AE}
+.hk-rink{width:100%;max-width:1060px;display:block;margin-inline:auto}
+.hk-fig{margin:clamp(40px,5vw,72px) 0 0}
+.hk-key + .hk-fig{margin-top:clamp(24px,3vw,40px)}
+.hk-rh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px clamp(14px,2vw,26px);margin-bottom:clamp(8px,1.4vw,16px)}
+.hk-rn{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;font-size:clamp(44px,5vw,72px);line-height:.95;color:var(--ink)}
+.hk-rs{font-size:17px;font-weight:600;color:var(--ink-b)}
+.hk-extra{fill:rgba(247,195,37,.5)}
+.hk-extra-key{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-b);margin:6px 0 0}
+.hk-extra-key .sw-extra{display:inline-block;width:22px;height:14px;background:rgba(247,195,37,.6)}
+.hk-diff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px);margin:clamp(48px,6vw,88px) 0 0}
+.hk-big{font-family:var(--disp);font-stretch:var(--disp-width);font-weight:800;font-size:clamp(44px,5vw,72px);line-height:.95;color:var(--gold-d);margin:0 0 10px}
+
+.hk-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin:clamp(36px,5vw,64px) 0 0}
+.hk-why .hk-text{max-width:none}
+.hk .hk-rink text{font-family:var(--disp);font-size:22px;font-weight:600;fill:var(--ink-b)}
+.hk-ice{fill:var(--bone3)}
+.hk-boards{fill:none;stroke:var(--ink-m);stroke-width:3}
+.hk-red{stroke:var(--rink-red)}
+.hk-blue{stroke:var(--rink-blue)}
+.hk-red-f{fill:var(--rink-red)}
+.hk-blue-f{fill:var(--rink-blue)}
+.hk-crease{fill:rgba(53,102,174,.28);stroke:var(--rink-red);stroke-width:1.6}
+.hk-net{fill:none;stroke:var(--rink-red);stroke-width:1.8}
+.hk-dim line{stroke:var(--ink-m);stroke-width:1.5}
+.hk-dim .hk-guide{stroke-dasharray:3 4;opacity:.7}
+.hk .hk-rink text.hk-blue-t{fill:var(--rink-blue);font-weight:700}
+.hk .hk-rink text.hk-plus{fill:var(--gold-d);font-weight:700}
+.hk .hk-rink text.hk-note{font-size:18px;font-weight:600;fill:var(--ink-m)}
+.hk-key{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px clamp(18px,3vw,40px);margin-top:clamp(20px,3vw,36px);font-size:15px;line-height:1.4;color:var(--ink-b)}
+.hk-key span{display:inline-flex;align-items:center;gap:10px}
+.hk-key .sw{display:inline-block;flex:none;background:var(--rink-red)}
+.hk-key .sw-red{width:24px;height:4px}
+.hk-key .sw-blue{width:24px;height:4px;background:var(--rink-blue)}
+.hk-key .sw-dot{width:12px;height:12px;border-radius:50%}
+.hk-key .sw-crease{width:16px;height:16px;border-radius:0 16px 16px 0;background:rgba(53,102,174,.5)}
+body[data-page="hockey"] .panel:is(#b1,#b2,#b3){--sect-pad:clamp(36px,4.4vw,64px)}
+
+/* the game: three periods drawn to scale, then four facts, then two more */
+.hk-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);margin-top:clamp(8px,1.6vw,20px);padding-top:30px}
+.hk-per{position:relative;background:var(--bone4);height:clamp(104px,10vw,132px);padding:16px 18px;margin:0}
+.hk-per-n{font-size:17px;font-weight:700;color:var(--ink);line-height:1.2;margin:0}
+.hk-per-m{font-size:15px;color:var(--ink-m);margin:2px 0 0}
+.hk-ticks{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(5% - 2px),rgba(17,20,23,.38) calc(5% - 2px),rgba(17,20,23,.38) 5%)}
+.hk-pen{position:absolute;left:46%;width:10%;top:0;bottom:0;background:var(--gold)}
+.hk-pen b{position:absolute;left:0;bottom:calc(100% + 6px);font-size:15px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.hk-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
+
+.hk-also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px);max-width:880px}
+.hk-also .nm{font-size:17px;font-weight:700;line-height:1.3;color:var(--ink);margin:0 0 6px}
+
+
+/* ---------- closing: the line on the left, where it goes on the right */
+.hk-close{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:end}
+.hk-close h2{margin:0}
+.hk-close .body{margin:0 0 26px;max-width:40ch}
+.hk-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- section rhythm: space, a little less of it than usual */
+body[data-page="hockey"] .panel:not(.panel--strip){--sect-pad:clamp(56px,7vw,104px)}
+body[data-page="hockey"] #rules + #zones > .panel__in,
+body[data-page="hockey"] #zones + #positions > .panel__in,
+body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3vw,44px)}
+
+@media (max-width:1000px){
+  .hk-sigs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1000px){
+  .hk-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hk-bh{grid-template-columns:1fr;gap:10px}
+  .hk-bn{font-size:64px}
+  .hk-hero,.hk-call,.hk-pair,.hk-equiplayout,.hk-split{grid-template-columns:1fr}
+  .hk-zam .hk-zam-stage{grid-template-columns:1fr;grid-template-areas:"head" "view" "facts";row-gap:clamp(24px,4vw,36px)}
+  body[data-page="hockey"] .hk-zam-head .phead{margin-bottom:0}
+  .hk-hero{align-items:start}
+  .hk-quick{grid-template-columns:1fr;gap:36px}
+  body[data-page="hockey"] .hk-split .phead{margin-bottom:8px}
+  .hk-list{margin-inline:-16px}
+}
+@media (max-width:720px){
+  .hk-term{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .hk-close{grid-template-columns:1fr;align-items:start;gap:26px}
+}
+@media (max-width:600px){
+  .hk .hk-rink text{font-size:32px}
+  .hk .hk-rink text.hk-note{font-size:32px}
+  .hk .hk-rink text.hk-blue-t{font-size:33px}
+  .hk-diff,.hk-why{grid-template-columns:1fr}
+  .hk-key{justify-content:flex-start}
+  .hk-time{grid-template-columns:1fr;padding-top:8px}
+  .hk-per{height:auto;min-height:96px;padding-bottom:40px}
+  .hk-pen b{display:none}
+  .hk-facts,.hk-also{grid-template-columns:1fr}
+  .hk-tab{padding:8px 12px}
+  body[data-page="hockey"] .panel[id]:not(#what){scroll-margin-top:calc(var(--hdr) + 110px)}
+  .hk-sigs{grid-template-columns:1fr}
+  .hk-sig .sig-fig{height:150px}
+  .hk-sig .sig-fig img{zoom:.42}
+  .sig-anim{zoom:.9}
+  .hk .hk-dia text,.hk #zone-rink text{font-size:25px}
+  .hk .hk-dia .hk-note{display:none}
+  .hk .hk-hero-rink text{font-size:26px}
+  .hk .pos-dot text{font-size:19px}
+}
+</style>
+</head>
+<!-- data-page  = which document this is; js/routes.js maps it to a URL
+     data-nav   = which top-level nav item lights up -->
+<body data-page="hockey" data-nav="hockey">
+
+<!-- ===== SHARED HEADER - identical on every page ===== -->
+
+<!-- hairline column grid, purely decorative -->
+<div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<!-- invisible strip that brings the collapsed header back -->
+<div id="hotzone" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="bar">
+    <a class="badge" href="index.html">
+      <span class="mark">
+        <!-- Placeholder mark. Replace with the real club badge:
+             assets/logo.svg, kept as SVG so it stays sharp. -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#EDEAE1" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 4c1.6 1.2 2.4 2.9 2.6 4.6.9-.6 2-.7 3-.3l2.6 1.1"/>
+          <path d="M6.6 8.6c-.6 1.9-.4 3.9.6 5.6l1.6 2.7"/>
+          <path d="M12.2 9.4l5.4 2.3c1.3.6 2 2 1.7 3.4l-.7 3.3"/>
+          <path d="M8.8 16.9l-1.3 3.2M19.4 18.4l1.1 2"/>
+        </svg>
+      </span>
+      <span class="wordmark"><span class="n">Slapping Studs</span><span class="s">EST. 1982 &middot; ENSCHEDE</span></span>
+    </a>
+
+    <!-- nav and account chip are rendered by js/views.js because
+         their contents depend on who is signed in -->
+    <nav id="nav"></nav>
+    <div class="hactions" id="hactions"></div>
+  </div>
+  <div class="acctmenu" id="acctmenu"></div>
+</header>
+<div class="peekhint" aria-hidden="true"></div>
+<!-- ===== /SHARED HEADER ===== -->
+
+<!-- ===== THE PAGE =====
+     Ordinary .panel sections, sized to their content. Section ids
+     are the deep links the header sub-menu already uses:
+     hockey.html#what, #rules, #gear (js/views.js renderNav).
+     ================================================================ -->
+<main>
+
+<!-- Paper head + gold strip, the stats.html / training.html design:
+     the title at display size, one plain line under it, the rink
+     drawn to scale beside it, and the four numbers of the game on
+     the gold strip. -->
+<section class="panel panel--strip bone on-bone" id="what" data-label="Hockey 101">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-hero">
+      <div>
+        <h1 class="disp pgtitle">Hockey 101</h1>
+        <p class="body pagelead">Everything you need to follow a Slapping Studs game, and what to do when you want to play. Three parts, one after another: start at the top if you have never seen a game.</p>
+      </div>
+    </div></div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <div class="stat"><div class="v">5+1</div><div class="n">players on the ice per team</div></div>
+    <div class="stat"><div class="v">3×20</div><div class="n">minute periods</div></div>
+    <div class="stat"><div class="v">60</div><div class="n">minutes of play time</div></div>
+    <div class="stat"><div class="v">1</div><div class="n">puck, always in play</div></div>
+  </div></div>
+</section>
+
+<!-- in-page rail: sticks under the header from here down -->
+<nav class="hk-rail" id="hkrail" aria-label="Parts of this page">
+  <div class="wrap">
+    <button class="hk-tab active" data-target="b1">Never seen a game</button>
+    <button class="hk-tab" data-target="b2">Getting into it</button>
+    <button class="hk-tab" data-target="b3">Want to play</button>
+  </div>
+</nav>
+
+<section class="panel bone on-bone hk-tone" id="b1" data-label="Never seen a game">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-bh">
+      <p class="hk-bn" aria-hidden="true">1</p>
+      <div>
+        <h2 class="disp d3">Never seen a game?</h2>
+        <p class="body pagesub">The ice, the rules and the words you will hear from the stands.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone" id="rink" data-label="The ice">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">The ice</h2>
+        <p class="body pagesub">Hockey is played on two sizes of ice. Here are both, drawn to the same scale.</p>
+      </div></div>
+
+      <div class="hk-key">
+        <span><i class="sw sw-red"></i>Centre line and goal lines</span>
+        <span><i class="sw sw-blue"></i>Blue lines, which cut the ice into three zones</span>
+        <span><i class="sw sw-dot"></i>Faceoff spots, where play restarts</span>
+        <span><i class="sw sw-crease"></i>Crease, the goalie's area</span>
+      </div>
+
+      <figure class="hk-fig">
+        <figcaption class="hk-rh"><span class="hk-rn">NHL</span><span class="hk-rs">North America &middot; 200 &times; 85 feet</span></figcaption>
+          <svg class="hk-rink" viewBox="-30 0 830 442" role="img" aria-label="The NHL rink, 200 by 85 feet, drawn to scale with its red and blue lines, faceoff circles and creases, and the 15 metre gap between the blue lines">
+          <defs><clipPath id="hkClipN"><rect x="60" y="64" width="640" height="272" rx="89.6"/></clipPath></defs>
+          <rect class="hk-ice" x="60" y="64" width="640" height="272" rx="89.6"/>
+          <g clip-path="url(#hkClipN)">
+          <line x1="95.2" y1="64" x2="95.2" y2="336" class="hk-red" stroke-width="1.8"/>
+          <line x1="664.8" y1="64" x2="664.8" y2="336" class="hk-red" stroke-width="1.8"/>
+          <line x1="300" y1="64" x2="300" y2="336" class="hk-blue" stroke-width="3.4"/>
+          <line x1="460" y1="64" x2="460" y2="336" class="hk-blue" stroke-width="3.4"/>
+          <line x1="380" y1="64" x2="380" y2="336" class="hk-red" stroke-width="3.4"/>
+          </g>
+          <circle cx="380" cy="200" r="48" fill="none" class="hk-blue" stroke-width="1.8"/><circle cx="380" cy="200" r="4.5" class="hk-blue-f"/>
+          <g fill="none" class="hk-red" stroke-width="1.8"><circle cx="159.2" cy="129.6" r="48"/><circle cx="159.2" cy="270.4" r="48"/><circle cx="600.8" cy="129.6" r="48"/><circle cx="600.8" cy="270.4" r="48"/></g>
+          <g class="hk-red-f"><circle cx="159.2" cy="129.6" r="4.5"/><circle cx="159.2" cy="270.4" r="4.5"/><circle cx="600.8" cy="129.6" r="4.5"/><circle cx="600.8" cy="270.4" r="4.5"/><circle cx="316" cy="129.6" r="4.5"/><circle cx="316" cy="270.4" r="4.5"/><circle cx="444" cy="129.6" r="4.5"/><circle cx="444" cy="270.4" r="4.5"/></g>
+          <path d="M95.2 180.8 A19.200000000000003 19.200000000000003 0 0 1 95.2 219.2 Z" class="hk-crease"/>
+          <path d="M664.8 180.8 A19.200000000000003 19.200000000000003 0 0 0 664.8 219.2 Z" class="hk-crease"/>
+          <rect x="84.5" y="190.4" width="10.7" height="19.2" class="hk-net"/>
+          <rect x="664.8" y="190.4" width="10.7" height="19.2" class="hk-net"/>
+          <rect class="hk-boards" x="60" y="64" width="640" height="272" rx="89.6"/>
+          <g class="hk-dim"><line x1="300" y1="38" x2="460" y2="38"/><line x1="300" y1="30" x2="300" y2="64" class="hk-guide"/><line x1="460" y1="30" x2="460" y2="64" class="hk-guide"/></g>
+          <text class="hk-blue-t" x="380" y="26" text-anchor="middle">50 ft · 15 m between the blue lines</text>
+          <g class="hk-dim"><line x1="60" y1="366" x2="700" y2="366"/><line x1="60" y1="358" x2="60" y2="374"/><line x1="700" y1="358" x2="700" y2="374"/><line x1="734" y1="64" x2="734" y2="336"/><line x1="726" y1="64" x2="742" y2="64"/><line x1="726" y1="336" x2="742" y2="336"/></g>
+          <text x="380" y="398" text-anchor="middle">200 ft · 61 m</text>
+          <text class="hk-note" x="380" y="428" text-anchor="middle">The IIHF rink is a metre shorter, 60 m</text>
+          <text x="762" y="200" text-anchor="middle" transform="rotate(90 762 200)">85 ft · 26 m</text>
+          </svg>
+      </figure>
+
+      <figure class="hk-fig">
+        <figcaption class="hk-rh"><span class="hk-rn">IIHF</span><span class="hk-rs">The rest of the world &middot; 60 &times; 30 metres</span></figcaption>
+          <svg class="hk-rink" viewBox="-30 0 830 485" role="img" aria-label="The international IIHF rink, 60 by 30 metres, drawn to the same scale, with the extra two metres of width on each side shaded and the 15 metre gap between the blue lines">
+          <defs><clipPath id="hkClipI"><rect x="60" y="64" width="629.9" height="315" rx="89.3"/></clipPath></defs>
+          <rect class="hk-ice" x="60" y="64" width="629.9" height="315" rx="89.3"/>
+          <g clip-path="url(#hkClipI)"><rect class="hk-extra" x="60" y="64" width="629.9" height="21.5"/><rect class="hk-extra" x="60" y="357.5" width="629.9" height="21.5"/></g>
+          <text class="hk-plus" x="50" y="75.7" text-anchor="end" dominant-baseline="central">+2 m</text>
+          <text class="hk-plus" x="50" y="369.2" text-anchor="end" dominant-baseline="central">+2 m</text>
+          <g clip-path="url(#hkClipI)">
+          <line x1="102" y1="64" x2="102" y2="378.97600000000006" class="hk-red" stroke-width="1.8"/>
+          <line x1="647.9" y1="64" x2="647.9" y2="378.97600000000006" class="hk-red" stroke-width="1.8"/>
+          <line x1="296.2" y1="64" x2="296.2" y2="378.97600000000006" class="hk-blue" stroke-width="3.4"/>
+          <line x1="453.7" y1="64" x2="453.7" y2="378.97600000000006" class="hk-blue" stroke-width="3.4"/>
+          <line x1="375" y1="64" x2="375" y2="378.97600000000006" class="hk-red" stroke-width="3.4"/>
+          </g>
+          <circle cx="375" cy="221.5" r="48" fill="none" class="hk-blue" stroke-width="1.8"/><circle cx="375" cy="221.5" r="4.5" class="hk-blue-f"/>
+          <g fill="none" class="hk-red" stroke-width="1.8"><circle cx="165" cy="147.9" r="48"/><circle cx="165" cy="295.1" r="48"/><circle cx="585" cy="147.9" r="48"/><circle cx="585" cy="295.1" r="48"/></g>
+          <g class="hk-red-f"><circle cx="165" cy="147.9" r="4.5"/><circle cx="165" cy="295.1" r="4.5"/><circle cx="585" cy="147.9" r="4.5"/><circle cx="585" cy="295.1" r="4.5"/><circle cx="312.2" cy="147.9" r="4.5"/><circle cx="312.2" cy="295.1" r="4.5"/><circle cx="437.7" cy="147.9" r="4.5"/><circle cx="437.7" cy="295.1" r="4.5"/></g>
+          <path d="M102 202.3 A19.200000000000003 19.200000000000003 0 0 1 102 240.7 Z" class="hk-crease"/>
+          <path d="M647.9 202.3 A19.200000000000003 19.200000000000003 0 0 0 647.9 240.7 Z" class="hk-crease"/>
+          <rect x="91.3" y="211.9" width="10.7" height="19.2" class="hk-net"/>
+          <rect x="647.9" y="211.9" width="10.7" height="19.2" class="hk-net"/>
+          <rect class="hk-boards" x="60" y="64" width="629.9" height="315" rx="89.3"/>
+          <g class="hk-dim"><line x1="296.2" y1="38" x2="453.7" y2="38"/><line x1="296.2" y1="30" x2="296.2" y2="64" class="hk-guide"/><line x1="453.7" y1="30" x2="453.7" y2="64" class="hk-guide"/></g>
+          <text class="hk-blue-t" x="374.9" y="26" text-anchor="middle">15 m · 49 ft between the blue lines</text>
+          <g class="hk-dim"><line x1="60" y1="408.97600000000006" x2="689.9" y2="408.97600000000006"/><line x1="60" y1="400.97600000000006" x2="60" y2="416.97600000000006"/><line x1="689.9" y1="400.97600000000006" x2="689.9" y2="416.97600000000006"/><line x1="723.9" y1="64" x2="723.9" y2="379"/><line x1="715.9" y1="64" x2="731.9" y2="64"/><line x1="715.9" y1="379" x2="731.9" y2="379"/></g>
+          <text x="375" y="440.97600000000006" text-anchor="middle">60 m · 197 ft</text>
+          <text class="hk-note" x="375" y="470.97600000000006" text-anchor="middle">The NHL rink is a metre longer, 61 m</text>
+          <text x="751.9" y="221.5" text-anchor="middle" transform="rotate(90 751.9 221.5)">30 m · 98 ft</text>
+          </svg>
+        <p class="hk-extra-key"><i class="sw sw-extra"></i>The extra width of the international rink: two metres on each side, four in all</p>
+      </figure>
+
+      <div class="hk-diff">
+        <div><p class="hk-big">61 / 60 m</p><p class="hk-text">The length is almost the same, a metre apart.</p></div>
+        <div><p class="hk-big">+4 m</p><p class="hk-text">The international rink is four metres wider: 30 against 26.</p></div>
+        <div><p class="hk-big">15 m</p><p class="hk-text">Between the blue lines on both, so the three zones are the same size.</p></div>
+      </div>
+
+      <div class="hk-why">
+        <p class="hk-text">North America, the NHL included, plays on 200 &times; 85 feet. The rest of the world follows the international size set by the IIHF, the sport's governing body: 60 metres long and 26 to 30 wide, with 30 used at world championships.</p>
+        <p class="hk-text">Those extra metres give players more room to skate and pass, so international hockey tends to be wider and more open, while the narrower NHL ice keeps the boards close and play tighter. A typical club rink is about 60 &times; 30 metres, the international size.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone hk-tone" id="game" data-label="The game">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">The game</h2>
+        <p class="body pagesub">Two teams, one puck, one aim: get it over the other team's goal line. Everything else is how that is organised.</p>
+      </div></div>
+
+      <div class="hk-time" role="img" aria-label="A game is three periods of twenty minutes. Each tick marks a line change, about one a minute. One two-minute penalty is marked in gold.">
+        <div class="hk-per"><p class="hk-per-n">1st period</p><p class="hk-per-m">20 minutes</p><span class="hk-ticks"></span></div>
+        <div class="hk-per"><p class="hk-per-n">2nd period</p><p class="hk-per-m">20 minutes</p><span class="hk-pen"><b>2 min penalty</b></span><span class="hk-ticks"></span></div>
+        <div class="hk-per"><p class="hk-per-n">3rd period</p><p class="hk-per-m">20 minutes</p><span class="hk-ticks"></span></div>
+      </div>
+      <p class="hk-caption">Each tick is a line change, about one a minute. The gold block is a two-minute penalty, drawn to scale.</p>
+
+      <div class="hk-facts">
+        <div>
+          <h3 class="hk-sub">Six a side</h3>
+          <p class="hk-text">Five skaters, two defenders and three forwards, and a goalie. A team brings up to twenty-two players to a game, so most of the squad is waiting for its shift.</p>
+        </div>
+        <div>
+          <h3 class="hk-sub">Three periods</h3>
+          <p class="hk-text">Twenty minutes each, sixty in all. The clock stops at every whistle, so a game takes well over an hour from the first faceoff to the last.</p>
+        </div>
+        <div>
+          <h3 class="hk-sub violation">Two minutes</h3>
+          <p class="hk-text">Break a rule, say by tripping, hooking or holding, and you sit in the penalty box for two minutes. Your team plays a player short and the other side has a power play.</p>
+        </div>
+        <div>
+          <h3 class="hk-sub">One minute</h3>
+          <p class="hk-text">A shift is about a minute, 30 to 90 seconds at our level and shorter in a fast game. Then a teammate takes over, usually while play carries on. Nobody can sprint for an hour, so nobody has to.</p>
+        </div>
+      </div>
+
+      <div class="hk-also">
+        <div><p class="nm">A hard, fast puck</p><p class="hk-text">165 grams of hard rubber, and over 100 km/h off a good shot. It is why everyone on the ice wears a helmet with a cage.</p></div>
+        <div><p class="nm">No body checking</p><p class="hk-text">In our league contact is fine only when it comes from going for the puck. The full-checking game on TV is not the one we play.</p></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone" id="rules" data-label="Two rules">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">Two rules that stop the game</h2>
+        <p class="body pagesub">Offside and icing sound complicated, but they take five minutes to learn and explain most of the whistles you will hear.</p>
+      </div></div>
+
+      <div class="hk-call">
+        <div>
+          <h3 class="hk-sub violation">Offside</h3>
+          <p class="hk-text">Attacking players can't cross the blue line into the offensive zone before the puck does. Whistle, faceoff, reset.</p>
+        </div>
+        <figure class="hk-photo">
+          <svg class="hk-dia hk-play" viewBox="0 -22 640 294" role="img" aria-label="Offside: two attackers across the blue line before the puck">
+            <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
+            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
+            <line x1="320" y1="3" x2="320" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="3" opacity="0.5"/>
+
+            <circle cx="320" cy="136" r="48" fill="none" stroke="rgba(237,234,225,.18)" stroke-width="1.5"/>
+            <circle cx="320" cy="136" r="4" fill="var(--gold)"/>
+
+            <path d="M35 111 A25 25 0 0 1 35 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+            <path d="M605 111 A25 25 0 0 0 605 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+            <rect x="21" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+            <rect x="605" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+
+            <g stroke="rgba(237,234,225,.18)" stroke-width="1.5" fill="none">
+              <circle cx="99" cy="66" r="30"/>
+              <circle cx="99" cy="206" r="30"/>
+              <circle cx="541" cy="66" r="30"/>
+              <circle cx="541" cy="206" r="30"/>
+            </g>
+            <g fill="var(--gold)">
+              <circle cx="99" cy="66" r="4"/>
+              <circle cx="99" cy="206" r="4"/>
+              <circle cx="541" cy="66" r="4"/>
+              <circle cx="541" cy="206" r="4"/>
+              <circle cx="256" cy="66" r="4"/>
+              <circle cx="256" cy="206" r="4"/>
+              <circle cx="384" cy="66" r="4"/>
+              <circle cx="384" cy="206" r="4"/>
+            </g>
+
+            <!-- the offside line, emphasised -->
+            <line x1="400" y1="3" x2="400" y2="269" stroke="var(--gold)" stroke-width="5"/>
+            <text x="400" y="0" text-anchor="middle" class="hk-strong" fill="var(--gold)">Offside line</text>
+
+            <!-- puck, still behind the line -->
+            <!-- The play runs with the scroll (script at the foot of the
+                 page): data-from is where a piece starts relative to
+                 where it is drawn, data-span the part of the scroll it
+                 moves through. Without the script, or with reduced
+                 motion, the drawing is simply the moment of the whistle. -->
+            <line class="hk-trail" x1="262" y1="136" x2="351" y2="136" data-to="351" data-span="0,1" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <line class="hk-trail" x1="300" y1="70" x2="439" y2="70" data-to="439" data-span="0,.75" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <line class="hk-trail" x1="310" y1="200" x2="459" y2="200" data-to="459" data-span="0,.75" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <g data-from="-98,0" data-span="0,1">
+              <circle cx="360" cy="136" r="7" fill="var(--gold)"/>
+              <text x="360" y="106" text-anchor="middle" fill="rgba(237,234,225,.76)">puck</text>
+            </g>
+
+            <!-- attacking players: across the line before the puck -->
+            <circle cx="450" cy="70" r="9" fill="var(--gold)" data-from="-150,0" data-span="0,.75"/>
+            <circle cx="470" cy="200" r="9" fill="var(--gold)" data-from="-160,0" data-span="0,.75"/>
+            <text x="500" y="141" text-anchor="start" class="hk-strong" fill="var(--gold)" data-show=".8">Whistle</text>
+          </svg>
+          <figcaption class="hk-caption">The moment two attackers are already in the offensive zone while the puck is still behind the blue line &mdash; players crossed before the puck, so the whistle goes.</figcaption>
+        </figure>
+      </div>
+
+      <div class="hk-call">
+        <div>
+          <h3 class="hk-sub violation">Icing</h3>
+          <p class="hk-text">Shooting the puck the length of the ice past the opponent's goal line without it being touched stops play — teams can't just dump it and change.</p>
+        </div>
+        <figure class="hk-photo">
+          <svg class="hk-dia hk-play" viewBox="0 0 640 272" role="img" aria-label="Icing: a shot from the defensive zone crosses the far goal line untouched">
+            <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
+            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
+            <line x1="400" y1="3" x2="400" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
+            <line x1="320" y1="3" x2="320" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="3" opacity="0.5"/>
+
+            <circle cx="320" cy="136" r="48" fill="none" stroke="rgba(237,234,225,.18)" stroke-width="1.5"/>
+            <circle cx="320" cy="136" r="4" fill="var(--gold)"/>
+
+            <path d="M35 111 A25 25 0 0 1 35 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+            <path d="M605 111 A25 25 0 0 0 605 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+            <rect x="21" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+            <rect x="605" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+
+            <g stroke="rgba(237,234,225,.18)" stroke-width="1.5" fill="none">
+              <circle cx="99" cy="66" r="30"/>
+              <circle cx="99" cy="206" r="30"/>
+              <circle cx="541" cy="66" r="30"/>
+              <circle cx="541" cy="206" r="30"/>
+            </g>
+            <g fill="var(--gold)">
+              <circle cx="99" cy="66" r="4"/>
+              <circle cx="99" cy="206" r="4"/>
+              <circle cx="541" cy="66" r="4"/>
+              <circle cx="541" cy="206" r="4"/>
+              <circle cx="256" cy="66" r="4"/>
+              <circle cx="256" cy="206" r="4"/>
+              <circle cx="384" cy="66" r="4"/>
+              <circle cx="384" cy="206" r="4"/>
+            </g>
+
+            <!-- puck start, own end -->
+            <circle cx="55" cy="200" r="7" fill="none" stroke="var(--gold)" stroke-width="2"/>
+            <text x="14" y="232" text-anchor="start" fill="rgba(237,234,225,.76)">shot from own zone</text>
+
+            <!-- full-length flight path, untouched -->
+            <!-- the flight is uncovered as the puck travels (see the
+                 offside drawing above for how the scroll drives it) -->
+            <clipPath id="icingClip"><rect class="hk-reveal" x="0" y="0" width="640" height="272"/></clipPath>
+            <path d="M55 200 Q320 215 605 100" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="6 5" clip-path="url(#icingClip)"/>
+            <circle class="hk-fly" data-path="55,200,320,215,605,100" data-span="0,.85" cx="605" cy="100" r="7" fill="var(--gold)"/>
+
+            <!-- violation point -->
+            <text x="590" y="26" text-anchor="end" class="hk-strong" fill="var(--gold)" data-show=".8">Crosses goal line untouched</text>
+            <text x="320" y="30" text-anchor="middle" class="hk-note" fill="rgba(237,234,225,.76)">passes the centre line first — that's what makes it icing, not just a clear</text>
+          </svg>
+          <figcaption class="hk-caption">Shot from behind the centre line, travels the length of the ice, and no one touches it before the far goal line. Passing the centre line first is what makes it icing, not just a clear.</figcaption>
+        </figure>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone" id="zones" data-label="Zones">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">Reading the ice: three zones</h2>
+        <p class="body pagesub">The blue lines split the rink into three zones — this is the whole reason offside and icing exist. Tap a zone.</p>
+      </div></div>
+
+      <div class="hk-pair">
+        <svg id="zone-rink" viewBox="0 -14 640 324">
+          <!-- direction arrow -->
+          <line x1="60" y1="18" x2="580" y2="18" stroke="var(--ice)" stroke-width="1.2"/>
+          <path d="M580 18 L570 13 L570 23 Z" fill="var(--ice)"/>
+          <text x="320" y="8" text-anchor="middle" fill="var(--ice)">direction of attack</text>
+
+          <g transform="translate(0,38)">
+            <clipPath id="rinkClip"><rect x="3" y="3" width="634" height="266" rx="90"/></clipPath>
+
+            <!-- zone tints, clipped to rink shape -->
+            <g clip-path="url(#rinkClip)">
+              <rect class="zone-tint" data-zone="def" x="3" y="3" width="237" height="266" fill="rgba(147,169,184,.10)"/>
+              <rect class="zone-tint" data-zone="neutral" x="240" y="3" width="160" height="266" fill="rgba(237,234,225,.06)"/>
+              <rect class="zone-tint" data-zone="off" x="400" y="3" width="237" height="266" fill="rgba(247,195,37,.12)"/>
+            </g>
+
+            <!-- boards -->
+            <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
+
+            <!-- goal lines -->
+            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+
+            <!-- blue lines -->
+            <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.75"/>
+            <line x1="400" y1="3" x2="400" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.75"/>
+
+            <!-- centre red line -->
+            <line x1="320" y1="3" x2="320" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="3"/>
+
+            <!-- centre faceoff circle + dot -->
+            <circle cx="320" cy="136" r="48" fill="none" stroke="rgba(237,234,225,.18)" stroke-width="1.5"/>
+            <circle cx="320" cy="136" r="4" fill="var(--gold)"/>
+
+            <!-- goal creases -->
+            <path d="M35 111 A25 25 0 0 1 35 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+            <path d="M605 111 A25 25 0 0 0 605 161" fill="rgba(247,195,37,.08)" stroke="var(--gold)" stroke-width="1.5"/>
+
+            <!-- goals / nets -->
+            <rect x="21" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+            <rect x="605" y="122" width="14" height="28" fill="none" stroke="var(--ice)" stroke-width="2"/>
+
+            <!-- end-zone faceoff circles + dots -->
+            <g stroke="rgba(237,234,225,.18)" stroke-width="1.5" fill="none">
+              <circle cx="99" cy="66" r="30"/>
+              <circle cx="99" cy="206" r="30"/>
+              <circle cx="541" cy="66" r="30"/>
+              <circle cx="541" cy="206" r="30"/>
+            </g>
+            <g fill="var(--gold)">
+              <circle cx="99" cy="66" r="4"/>
+              <circle cx="99" cy="206" r="4"/>
+              <circle cx="541" cy="66" r="4"/>
+              <circle cx="541" cy="206" r="4"/>
+            </g>
+
+            <!-- neutral-zone dots -->
+            <g fill="var(--gold)">
+              <circle cx="256" cy="66" r="4"/>
+              <circle cx="256" cy="206" r="4"/>
+              <circle cx="384" cy="66" r="4"/>
+              <circle cx="384" cy="206" r="4"/>
+            </g>
+
+            <!-- zone labels -->
+            <text x="120" y="244" text-anchor="middle" class="hk-strong" fill="rgba(237,234,225,.86)" pointer-events="none">Defensive</text>
+            <text x="320" y="244" text-anchor="middle" class="hk-strong" fill="rgba(237,234,225,.86)" pointer-events="none">Neutral</text>
+            <text x="518" y="244" text-anchor="middle" class="hk-strong" fill="rgba(237,234,225,.86)" pointer-events="none">Offensive</text>
+
+            <!-- clickable overlays on top so hover/active works over all detail -->
+            <g clip-path="url(#rinkClip)">
+              <rect class="zone-hotspot" data-zone="def" x="3" y="3" width="237" height="266" fill="transparent"/>
+              <rect class="zone-hotspot" data-zone="neutral" x="240" y="3" width="160" height="266" fill="transparent"/>
+              <rect class="zone-hotspot" data-zone="off" x="400" y="3" width="237" height="266" fill="transparent"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="hk-list" id="zone-list">
+          <button class="hk-item" data-zone="def"><span class="key key--sq key--def"></span><span><span class="nm">Defensive zone</span><span class="ds">The area in front of your own net. Priority: break up the attack, block shots, and get the puck out. This is where icing calls start.</span></span></button>
+          <button class="hk-item" data-zone="neutral"><span class="key key--sq key--neutral"></span><span><span class="nm">Neutral zone</span><span class="ds">The buffer between the two blue lines. This is where the offside rule lives: attackers can't cross the far blue line ahead of the puck.</span></span></button>
+          <button class="hk-item" data-zone="off"><span class="key key--sq key--off"></span><span><span class="nm">Offensive zone</span><span class="ds">The attacking zone, in front of the opponent's net. Once your team is set up here, you can pass and shoot freely, until the puck leaves the zone.</span></span></button>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone hk-tone" id="glossary" data-label="Glossary">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-split">
+      <div>
+        <div class="phead"><div>
+        <h2 class="disp d3">Words you'll hear on the bench</h2>
+        <p class="body pagesub">The five terms that come up in almost every game.</p>
+      </div></div>
+      </div>
+      <div class="hk-glossary">
+        <div class="hk-term"><h3 class="hk-sub word">Faceoff</h3><p class="def">Two players battle for the puck as an official drops it — how play restarts after every stoppage.</p></div>
+        <div class="hk-term"><h3 class="hk-sub word">Power play</h3><p class="def">One team has more skaters on the ice because the other is serving a penalty — the best scoring chance in the game.</p></div>
+        <div class="hk-term"><h3 class="hk-sub word">Hat-trick</h3><p class="def">One player scores three goals in a single game. Fans traditionally throw their hats on the ice.</p></div>
+        <div class="hk-term"><h3 class="hk-sub word">Board check</h3><p class="def">Legally checking an opponent into the boards (the wall) to separate them from the puck.</p></div>
+        <div class="hk-term"><h3 class="hk-sub word">Shootout</h3><p class="def">One-on-one against the goalie, used to settle a game that's still tied after overtime.</p></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone" id="signals" data-label="Signals">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">What the ref is signalling</h2>
+        <p class="body pagesub">The whistle blew — here's how to read the arms before the announcer catches up. These are the nine penalty signals you'll see most often; a minor penalty means two minutes in the box.</p>
+      </div></div>
+      <div class="hk-sigs">
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling elbowing" data-n="3" style="--n:3;--cw:185;--sprite:url(assets/signals/anim/elbowing.webp)"></div></div>
+          <div class="sig-name">Elbowing</div>
+          <div class="sig-desc">Tapping either elbow with the opposite hand.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling high-sticking" data-n="3" style="--n:3;--cw:185;--sprite:url(assets/signals/anim/high-sticking.webp)"></div></div>
+          <div class="sig-name">High-sticking</div>
+          <div class="sig-desc">Both fists clenched, one above the other, the top one at forehead height.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling holding" data-n="3" style="--n:3;--cw:185;--sprite:url(assets/signals/anim/holding.webp)"></div></div>
+          <div class="sig-name">Holding</div>
+          <div class="sig-desc">Clasping the wrist of one hand with the other hand.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling holding the stick" data-n="3" style="--n:3;--cw:189;--sprite:url(assets/signals/anim/holding-the-stick.webp)"></div></div>
+          <div class="sig-name">Holding the stick</div>
+          <div class="sig-desc">Two-part signal: first the holding signal, then miming a stick held with both hands.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling roughing" data-n="3" style="--n:3;--cw:193;--sprite:url(assets/signals/anim/roughing.webp)"></div></div>
+          <div class="sig-name">Roughing</div>
+          <div class="sig-desc">Fist clenched, arm extended straight out to the side.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling interference" data-n="3" style="--n:3;--cw:185;--sprite:url(assets/signals/anim/interference.webp)"></div></div>
+          <div class="sig-name">Interference</div>
+          <div class="sig-desc">Arms crossed with clenched fists in front of the chest — checking a player who doesn’t have the puck.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling slashing" data-n="4" style="--n:4;--cw:188;--sprite:url(assets/signals/anim/slashing.webp)"></div></div>
+          <div class="sig-name">Slashing</div>
+          <div class="sig-desc">One chop with the edge of the hand across the opposite wrist.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling tripping" data-n="3" style="--n:3;--cw:185;--sprite:url(assets/signals/anim/tripping.webp)"></div></div>
+          <div class="sig-name">Tripping</div>
+          <div class="sig-desc">Striking the leg with either hand below the knee, keeping both skates on the ice.</div>
+          <div class="sig-tag">Minor · 2 min</div>
+        </div>
+        <div class="hk-sig">
+          <div class="sig-fig"><div class="sig-anim" role="img" aria-label="Referee signalling penalty shot" data-n="3" style="--n:3;--cw:189;--sprite:url(assets/signals/anim/penalty-shot.webp)"></div></div>
+          <div class="sig-name">Penalty shot</div>
+          <div class="sig-desc">Arms crossed above the head — the fouled player gets a one-on-one against the goalie.</div>
+          <div class="sig-tag">Penalty shot</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone hk-tone" id="b2" data-label="Getting into it">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-bh">
+      <p class="hk-bn" aria-hidden="true">2</p>
+      <div>
+        <h2 class="disp d3">Getting into it</h2>
+        <p class="body pagesub">For when the basics make sense and you want to know how the game is built.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- The ice machine. A 3D model built from the four-view drawing
+     and turned by the scroll: js/zamboni.js has the model and the
+     behaviour, the hk-zam styles above have the layout. Each fact
+     belongs to one view, in this order: side, front, top, rear,
+     three-quarter. -->
+<section class="panel bone on-bone" id="machine" data-label="Ice machine">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-zam" id="zam">
+      <div class="hk-zam-stage">
+        <div class="hk-zam-head">
+          <div class="phead"><div>
+            <h2 class="disp d3">The ice machine</h2>
+            <p class="body pagesub">Between periods the players leave and this drives out. A few minutes later the ice is new. Scroll to walk around it.</p>
+          </div></div>
+        </div>
+        <div class="hk-zam-view" role="img" aria-label="A 3D model of an ice resurfacing machine that turns as you scroll"></div>
+        <div class="hk-zam-facts">
+          <div class="hk-zam-fact">
+            <p class="hk-zam-step">1 / 5</p>
+            <p class="hk-zam-fig">1949</p>
+            <h3 class="hk-sub">Built by a rink owner</h3>
+            <p class="hk-text">Frank Zamboni ran an ice rink in Paramount, California, and was tired of how long it took to clean. He spent years in his workshop on a machine that could do it in one pass; the first one that worked, the Model A, rolled out in 1949.</p>
+          </div>
+          <div class="hk-zam-fact">
+            <p class="hk-zam-step">2 / 5</p>
+            <p class="hk-zam-fig">15 <small>km/h</small></p>
+            <h3 class="hk-sub">Flat out, a slow bike ride</h3>
+            <p class="hk-text">A magazine once put one on a test track and clocked 9.7 mph, a little over 15 km/h. On the ice it goes slower still: the driver is laying a sheet of water, not racing the clock.</p>
+          </div>
+          <div class="hk-zam-fact">
+            <p class="hk-zam-step">3 / 5</p>
+            <p class="hk-zam-fig">1.2 <small>km</small></p>
+            <h3 class="hk-sub">One clean-up, one long lap</h3>
+            <p class="hk-text">From above you see the pattern: overlapping ovals from the boards inward. Added up, the machine covers about three quarters of a mile every time it cleans the ice, and it does that several times a game night.</p>
+          </div>
+          <div class="hk-zam-fact">
+            <p class="hk-zam-step">4 / 5</p>
+            <p class="hk-zam-fig">26 <small>kg</small></p>
+            <h3 class="hk-sub">The work happens at the back</h3>
+            <p class="hk-text">The sled it drags holds a steel blade weighing about 26 kg that shaves the top off the ice. Augers carry the shavings forward into the big tank, and a cloth behind the blade spreads warm water that freezes into the new surface.</p>
+          </div>
+          <div class="hk-zam-fact">
+            <p class="hk-zam-step">5 / 5</p>
+            <p class="hk-zam-fig">15 <small>min</small></p>
+            <h3 class="hk-sub">It used to take a crew and an hour</h3>
+            <p class="hk-text">Before the machine, three or four people scraped the rink, shovelled the snow, sprayed water and waited: more than an hour each time. The Model A did the same job, alone, in about fifteen minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone hk-tone" id="b3" data-label="Want to play">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-bh">
+      <p class="hk-bn" aria-hidden="true">3</p>
+      <div>
+        <h2 class="disp d3">Want to play?</h2>
+        <p class="body pagesub">For anyone who wants to try, and for everyone who already does.</p>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="panel bone on-bone" id="gear" data-label="Gear">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk">
+      <div class="phead"><div>
+        <h2 class="disp d3">The gear, explained</h2>
+        <p class="body pagesub">Hockey is fast and physical, so the equipment isn't optional — every piece is there for a reason.</p>
+      </div></div>
+
+      <div class="hk-toggle">
+        <button class="active" data-kit="player">Player</button>
+        <button data-kit="goalie">Goalie</button>
+      </div>
+
+      <div class="hk-equiplayout">
+        <svg class="hk-figure hk-px" id="equip-figure" data-kit="player" viewBox="0 0 300 460">
+          <defs><filter id="hk-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d1"/>
+              <feFlood flood-color="#F7C325" result="c1"/>
+              <feComposite in="c1" in2="d1" operator="in" result="o1"/>
+              <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d2"/>
+              <feFlood flood-color="#111417" result="c2"/>
+              <feComposite in="c2" in2="d2" operator="in" result="o2"/>
+              <feMerge><feMergeNode in="o1"/><feMergeNode in="o2"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter><clipPath id="cp-player-stick"><polygon points="230.6,120.4 248.2,120.4 246.2,223.1 240.4,408.9 265.3,421.1 265.3,448 241.3,443.1 231.6,413.8"/></clipPath><clipPath id="cp-player-pants"><polygon points="84.9,254.9 212,254.9 209.6,320.9 84.9,320.9"/></clipPath><clipPath id="cp-player-shins"><polygon points="89.8,316 207.1,316 204.7,384.4 168,390.3 158.2,386.9 128.9,390.3 89.8,384.4"/></clipPath><clipPath id="cp-player-skates"><polygon points="70.2,384.4 131.3,382 133.8,438.2 70.2,440.7"/><polygon points="165.6,382 224.2,384.4 229.1,438.2 170.4,443.1"/></clipPath><clipPath id="cp-player-shoulders"><polygon points="62.9,113.1 109.3,100.9 141.1,121.4 160.7,113.1 192.4,100.9 229.1,113.1 248.7,154.7 253.6,213.3 219.3,225.6 214.4,252.4 207.1,254.9 94.7,254.9 84.9,225.6 45.8,218.2 46.8,169.3"/></clipPath><clipPath id="cp-player-helmet"><polygon points="108.4,27.6 119.1,10.4 182.7,10.4 194.9,30 194.9,81.3 182.7,105.8 158.2,113.1 141.1,113.1 119.1,100.9 108.4,81.3"/></clipPath><clipPath id="cp-player-gloves"><polygon points="36,223.1 82.4,220.7 86.4,262.2 82.4,301.3 55.6,301.3 38.4,281.8"/><polygon points="214.4,225.6 253.6,223.1 263.3,252.4 258.4,286.7 229.1,296.4 215.9,272"/></clipPath></defs>
+          <line class="hk-ice" x1="20" y1="452" x2="290" y2="452"/>
+          <image class="hk-base" href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" role="img" aria-label="Pixel-art hockey skater, number 7"/>
+          <g class="hotspot" role="button" tabindex="0" data-part="stick"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-stick)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="pants"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-pants)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="shins"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-shins)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="skates"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-skates)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="shoulders"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-shoulders)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="helmet"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-helmet)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="gloves"><image href="assets/gear/player.webp" x="36" y="8" width="229.3" height="440" clip-path="url(#cp-player-gloves)"/></g>
+          <g class="hk-pin" data-part="helmet"><line x1="109.3" y1="56.9" x2="27" y2="56.9"/><circle cx="18" cy="56.9" r="9"/><text x="18" y="56.9">1</text></g>
+          <g class="hk-pin" data-part="shoulders"><line x1="46.8" y1="159.6" x2="27" y2="159.6"/><circle cx="18" cy="159.6" r="9"/><text x="18" y="159.6">2</text></g>
+          <g class="hk-pin" data-part="gloves"><line x1="259.9" y1="262.2" x2="277" y2="262.2"/><circle cx="286" cy="262.2" r="9"/><text x="286" y="262.2">3</text></g>
+          <g class="hk-pin" data-part="stick"><line x1="247.2" y1="122.9" x2="277" y2="122.9"/><circle cx="286" cy="122.9" r="9"/><text x="286" y="122.9">4</text></g>
+          <g class="hk-pin" data-part="pants"><line x1="84.9" y1="286.7" x2="27" y2="286.7"/><circle cx="18" cy="286.7" r="9"/><text x="18" y="286.7">5</text></g>
+          <g class="hk-pin" data-part="shins"><line x1="90.8" y1="350.2" x2="27" y2="350.2"/><circle cx="18" cy="350.2" r="9"/><text x="18" y="350.2">6</text></g>
+          <g class="hk-pin" data-part="skates"><line x1="71.2" y1="413.8" x2="27" y2="413.8"/><circle cx="18" cy="413.8" r="9"/><text x="18" y="413.8">7</text></g>
+        </svg>
+        <svg class="hk-figure hk-px" id="equip-figure-goalie" data-kit="goalie" hidden viewBox="0 0 300 460">
+          <defs><clipPath id="cp-goalie-pants"><polygon points="95,233.9 224.6,236.8 222.1,259.8 163.4,267.1 148.8,267.1 97.4,262.2"/></clipPath><clipPath id="cp-goalie-shins"><polygon points="80.3,254.9 151.2,257.3 155.1,389.3 146.3,408.9 82.8,413.8 70.6,399.1 82.8,301.3"/><polygon points="161,257.3 222.1,262.2 224.6,301.3 244.1,394.2 239.2,413.8 175.7,428.4 161,399.1"/></clipPath><clipPath id="cp-goalie-skates"><polygon points="70.6,404 151.2,413.8 148.8,443.1 73,443.1"/><polygon points="175.7,423.6 244.1,408.9 246.6,443.1 180.6,445.6"/></clipPath><clipPath id="cp-goalie-stick"><polygon points="29,196.2 87.7,196.2 95,237.8 87.7,281.8 53.4,279.3 29,262.2"/><polygon points="30.5,160.5 45.6,160.5 59.3,201.1 77.9,242.7 63.2,252.4"/><polygon points="65.7,281.8 83.8,281.8 102.3,345.3 121.9,386.9 156.1,416.2 192.8,426.5 192.8,445.6 139,445.6 107.2,413.8 86.7,369.8 66.2,311.1"/></clipPath><clipPath id="cp-goalie-shoulders"><polygon points="65.7,113.1 117,100.9 139,122.9 161,122.9 190.3,100.9 239.2,113.1 258.8,154.7 261.2,203.6 234.3,208.4 239.2,233.9 92.6,233.9 92.6,223.1 58.3,201.1 55.9,169.3"/></clipPath><clipPath id="cp-goalie-gloves"><polygon points="217.2,208.4 261.2,206 268.6,237.8 263.7,272 234.3,289.1 217.2,262.2"/></clipPath><clipPath id="cp-goalie-helmet"><polygon points="117,17.8 134.1,8 175.7,8 190.3,22.7 192.8,81.3 185.4,98.4 161,122.9 139,122.9 124.3,100.9 116,66.7"/></clipPath></defs>
+          <line class="hk-ice" x1="20" y1="452" x2="290" y2="452"/>
+          <image class="hk-base" href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" role="img" aria-label="Pixel-art goalie, number 1"/>
+          <g class="hotspot" role="button" tabindex="0" data-part="pants"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-pants)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="skates"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-skates)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="shins"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-shins)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="stick"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-stick)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="shoulders"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-shoulders)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="gloves"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-gloves)"/></g>
+          <g class="hotspot" role="button" tabindex="0" data-part="helmet"><image href="assets/gear/goalie.webp" x="29" y="8" width="242.5" height="440" clip-path="url(#cp-goalie-helmet)"/></g>
+          <g class="hk-pin" data-part="helmet"><line x1="190.3" y1="56.9" x2="277" y2="56.9"/><circle cx="286" cy="56.9" r="9"/><text x="286" y="56.9">1</text></g>
+          <g class="hk-pin" data-part="shoulders"><line x1="258.8" y1="154.7" x2="277" y2="154.7"/><circle cx="286" cy="154.7" r="9"/><text x="286" y="154.7">2</text></g>
+          <g class="hk-pin" data-part="gloves"><line x1="263.7" y1="218.2" x2="277" y2="218.2"/><circle cx="286" cy="218.2" r="9"/><text x="286" y="218.2">3</text></g>
+          <g class="hk-pin" data-part="stick"><line x1="43.7" y1="179.1" x2="24" y2="179.1"/><circle cx="15" cy="179.1" r="9"/><text x="15" y="179.1">4</text></g>
+          <g class="hk-pin" data-part="pants"><line x1="222.1" y1="254.9" x2="277" y2="254.9"/><circle cx="286" cy="254.9" r="9"/><text x="286" y="254.9">5</text></g>
+          <g class="hk-pin" data-part="shins"><line x1="239.2" y1="350.2" x2="277" y2="350.2"/><circle cx="286" cy="350.2" r="9"/><text x="286" y="350.2">6</text></g>
+          <g class="hk-pin" data-part="skates"><line x1="58.3" y1="433.3" x2="24" y2="433.3"/><circle cx="15" cy="433.3" r="9"/><text x="15" y="433.3">7</text></g>
+        </svg>
+
+        <div>
+          <p class="hk-text" id="equip-desc">Seven pieces of kit, each answering a different way the game can hurt you or slow you down.</p>
+          <div class="hk-list hk-list--gear" id="equip-list"></div>
+          <p class="hk-fact" id="fun-fact">A full outfield kit weighs roughly <b>8–10 kg</b>, before the skates even touch the ice.</p>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- The send-off, on the second paper tone like the glossary. -->
+<section class="panel bone on-bone hk-tone" id="closing" data-label="Ready">
+  <div class="panel__in">
+    <div class="wrap"><div class="hk hk-close">
+      <h2 class="disp d3">Ready for all sixty minutes</h2>
+      <div>
+        <p class="body">Come see it live &mdash; or read up on how we got here.</p>
+        <div class="hk-ctas">
+          <a class="btn btn-gold" href="games.html">See the next game</a>
+          <a class="btn" href="history.html">Team history</a>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ===== SHARED FOOTER - identical on every page =====
+     A page-level element after </main>, not a panel of its own:
+     it takes exactly the height its four columns need plus its
+     own breathing room, and never a screen more. -->
+  <footer class="sitefoot">
+    <div class="wrap">
+      <div class="fgrid row g-4">
+        <div class="fcol col-12 col-lg-3">
+          <div class="wordmark"><span class="n">Slapping Studs</span><span class="s">SIJHV &middot; EST. 1982 &middot; ENSCHEDE</span></div>
+          <p class="body" data-ed="ft.b">The oldest student ice hockey association in the Netherlands, affiliated with the University of Twente.</p>
+        </div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+      </div>
+      <div class="fbot">
+        <span>Design proposal &middot; 2026 &middot; not the live site</span>
+        <span data-ed="ft.meta">Postbus 217, 7500 AE Enschede &middot; bestuur@slappingstuds.nl</span>
+      </div>
+    </div>
+  </footer>
+<!-- ===== /SHARED FOOTER ===== -->
+
+
+<!-- admin layer: bar, drawer scrim, drawer, toast -->
+<div class="adminbar" id="adminbar"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+
+<!-- Load order: content, roles and the URL map, then the engine.
+     Plain scripts, not modules, so a page can be opened straight
+     from disk without a local server. -->
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/routes.js"></script>
+<script src="js/core.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/views.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+<!-- Hockey 101 only: the 3D ice machine -->
+<script src="js/three.min.js"></script>
+<script src="js/zamboni.js"></script>
+<script>
+/* Hockey 101 page behaviour: rail, zones, positions, gear.
+   Scoped so nothing leaks next to the site's own globals. */
+(function(){
+"use strict";
+// ---- rail: active tab follows the section on screen ----
+const tabs = document.querySelectorAll('.hk-tab');
+const sections = [...tabs].map(b => document.getElementById(b.dataset.target));
+tabs.forEach(b => b.addEventListener('click', () => {
+  document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth'});
+}));
+function updateRail(){
+  let idx = 0;
+  // the rail wraps to two rows on phones, so read where it ends
+  const line = document.getElementById('hkrail').getBoundingClientRect().bottom + 60;
+  sections.forEach((s,i) => { if (s.getBoundingClientRect().top < line) idx = i; });
+  tabs.forEach((b,i) => b.classList.toggle('active', i===idx));
+}
+window.addEventListener('scroll', updateRail, {passive:true});
+updateRail();
+
+// ---- zones: the rink and its legend mark each other ----
+const zoneTints = document.querySelectorAll('.zone-tint');
+const zoneItems = document.querySelectorAll('#zone-list .hk-item');
+function pickZone(zone){
+  zoneTints.forEach(t => t.classList.toggle('active', t.dataset.zone === zone));
+  zoneItems.forEach(i => i.classList.toggle('active', i.dataset.zone === zone));
+}
+function hoverZone(zone){
+  zoneTints.forEach(t => t.classList.toggle('hover', t.dataset.zone === zone));
+}
+document.querySelectorAll('.zone-hotspot').forEach(z => {
+  z.addEventListener('click', () => pickZone(z.dataset.zone));
+  z.addEventListener('mouseenter', () => hoverZone(z.dataset.zone));
+  z.addEventListener('mouseleave', () => hoverZone(null));
+});
+zoneItems.forEach(i => {
+  i.addEventListener('click', () => pickZone(i.dataset.zone));
+  i.addEventListener('mouseenter', () => hoverZone(i.dataset.zone));
+  i.addEventListener('mouseleave', () => hoverZone(null));
+});
+
+// ---- equipment: the list carries the same numbers as the pins ----
+const partOrder = ['helmet','shoulders','gloves','stick','pants','shins','skates'];
+const playerParts = {
+  helmet:   ["Helmet + visor", "Mandatory. A cage or visor guards against sticks and pucks at face height, the most common serious injury without it."],
+  shoulders:["Shoulder pads", "Padding across the chest, back, shoulders and upper arms. Absorbs checks and blocked shots without slowing your swing."],
+  gloves:   ["Gloves", "Protect the hands and wrists from slashes and falls, while still letting you feel the stick precisely."],
+  stick:    ["Stick", "Curved blade for handling and shooting the puck; length and flex are chosen per player and position."],
+  pants:    ["Girdle / shorts", "Heavily padded shorts covering hips, thighs and tailbone, where most of the checking impact lands."],
+  shins:    ["Shin guards + socks", "Hard shells over the knee and shin, worn under the team socks. They take blocked shots and stick blades all game."],
+  skates:   ["Skates", "Stiff boot for ankle support plus a steel blade, built for hard stops and sharp direction changes, not comfort."]
+};
+const goalieParts = {
+  helmet:   ["Mask", "A full cage-and-shell mask built to take direct shots at 100+ km/h without transferring the impact."],
+  shoulders:["Chest & arm protector", "Oversized and heavily padded: a big, safe surface to block shots with, not something to move quickly in."],
+  gloves:   ["Trapper (catch glove)", "One hand wears this padded mitt built purely for catching the puck out of the air."],
+  stick:    ["Blocker + goalie stick", "The other hand carries a flat paddle glove and a wide-bladed stick for pad saves and clears."],
+  pants:    ["Goalie pants", "Wider and thicker than a skater's, padded to close the gap between the chest protector and the leg pads."],
+  shins:    ["Leg pads", "Large padded shields down each leg, the reason a goalie's silhouette looks nothing like a skater's."],
+  skates:   ["Goalie skates", "Lower profile with less curve, built for lateral sliding across the crease rather than speed up ice."]
+};
+let currentKit = playerParts;
+const figures = document.querySelectorAll('.hk-figure');
+const equipList = document.getElementById('equip-list');
+function renderParts(){
+  equipList.innerHTML = partOrder.map((p,i) =>
+    '<button class="hk-item" data-part="'+p+'"><span class="key">'+(i+1)+'</span><span><span class="nm"></span><span class="ds"></span></span></button>').join('');
+  equipList.querySelectorAll('.hk-item').forEach(item => {
+    const [name, desc] = currentKit[item.dataset.part];
+    item.querySelector('.nm').textContent = name;
+    item.querySelector('.ds').textContent = desc;
+    item.addEventListener('click', () => pickPart(item.dataset.part));
+  });
+}
+function clearFigures(){
+  figures.forEach(f => {
+    f.classList.remove('has-active');
+    f.querySelectorAll('.hotspot, .hk-pin').forEach(x => x.classList.remove('active'));
+  });
+}
+function pickPart(part){
+  const fig = [...figures].find(f => !f.hasAttribute('hidden'));
+  clearFigures();
+  fig.classList.add('has-active');
+  fig.querySelectorAll('.hotspot, .hk-pin').forEach(x => x.classList.toggle('active', x.dataset.part === part));
+  equipList.querySelectorAll('.hk-item').forEach(i => i.classList.toggle('active', i.dataset.part === part));
+}
+document.querySelectorAll('.hotspot').forEach(h => {
+  h.addEventListener('click', () => pickPart(h.dataset.part));
+  h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickPart(h.dataset.part); } });
+});
+document.querySelectorAll('.hk-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.hk-toggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const goalie = btn.dataset.kit === 'goalie';
+    currentKit = goalie ? goalieParts : playerParts;
+    figures.forEach(f => { if (f.dataset.kit === btn.dataset.kit) f.removeAttribute('hidden'); else f.setAttribute('hidden', ''); });
+    clearFigures();
+    renderParts();
+    document.getElementById('equip-desc').textContent = goalie
+      ? "The goalie kit looks like a different sport. Every piece is oversized for one job: blocking."
+      : "Seven pieces of kit, each answering a different way the game can hurt you or slow you down.";
+    document.getElementById('fun-fact').innerHTML = goalie
+      ? 'A full goalie kit can weigh <b>15–18 kg</b>, nearly double an outfield player\'s.'
+      : 'A full outfield kit weighs roughly <b>8–10 kg</b>, before the skates even touch the ice.';
+  });
+});
+renderParts();
+
+// ---- offside and icing play out as the reader scrolls past ----
+// Progress runs from 0, when a drawing comes up from the bottom of
+// the screen, to 1, when it reaches the middle; scrolling back up
+// rewinds it. With reduced motion the drawings stay at the whistle.
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plays = document.querySelectorAll('.hk-play');
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+const span = (el, p) => {
+  const [a, b] = (el.dataset.span || '0,1').split(',').map(Number);
+  return ease(clamp01((p - a) / (b - a)));
+};
+function drawPlay(svg, p){
+  svg.querySelectorAll('[data-from]').forEach(el => {
+    const [dx, dy] = el.dataset.from.split(',').map(Number);
+    const k = 1 - span(el, p);
+    el.setAttribute('transform', 'translate(' + (dx*k).toFixed(1) + ' ' + (dy*k).toFixed(1) + ')');
+  });
+  svg.querySelectorAll('.hk-trail').forEach(el => {
+    const x1 = +el.getAttribute('x1');
+    el.setAttribute('x2', (x1 + (+el.dataset.to - x1) * span(el, p)).toFixed(1));
+  });
+  svg.querySelectorAll('.hk-fly').forEach(el => {
+    const [x0, y0, cx, cy, x1, y1] = el.dataset.path.split(',').map(Number);
+    const t = span(el, p), u = 1 - t;
+    const x = u*u*x0 + 2*u*t*cx + t*t*x1, y = u*u*y0 + 2*u*t*cy + t*t*y1;
+    el.setAttribute('cx', x.toFixed(1));
+    el.setAttribute('cy', y.toFixed(1));
+    svg.querySelectorAll('.hk-reveal').forEach(r => r.setAttribute('width', x.toFixed(1)));
+  });
+  svg.querySelectorAll('[data-show]').forEach(el => {
+    const from = +el.dataset.show;
+    el.style.opacity = clamp01((p - from) / (1 - from));
+  });
+}
+function updatePlays(){
+  const vh = window.innerHeight;
+  plays.forEach(svg => {
+    const r = svg.getBoundingClientRect();
+    const mid = r.top + r.height / 2;
+    drawPlay(svg, still ? 1 : clamp01((vh * .95 - mid) / (vh * .45)));
+  });
+}
+window.addEventListener('scroll', updatePlays, {passive:true});
+window.addEventListener('resize', updatePlays);
+updatePlays();
+})();
+</script>
+<script>
+// Signal strips: play the referee's motion while it is on screen, rest on
+// the final pose otherwise (and always, with reduced motion).
+(function(){
+  const els=document.querySelectorAll('.sig-anim');
+  if(!els.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{threshold:.5});
+  els.forEach(el=>{el.classList.add('armed');io.observe(el);});
+})();
+</script>
+</body>
+</html>

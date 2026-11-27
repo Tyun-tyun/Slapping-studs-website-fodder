@@ -1,0 +1,129 @@
+/* ============================================================
+   base.css — reset, typography scale, buttons, form controls,
+   and the photo placeholder. Nothing here is page-specific.
+   ============================================================ */
+
+*{box-sizing:border-box}
+
+/* In-page anchors glide rather than jump. Honour the system
+   setting for anyone who has asked for less motion. */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--bone);
+  font-family:var(--disp);
+  font-stretch:100%;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* --- display type ------------------------------------------
+   .d1 … .d4 is the whole scale. Do not invent sizes between
+   them; if something needs a new size, add it here.           */
+.disp{
+  font-family:var(--disp);
+  font-stretch:var(--disp-width);
+  font-weight:var(--disp-weight);
+  text-transform:uppercase;
+  line-height:.88;
+  margin:0;
+  text-wrap:balance;
+}
+.d1{font-size:clamp(52px,10.5vw,158px)}
+.d2{font-size:clamp(38px,6.2vw,90px)}
+.d3{font-size:clamp(26px,3.4vw,50px)}
+.d4{font-size:clamp(19px,2vw,28px)}
+
+/* --- utility type ------------------------------------------ */
+/* Small text is the text face in sentence case at 14px - the
+   second size of the page, never a tracked capital label. */
+.mono{font-family:var(--mono);font-size:14px;letter-spacing:0;font-weight:500}
+.eyebrow{font-family:var(--mono);font-size:15px;letter-spacing:0;color:var(--ice);font-weight:500}
+.eyebrow b{color:var(--gold);font-weight:600}
+.body{font-size:17px;line-height:1.6;max-width:64ch;color:rgba(237,234,225,.88);font-stretch:100%}
+.on-bone .body{color:var(--ink-b)}
+
+/* --- buttons ------------------------------------------------
+   Flat, square, one fill. Sentence case at the text size. */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0;
+  padding:13px 22px;border:2px solid var(--bone);color:var(--bone);
+  text-decoration:none;background:transparent;cursor:pointer;
+  transition:background .18s,color .18s,transform .12s;
+}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#141210;font-weight:700}
+.btn-gold:hover{background:#ffd257;border-color:#ffd257;color:#141210}
+.btn-sm{padding:9px 16px;font-size:14px}
+.on-bone .btn{border-color:var(--ink);color:var(--ink)}
+.on-bone .btn:hover{background:var(--ink);color:var(--bone)}
+
+/* text link with a rule under it — the site's only link style */
+.tlink{
+  font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:0;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;border:0;padding:0;
+  color:var(--gold);background:none;cursor:pointer;
+}
+.tlink:hover{color:var(--bone)}
+/* gold has almost no contrast on the paper sections — drop to a
+   dark amber there (same value the news links already use inline) */
+.on-bone .tlink{color:#6B5200}
+.on-bone .tlink:hover{color:var(--ink)}
+
+/* --- forms -------------------------------------------------- */
+form{display:grid;gap:14px;max-width:560px}
+label{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:0;color:rgba(237,234,225,.82);display:block;margin-bottom:7px}
+.on-bone label{color:var(--ink)}
+input,select,textarea{
+  width:100%;background:var(--ink2);border:1px solid var(--line-d);color:var(--bone);
+  padding:12px 14px;font-family:var(--disp);font-size:16px;border-radius:0;
+}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+
+/* --- photo slot ---------------------------------------------
+   Every image on the site is a .ph. While there is no photo it
+   is a flat tone one step off the page with its caption, so a
+   page never fakes photography it does not have - and never
+   dresses the gap up as texture either.
+   To drop a real photo in, add data-img:
+     <div class="ph" data-img="assets/photos/hero-squad-2026.jpg"></div>
+   js/views.js applies it as a background image.                */
+.ph{
+  position:relative;
+  background-color:var(--ink3);
+  background-size:cover;background-position:center;
+  overflow:hidden;
+}
+.on-bone .ph:not(.has-photo){background-color:var(--bone4)}
+.ph::after{
+  content:attr(data-ph);position:absolute;left:14px;bottom:12px;right:14px;
+  font-family:var(--mono);font-size:14px;letter-spacing:0;
+  color:rgba(237,234,225,.7);
+}
+.on-bone .ph::after{color:var(--ink-m)}
+.ph.has-photo::before,.ph.has-photo::after{display:none}
+/* Credit for a found picture: small, on the picture's own corner. */
+.phcredit{position:absolute;right:0;bottom:0;z-index:3;font-size:13px;line-height:1.3;padding:4px 8px;color:var(--bone);background:rgba(12,13,14,.72)}
+.phcredit a{color:inherit}
+/* The same credit when it sits as a line of text under a picture. */
+.credit{font-size:13px;line-height:1.5;color:rgba(237,234,225,.66);margin:12px 0 0}
+.credit a{color:inherit}
+.on-bone .credit{color:var(--ink-m)}
+
+/* --- editorial note box (proposal only — delete when live) --- */
+.note{border:1px dashed rgba(247,195,37,.5);background:rgba(247,195,37,.05);padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.7;color:rgba(237,234,225,.72)}
+.note b{color:var(--gold);font-size:14px;display:block;margin-bottom:6px}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}

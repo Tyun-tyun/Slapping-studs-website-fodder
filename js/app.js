@@ -151,7 +151,7 @@
     document.addEventListener("click", function(e){
       var t = e.target.closest(
         "[data-login],[data-act],[data-add],[data-edit],[data-del],[data-dup],"+
-        "[data-tab],[data-filt],[data-sfilt],[data-ssort],[data-sshow],[data-revert],[data-pgseason],[data-gteam],[data-piccat],[data-chapnav],"+
+        "[data-tab],[data-filt],[data-sfilt],[data-sseason],[data-ssort],[data-sshow],[data-revert],[data-pgseason],[data-gteam],[data-piccat],[data-chapnav],"+
         "[data-cal],"+
         "[data-album],[data-upload],[data-delphoto],[data-photoslot],"+
         "[data-photoreplace],[data-photoremove],#acctbtn,#scrim");
@@ -239,6 +239,7 @@
 
       if(d.tab){ S.state.adTab = d.tab; S.renderAdminNav(); S.renderAdminBody(); return; }
       if(d.filt){ S.state.plFilter = d.filt; S.renderPlayers(); S.applyPhotos(); return; }
+      if(d.sseason){ S.state.statSeason = d.sseason; S.state.statAll = false; S.renderScoring(); return; }
       if(d.sfilt){ S.state.statFilter = d.sfilt; S.renderScoring(); return; }
       if(d.ssort){ S.state.statSort = d.ssort; S.renderScoring(); return; }
       if(d.sshow){ S.state.statAll = !S.state.statAll; S.renderScoring(); return; }
@@ -388,29 +389,6 @@
       join.reset();
       showJoin("#joindone");
       S.toast("Sent to the board");
-    });
-
-    /* The contact form shows which board member will receive it
-       before you send. Order matches the <option> list. */
-    var subject = $("#sub");
-    if(subject) subject.addEventListener("change", function(){
-      var inbox = ["voorzitter","penningmeester","wedstrijdsecretaris",
-                   "voorzitter","webcom","secretaris"][this.selectedIndex] || "bestuur";
-      $("#routeline").textContent = "Routed to: " + inbox + "@slappingstuds.nl";
-    });
-
-    /* Nothing is sent yet, so the contact form must not navigate.
-       Delete this whole handler once its action posts somewhere. */
-    var contact = $("#contactform");
-    if(contact) contact.addEventListener("submit", function(e){
-      e.preventDefault();
-      if(!$("#em").value.trim() || !$("#ms").value.trim()){
-        S.toast("An e-mail address and a message are required");
-        return;
-      }
-      contact.reset();
-      $("#routeline").textContent = "Routed to: voorzitter@slappingstuds.nl";
-      S.toast("Not connected yet — the form has no back end in this prototype");
     });
   }
 

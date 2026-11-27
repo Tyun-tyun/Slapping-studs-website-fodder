@@ -19,6 +19,7 @@
      because it is the one that decides how a section is sized. -->
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/grid.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/paper.css">
@@ -165,7 +166,7 @@ body[data-page="history"] .hp .hp-shk{border-color:var(--gold-d)}
    same beats as hpF), and the puck settles from the circle's size to its
    working size (hiFin) while it falls. */
 @keyframes hiInk{0%{fill:rgb(17,20,23);stroke:rgb(17,20,23)}0.8332%{fill:rgb(19,22,25);stroke:rgb(19,22,25)}1.6666%{fill:rgb(32,35,37);stroke:rgb(32,35,37)}2.5%{fill:rgb(59,61,61);stroke:rgb(59,61,61)}3.3333%{fill:rgb(97,98,97);stroke:rgb(97,98,97)}5%{fill:rgb(182,180,174);stroke:rgb(182,180,174)}5.8333%{fill:rgb(213,211,203);stroke:rgb(213,211,203)}6.6667%{fill:rgb(232,229,220);stroke:rgb(232,229,220)}7.4999%{fill:rgb(237,234,225);stroke:rgb(237,234,225)}8.3333%{fill:rgb(237,234,225);stroke:rgb(237,234,225)}10%{fill:rgb(237,234,225);stroke:rgb(237,234,225)}}
-body[data-page="history"] .hp .hp-face text:not(#hpYear){animation:hiInk 6.4s linear both}
+body[data-page="history"] .hp .hp-face text:not(#hpYear):not(.hp-yr){animation:hiInk 6.4s linear both}
 @keyframes hiFin{0%,1%{transform:scale(min(1,calc(var(--hp-f,.75) * 1.34)))}5%,100%{transform:scale(var(--hp-f,.75))}}
 body[data-page="history"] .hp .hp-fin{animation:hiFin 6.4s linear both}
 /* the puck's 2026 face sat 50px behind the rim of its wall (translateZ(-50px)
@@ -193,8 +194,9 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
   #hieras{gap:0}
   #hitrack{overflow-x:clip}   /* the periods waiting at the sides sit outside the page edge */
   .hi-era{column-gap:0;grid-template-columns:minmax(0,1fr) var(--hi-gut) minmax(0,1fr);grid-template-areas:"head . ." "fig . copy";
-    min-height:100svh;align-content:start;scroll-margin-top:0;
-    padding-block:calc(var(--hdr,74px) + clamp(16px,6vh,64px)) clamp(40px,8vh,96px)}
+    min-height:0;align-content:start;scroll-margin-top:0;
+    padding-block:calc(var(--hdr,74px) + clamp(16px,6vh,64px)) clamp(32px,5vh,64px)}
+  .hi-era.t3{min-height:100svh}
   .hi-era.flip{grid-template-areas:"head . ." "copy . fig"}
   .hi-era.wide{grid-template-areas:"head . ." "fig . copy"}
   .hi-era.textonly{grid-template-areas:"head . copy"}
@@ -205,15 +207,6 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
   body[data-page="history"] .hi-close .hi-close-row{grid-column:3;grid-row:1;grid-template-columns:minmax(0,1fr);row-gap:24px;margin-top:0}
   body[data-page="history"] .hi-close .formnote{grid-column:1;grid-row:2}
 
-  /* the change between periods: the one that is up shows, the others wait at the sides */
-  body.hi-periods .hi-era > *{opacity:0;transform:translateX(-56px);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-  body.hi-periods .hi-era > .hi-copy{transition-delay:.07s}
-  body.hi-periods .hi-era > .hi-fig{transform:translateX(56px);transition-delay:.14s}
-  body.hi-periods .hi-era.flip > .hi-head,body.hi-periods .hi-era.flip > .hi-copy{transform:translateX(56px)}
-  body.hi-periods .hi-era.flip > .hi-fig{transform:translateX(-56px)}
-  body.hi-periods .hi-era.textonly > .hi-copy{transform:translateX(56px)}
-  /* !important: the side-specific waiting positions above are more specific than this */
-  body.hi-periods .hi-era.on > *{opacity:1;transform:none!important}
 }
 /* a phone: one column, and a plain band behind the pinned puck so nothing shows through it */
 @media (max-width:820px) and (prefers-reduced-motion:no-preference){
@@ -250,6 +243,14 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
   .hi-era:not(.textonly) .hi-fig{display:flex;flex-direction:column;align-self:stretch}
   .hi-era:not(.textonly) .hi-fig .ph{flex:1 1 auto;aspect-ratio:auto;min-height:clamp(300px,34vw,520px)}
 
+  /* a period reads as one ordinary page that scrolls: the text runs down its half
+     and the photograph stays beside it until the period ends. Nothing is pinned or
+     swapped; each block of type rises into place as it comes into view (the reveal
+     rules further down). */
+  .hi-era:not(.textonly) .hi-fig{display:block;position:sticky;top:calc(var(--hdr,74px) + 28px);align-self:start}
+  .hi-era:not(.textonly) .hi-fig .ph{height:clamp(320px,62svh,640px);min-height:0}
+  .hi-copy .hi-quote{margin:clamp(32px,4vw,56px) 0 0;font-size:clamp(28px,3vw,44px);line-height:1.18;font-weight:700;max-width:16em}
+
   /* t2 */
   .hi-era.t2:nth-child(even)::before{background:var(--bone3)}
   .hi-era.t2 .hi-year{font-size:clamp(92px,13vw,208px);line-height:.8;letter-spacing:-.02em}
@@ -258,22 +259,67 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
      or the left when the period is turned round); its words stay in the column */
   .hi-era.t2 .hi-fig{margin-right:calc(-1 * var(--hi-edge,0px))}
   .hi-era.t2.flip .hi-fig{margin-right:0;margin-left:calc(-1 * var(--hi-edge,0px))}
-  .hi-era.t2.flip .hi-fig figcaption,.hi-era.t2.flip .hi-fig .hi-quote{margin-left:var(--hi-edge,0px)}
+  .hi-era.t2.flip .hi-fig figcaption{margin-left:var(--hi-edge,0px)}
   .hi-era.t2 .hi-fig figcaption{margin-top:12px}
-  .hi-era.t2 .hi-fig .hi-quote{margin-top:clamp(24px,3vw,40px);font-size:clamp(22px,2.1vw,30px);line-height:1.3;max-width:22em}
 
   /* t3: the title */
   .hi-era.t3::before{background:var(--gold)}
-  .hi-era.t3,.hi-era.t3.flip,.hi-era.t3.wide{grid-template-areas:"head . ." "copy . ."}
-  .hi-era.t3 .hi-year{font-size:clamp(150px,22vw,330px);line-height:.78;letter-spacing:-.03em;color:var(--ink);max-width:2.1ch;overflow-wrap:anywhere}
+  .hi-era.t3,.hi-era.t3.flip,.hi-era.t3.wide{grid-template-areas:"head . fig" "copy . fig"}
+  .hi-era.t3 .hi-year{font-size:clamp(96px,min(22vw,19svh),330px);line-height:.78;letter-spacing:-.03em;color:var(--ink);max-width:2.1ch;overflow-wrap:anywhere}
   .hi-era.t3 .hi-h{font-size:clamp(34px,4.6vw,68px);line-height:.98;margin-top:clamp(18px,2.4vw,34px);color:var(--ink)}
   .hi-era.t3 .hi-lead{font-size:clamp(22px,2.2vw,30px);line-height:1.3;max-width:26ch}
   .hi-era.t3 .hi-quote{color:var(--ink)}
-  .hi-era.t3 .hi-fig{position:absolute;top:0;bottom:0;right:calc(-1 * var(--hi-edge,0px));left:auto;margin:0;
-    width:calc(50% - var(--hi-gut) / 2 + var(--hi-edge,0px));display:flex;flex-direction:column}
-  .hi-era.t3 .hi-fig .ph{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+  /* the title photograph is the full height of the screen and stays while the text runs */
+  .hi-era.t3 .hi-fig{position:sticky;top:0;align-self:start;height:100svh;display:flex;flex-direction:column;
+    margin:calc(-1 * (var(--hdr,74px) + clamp(16px,6vh,64px))) calc(-1 * var(--hi-edge,0px)) 0 0}
+  .hi-era.t3 .hi-fig .ph{flex:1 1 auto;height:auto;aspect-ratio:auto;min-height:0}
   .hi-era.t3 .hi-fig figcaption{margin:0;padding:12px 0 14px;color:var(--ink)}
 }
+
+/* ---------- the text of a period: set as a book ----------
+   A quiet column of prose: a large lead, the text, and the pull quote set into the
+   text after the first paragraph. The order is set here; the markup stays plain. */
+.hi-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hi-copy > *{margin-top:0}
+.hi-lead{order:0}
+.hi-copy .body{order:2}
+.hi-copy .hi-quote{order:4}
+
+.hi-lead{font-size:clamp(22px,1.9vw,28px);line-height:1.4;max-width:30ch;margin-bottom:28px}
+.hi-copy .body{font-size:19px;line-height:1.7;max-width:56ch}
+.hi-copy .body:first-of-type{order:2}
+.hi-copy .hi-quote{order:3;margin:16px 0 36px;font-size:clamp(26px,2.5vw,36px);line-height:1.2;font-weight:700;max-width:18em}
+.hi-copy .body ~ .body{order:4}
+
+/* ---------- the reveal: type rises softly into place as it scrolls into view ----------
+   Each block (the year, the heading, a paragraph, the quote) starts 36px low and clear,
+   and settles when it enters the screen; blocks that arrive together follow one another
+   by 90ms. The photograph fades in and settles from a slight zoom. Only when the script
+   runs (body.hi-rv-on) and motion is allowed; otherwise everything is simply there. */
+@media (prefers-reduced-motion:no-preference){
+  body.hi-rv-on .hi-rv{opacity:0;transform:translateY(36px);
+    transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:var(--rd,0ms)}
+  body.hi-rv-on .hi-rv.in{opacity:1;transform:none}
+  body.hi-rv-on .hi-fig.hi-rv{transform:none;transition:opacity 1.2s ease;transition-delay:var(--rd,0ms)}
+  body.hi-rv-on .hi-fig.hi-rv .ph{transform:scale(1.05);transition:transform 2s cubic-bezier(.22,1,.36,1);transition-delay:var(--rd,0ms)}
+  body.hi-rv-on .hi-fig.hi-rv.in .ph{transform:none}
+}
+
+/* ---------- a member's own words inside the period they were there ----------
+   From the club's "our history" form. A quiet block at the foot of the period's text:
+   who is speaking, then a few lines in their words, set one tone step off the ground.
+   No lines, no outlines. */
+.hi-voice{order:6;width:100%;max-width:56ch;margin-top:clamp(28px,3.4vw,48px);padding:clamp(22px,2.4vw,32px);background:var(--bone3);border-radius:4px}
+.hi-era.t2:nth-child(even) .hi-voice{background:var(--bone4)}
+.hi-era.t3 .hi-voice{background:rgba(17,20,23,.08)}
+.hi-voice-who{font-size:17px;line-height:1.4;font-weight:700;color:var(--ink);margin:0 0 14px}
+.hi-voice-who span{display:block;margin-top:2px;font-weight:400;color:var(--ink-m)}
+.hi-era.t3 .hi-voice-who span{color:var(--ink)}
+.hi-voice p.v{font-size:19px;line-height:1.65;color:var(--ink);margin:0 0 14px}
+.hi-voice p.v:last-child{margin-bottom:0}
+.hi-voice p.v.big{font-size:clamp(22px,2vw,28px);line-height:1.3;font-weight:700;color:var(--gold-d)}
+.hi-era.t3 .hi-voice p.v.big{color:var(--ink)}
+.hi-voice p.v.add{font-size:17px;color:var(--ink-m)}
 </style>
 </head>
 <!-- data-page  = which document this is; js/routes.js maps it to a URL
@@ -287,16 +333,7 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
 <header id="hdr">
   <div class="bar">
     <a class="badge" href="index.html">
-      <span class="mark">
-        <!-- Placeholder mark. Replace with the real club badge:
-             assets/logo.svg, kept as SVG so it stays sharp. -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#EDEAE1" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 4c1.6 1.2 2.4 2.9 2.6 4.6.9-.6 2-.7 3-.3l2.6 1.1"/>
-          <path d="M6.6 8.6c-.6 1.9-.4 3.9.6 5.6l1.6 2.7"/>
-          <path d="M12.2 9.4l5.4 2.3c1.3.6 2 2 1.7 3.4l-.7 3.3"/>
-          <path d="M8.8 16.9l-1.3 3.2M19.4 18.4l1.1 2"/>
-        </svg>
-      </span>
+      <span class="mark"><img src="assets/logo.svg" alt="" width="44" height="49" decoding="async"></span>
       <span class="wordmark"><span class="n">Slapping Studs</span><span class="s">EST. 1982 &middot; ENSCHEDE</span></span>
     </a>
     <!-- nav and account chip are rendered by js/views.js because
@@ -489,14 +526,14 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
      own breathing room, and never a screen more. -->
   <footer class="sitefoot">
     <div class="wrap">
-      <div class="fgrid">
-        <div class="fcol">
+      <div class="fgrid row g-4">
+        <div class="fcol col-12 col-lg-3">
           <div class="wordmark"><span class="n">Slapping Studs</span><span class="s">SIJHV &middot; EST. 1982 &middot; ENSCHEDE</span></div>
           <p class="body" data-ed="ft.b">The oldest student ice hockey association in the Netherlands, affiliated with the University of Twente.</p>
         </div>
-        <div class="fcol"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
-        <div class="fcol"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
-        <div class="fcol"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
       </div>
       <div class="fbot">
         <span>Design proposal &middot; 2026 &middot; not the live site</span>
@@ -518,6 +555,7 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
 <script src="js/auth.js"></script>
 <script src="js/routes.js"></script>
 <script src="js/core.js"></script>
+<script src="js/live-games.js"></script>
 <script src="js/avatar.js"></script>
 <script src="js/deck.js"></script>
 <script src="js/views.js"></script>
@@ -566,6 +604,46 @@ function tools(id){
          '<button data-del="chapters:' + esc(id) + '" title="Delete">&#10005;</button></span>';
 }
 
+/* Members' own words, placed in the period they were in the club. Source: the club's
+   "our history" form (Oct-Nov 2026), Dutch answers translated, shortened. Names appear only
+   where the member agreed; no contact details. Each entry: who, how to introduce them,
+   then paragraphs (a leading "!" sets the paragraph large; a leading "~" sets it quiet). */
+const VOICES = {
+  c1: [{who:"André ten Vergert", sub:"one of the founders, remembers", p:[
+    "!I rode my motorbike to the Canadian Embassy to pick up a film about ice hockey.",
+    "We showed it at the recruitment days on the campus of TH Twente. Getting enough members was the hard part: the university only paid a subsidy once the club was big enough. We started with about ten of us, and later got to around twenty.",
+    "In those days we played without helmets, and often without front teeth."]}],
+  c2: [{who:"Heico Schamhardt", sub:"player and board member, 1994–2000, remembers", p:[
+    "!Weekly board meetings in San Remo, and Timo, Willem and another guy behind the bar in the red Studs shirts.",
+    "We were on the ice two or three times a week. The night tournament on the old rink ran from eleven at night to seven in the morning, with the clocks changing, cold showers and good hockey, and we emptied the bar afterwards.",
+    "In Czechia we drove down in a van, kids wanted our autographs and 60-year-old locals showed us every corner of the ice.",
+    "~We only had one team, with twenty to thirty members, and it was often a struggle to get enough players on the ice."]}],
+  c7: [{who:"Heico Schamhardt", sub:"on the student championships", p:[
+    "!At the NSK in Amsterdam we came second. We still don’t know whether we were that good, or just handled two nights of partying better than the other teams.",
+    "The year after, we won it.",
+    "For Groningen we drove up in Willem’s converted bus, he owned San Remo, and slept in it instead of the sports hall. A German player from another team called it “supergeil”."]}],
+  c8: [{who:"Wing, “Wingman”", sub:"player, 2006–2010, remembers", p:[
+    "!We started as a big group of beginners on the old rink somewhere in Stadsveld. None of us could really play, but we were keen.",
+    "In the first two or three years we hardly won anything, sometimes losing by double digits. We kept our courage up and in the end finished quite high. I loved that we always played with older veterans, some of whom had played professionally.",
+    "~He also remembers the women of the team, Petra, Elsemieke and Annelies, and the veterans Yvo, Hans Ardon, Franklin, Tony and Sandro."]},
+    {who:"A player of those years", sub:"who preferred to stay unnamed", p:[
+    "I only remember the moments when just the barwoman of the canteen was there."]}],
+  c9: [{who:"Victor Hoeksema", sub:"player and board member, 2011–2017, remembers", p:[
+    "!It wasn’t just a team. It was, and is, also a friend group.",
+    "At the NSK tournaments we drank, played and partied through the night, got back around six and were on the ice again at eight. NSK Amsterdam 2012: team 1 lost, but Jan and I won the tournament with the mixed team from the Delft Firebirds."]}],
+  c5: [{who:"Victor Hoeksema", sub:"on the yearly sailing trip", p:[
+    "!One year we ended up barbecuing on the bottom of the Waddenzee at low tide.",
+    "Another year we thought it was a good idea to have two beers in every bar between the train station and the boat in Workum. There were more than twenty bars in between back then. More than five people were throwing up the next morning when we set sail, me included.",
+    "~At the night tournaments the beer was on the ice, and the shots were not only on goal."]}]
+};
+function voices(id){
+  return (VOICES[id] || []).map(v => '<aside class="hi-voice hi-rv"><p class="hi-voice-who">' + esc(v.who) +
+    ' <span>' + esc(v.sub) + '</span></p>' + v.p.map(t => {
+      const k = t.charAt(0), cls = k === "!" ? " big" : k === "~" ? " add" : "";
+      return '<p class="v' + cls + '">' + esc(cls ? t.slice(1) : t) + "</p>";
+    }).join("") + "</aside>").join("");
+}
+
 let list = [];
 function build(){
   list = rows();
@@ -580,17 +658,18 @@ function build(){
       : "";
     const quote = c.quote ? '<blockquote class="hi-quote">' + esc(c.quote) + "</blockquote>" : "";
     const fig = shots
-      ? '<figure class="hi-fig"><div class="ph" data-slot="chapter:' + esc(c.id) + ':0"' +
+      ? '<figure class="hi-fig hi-rv"><div class="ph" data-slot="chapter:' + esc(c.id) + ':0"' +
           (c.img ? ' data-img="' + esc(c.img) + '"' : "") +
           ' data-ph="' + esc(c.img ? (c.cap || ("Photo, " + yearOf(c))) : "Photo to come") + '">' + credit + "</div>" +
-          (c.cap ? "<figcaption>" + esc(c.cap) + "</figcaption>" : "") + quote + "</figure>"
+          (c.cap ? "<figcaption>" + esc(c.cap) + "</figcaption>" : "") + "</figure>"
       : "";
-    const head = '<div class="hi-head"><p class="disp hi-year">' + esc(yearOf(c)) + "</p>" +
-                 '<h2 class="disp hi-h">' + brk(c.h || c.nav) + "</h2></div>";
+    const head = '<div class="hi-head"><p class="disp hi-year hi-rv">' + esc(yearOf(c)) + "</p>" +
+                 '<h2 class="disp hi-h hi-rv">' + brk(c.h || c.nav) + "</h2></div>";
+    /* the text of a period, read straight down: the lead, the paragraphs, the pull quote */
     const copy = '<div class="hi-copy">' +
-                 (c.lead ? '<p class="hi-lead">' + esc(c.lead) + "</p>" : "") +
-                 paras(c.body) +
-                 (fig ? "" : quote) + "</div>";
+                 (c.lead ? '<p class="hi-lead hi-rv">' + esc(c.lead) + "</p>" : "") +
+                 paras(c.body).replace(/<p class="body">/g, '<p class="body hi-rv">') +
+                 quote.replace('class="hi-quote"', 'class="hi-quote hi-rv"') + voices(c.id) + "</div>";
     const yn = parseInt(String(c.yr), 10);
     /* how loud: 1 before 2000, 2 up to the title, 3 the title itself */
     let cls = "hi-era" + (c.gold ? " gold t3" : (yn && yn < 2000 ? " t1" : " t2"));
@@ -648,12 +727,46 @@ function dots(str, plain){
          '" style="position:absolute;left:' + ((316 - w) / 2).toFixed(1) + 'px;top:' + (158.5 - h / 2).toFixed(1) +
          'px;width:' + w + 'px;height:' + h.toFixed(1) + 'px" fill="none">' + out + "</svg>";
 }
-const puckYear = c => /^\d{4}$/.test(String(c.yr || "").trim()) ? String(c.yr).trim() : "TODAY";
+const puckYear = c => /^\d{4}$/.test(String(c.yr || "").trim()) ? String(c.yr).trim() : "2027";
 const puckName = c => String(c.nav || c.h || "").replace(/\n/g, " ").trim().toUpperCase();
+/* the lettering on the puck follows the years: up to 2006 lit dots, 2007-2016 a
+   scoreboard of seven-segment bars, from 2017 on plain modern type */
+const puckEra = c => { const y = parseInt(puckYear(c), 10); return isNaN(y) || y >= 2017 ? "modern" : y >= 2007 ? "seg" : "dots"; };
+const SEGS = { "0":"abcdef","1":"bc","2":"abdeg","3":"abcdg","4":"bcfg","5":"acdfg","6":"acdefg","7":"abc","8":"abcdefg","9":"abcdfg" };
+/* seven-segment year: every digit has all seven bars, the lit ones yellow, the rest faint */
+function segs(str){
+  /* the same box the dots fill: 262.2 wide, and as tall as the dots are for this many letters */
+  const n = str.length, w = 262.2, h = 79.8 * w / (n * 68.4 - 11.4), DH = 72, T = 7, GAP = 14,
+        W = DH * w / h, DW = (W - (n - 1) * GAP) / n;
+  const hb = y => { const x0 = 5, x1 = DW - 5, t = T / 2; return [[x0,y],[x0+t,y-t],[x1-t,y-t],[x1,y],[x1-t,y+t],[x0+t,y+t]]; };
+  const vb = (x, y0, y1) => { const t = T / 2; return [[x,y0],[x+t,y0+t],[x+t,y1-t],[x,y1],[x-t,y1-t],[x-t,y0+t]]; };
+  const shape = { a: hb(T/2), g: hb(DH/2), d: hb(DH - T/2),
+    f: vb(T/2, 5, DH/2 - 1), b: vb(DW - T/2, 5, DH/2 - 1), e: vb(T/2, DH/2 + 1, DH - 5), c: vb(DW - T/2, DH/2 + 1, DH - 5) };
+  let out = "";
+  for (let i = 0; i < n; i++){
+    const lit = SEGS[str[i]] || "";
+    for (const k in shape){
+      const pts = shape[k].map(p => (p[0] + i * (DW + GAP)).toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+      out += '<polygon points="' + pts + '" fill="' + (lit.indexOf(k) >= 0 ? "#F7C325" : "rgba(247,195,37,.11)") + '"/>';
+    }
+  }
+  return '<svg aria-label="' + esc(str) + '" role="img" viewBox="0 0 ' + W.toFixed(1) + ' ' + DH + '" style="position:absolute;left:' + ((316 - w) / 2).toFixed(1) +
+         'px;top:' + (158.5 - h / 2).toFixed(1) + 'px;width:' + w + 'px;height:' + h.toFixed(1) + 'px" fill="none"><g transform="translate(' + (W / 2).toFixed(1) + ' ' + (DH / 2) + ') skewX(-5) translate(' + (-W / 2).toFixed(1) + ' ' + (-DH / 2) + ')">' + out + "</g></svg>";
+}
+/* modern: the year as plain type, no dots, no bars */
+function modernYear(str){
+  /* digits as tall as the dots' are (cap height of Archivo is about .7 em) and as wide as the box */
+  const w = 262.2, h = 80, cap = 79.8 * w / (str.length * 68.4 - 11.4), size = cap / .7;
+  return '<svg aria-label="' + esc(str) + '" role="img" viewBox="0 0 ' + w + ' ' + h + '" style="position:absolute;left:' + ((316 - w) / 2).toFixed(1) +
+         'px;top:' + (158.5 - h / 2).toFixed(1) + 'px;width:' + w + 'px;height:' + h + 'px" fill="none">' +
+         '<text class="hp-yr" x="' + (w / 2) + '" y="' + (h / 2) + '" dy=".36em" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="600" font-size="' + size +
+         '" style="font-variation-settings:\'wdth\' 100;font-variant-numeric:tabular-nums" textLength="' + w + '" lengthAdjust="spacingAndGlyphs" fill="#F7C325">' + esc(str) + "</text></svg>";
+}
 function paintFace(face, c){
   if (!face || !c) return;
   const svgs = face.querySelectorAll(":scope > svg");
   const arcs = svgs[0], mid = svgs[svgs.length - 1];
+  const era = puckEra(c);
   const top = arcs && arcs.querySelector("text");
   if (top){
     top.querySelector("textPath").textContent = puckName(c);
@@ -662,7 +775,8 @@ function paintFace(face, c){
     const len = top.getComputedTextLength ? top.getComputedTextLength() : 0;
     if (len > 600) top.setAttribute("font-size", Math.max(22, 44 * 600 / len).toFixed(1));
   }
-  if (mid) mid.outerHTML = dots(puckYear(c));
+  const yr = puckYear(c);
+  if (mid) mid.outerHTML = era === "seg" ? segs(yr) : era === "modern" ? modernYear(yr) : dots(yr);
 }
 /* The puck lands on its front face and keeps it. A new period spins it once to the
    right, like a record on the spot, in the plane of the screen; the year and the
@@ -699,6 +813,20 @@ function markPeriods(){
   const on = periodsOn(), k = on ? activeAt() : -1;
   document.body.classList.toggle("hi-periods", on);
   document.querySelectorAll(".hi-era").forEach(function(a, i){ a.classList.toggle("on", i === k); });
+}
+/* the reveal (see its styles): each block is shown once, when it first comes into view;
+   blocks that arrive together are staggered top to bottom */
+let io = null;
+function watchReveals(){
+  if (calm || !("IntersectionObserver" in window)) return;
+  document.body.classList.add("hi-rv-on");
+  if (io) io.disconnect();
+  io = new IntersectionObserver(function(entries){
+    entries.filter(e => e.isIntersecting).map(e => e.target)
+      .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+      .forEach(function(el, i){ el.style.setProperty("--rd", (i * 90) + "ms"); el.classList.add("in"); io.unobserve(el); });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: .1 });
+  document.querySelectorAll(".hi-rv:not(.in)").forEach(el => io.observe(el));
 }
 function chapterUnderPuck(){
   if (periodsOn()) return activeAt();
@@ -740,9 +868,9 @@ function followHash(){
   document.documentElement.style.scrollBehavior = "";
 }
 const orig = S.renderChapters;
-S.renderChapters = function(){ if (orig) orig.apply(this, arguments); build(); markPeriods(); puckSync(true); followHash(); };
+S.renderChapters = function(){ if (orig) orig.apply(this, arguments); build(); watchReveals(); markPeriods(); puckSync(true); followHash(); };
 /* if the app has already rendered (script order), build now */
-if (S.state && S.state.content) { build(); if (S.applyPhotos) S.applyPhotos(); markPeriods(); puckSync(true); followHash(); }
+if (S.state && S.state.content) { build(); if (S.applyPhotos) S.applyPhotos(); watchReveals(); markPeriods(); puckSync(true); followHash(); }
 })(window.Studs);
 </script>
 </body>

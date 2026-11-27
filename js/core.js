@@ -356,7 +356,8 @@ window.Studs = window.Studs || {};
                ["status","Status","select:new,contacted,joined,declined"]]},
 
     board:   {label:"Board members", cols:["name","role","email"], fields:[
-               ["name","Name","text"],["role","Role","text"],["email","E-mail","text"]]},
+               ["name","Name","text"],["role","Role","text"],["email","E-mail","text"],
+               ["why","Why write to them (what they sort out)","textarea"]]},
 
     timeline:{label:"History timeline", cols:["yr","lb","body"], fields:[
                ["yr","Year / label (set large)","text"],
