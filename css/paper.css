@@ -925,6 +925,9 @@ body[data-page="home"] #calendar .calweekdays{font-size:13px;font-weight:600;col
 body[data-page="home"] #calendar .calcell{border-radius:3px}
 body[data-page="home"] #calendar .caldate{font-stretch:70%;font-weight:800;font-size:20px;line-height:1}
 body[data-page="home"] #calendar .calcell--pad .caldate{font-weight:600;font-size:18px}
+/* the words inside a tile: a size up so a title and a kick-off time read at arm's length */
+body[data-page="home"] #calendar .calevt{font-size:17px;line-height:1.2;-webkit-line-clamp:3;overflow-wrap:anywhere}
+body[data-page="home"] #calendar .caltime{font-size:17px}
 
 /* announcements */
 body[data-page="home"] #calendar .ann{padding:14px 0;border-top:1px solid var(--rule-l1)}
