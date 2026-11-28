@@ -91,24 +91,10 @@
       return '<li><span class="n">'+(from+i+1)+'</span><span class="nm">'+esc(r.name)+'</span><span class="v">'+valText(c,r.value)+'</span></li>';
     }).join("");
   }
-  /* the club-drawn icons (assets/stats/, made with Gemini), keyed by
-     the title the club's own statistics use */
-  var ICON = {
-    "top scorer":"top", "sniper":"sniper", "playmaker":"playmaker",
-    "per game":"pergame", "iron man":"iron", "penalty box":"pim",
-    "player of the match":"pom", "clutch":"clutch", "opener":"opener",
-    "hat tricks":"hat", "multi-point games":"multi", "power play":"ppg",
-    "shorthanded":"shorthanded", "longest streak":"chain", "on fire":"streak"
-  };
-  function icon(title, cls){
-    var f = ICON[String(title).toLowerCase()];
-    return f ? '<img class="rk-ic '+(cls||"")+'" src="assets/stats/'+f+'.png" alt="" width="320" height="320" loading="lazy">' : "";
-  }
-
   function leadBig(c, squad, first){
     var l = c.rows[0], p = pe(l, squad);
     return '<article class="rk-ld'+(first?' rk-ld--first':'')+'">'+
-      '<h3 class="rk-ld__h">'+icon(c.title, "rk-ic--m")+'<span>'+esc(c.title)+'</span></h3>'+
+      '<h3 class="rk-ld__h">'+esc(c.title)+'</h3>'+
       '<div class="rk-ld__who">'+face(p, "rk-av--m")+'<b>'+esc(l.name)+'</b></div>'+
       '<div class="rk-ld__fig"><span class="n">'+valText(c,l.value)+'</span><span class="u">'+esc(c.unit)+'</span></div>'+
       '<ol class="rk-ld__next">'+nextLine(c, 1, 2)+'</ol>'+
@@ -116,7 +102,7 @@
   }
   function leadSmall(c){
     var l = c.rows[0];
-    return '<article class="rk-q">'+icon(c.title, "rk-ic--s")+
+    return '<article class="rk-q">'+
       '<div><h3>'+esc(c.title)+'</h3><b>'+esc(l.name)+'</b><span>'+esc(c.unit)+'</span></div>'+
       '<span class="n">'+valText(c,l.value)+'</span></article>';
   }
@@ -161,7 +147,7 @@
     if(!a.who.length) return "";
     var shown = a.who.slice(0,3).map(function(w){ return esc(w.name); }).join(", ");
     if(a.who.length > 3) shown += ' <i>+'+(a.who.length-3)+' more</i>';
-    return '<li class="rk-aw"><div class="rk-aw__top">'+icon(a.title, "rk-ic--l")+'<b class="rk-aw__n">'+a.value+'</b></div>'+
+    return '<li class="rk-aw"><div class="rk-aw__top"><b class="rk-aw__n">'+a.value+'</b></div>'+
       '<h4 class="rk-aw__t">'+esc(a.title)+'</h4>'+
       '<span class="rk-aw__w">'+shown+'</span>'+
       '<span class="rk-aw__u">'+esc(a.unit)+'</span></li>';

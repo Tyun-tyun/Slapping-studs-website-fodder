@@ -39,7 +39,6 @@ window.Studs = window.Studs || {};
     hockey:    "hockey.html",
     pictures:  "pictures.html",
     contact:   "contact.html",
-    join:      "join.html",
     signin:    "sign-in.html",
     post:      "post.html",
     game:      "game.html",
@@ -101,7 +100,7 @@ window.Studs = window.Studs || {};
     "index.html","about.html","history.html","players.html","stats.html","training.html",
     "games.html","competitions.html","past-games.html","news.html",
     "archive.html","hockey.html",
-    "pictures.html","contact.html","join.html","sign-in.html","admin.html",
+    "pictures.html","contact.html","sign-in.html","admin.html",
     "post.html","game.html","account.html",
     "404.html"
   ];

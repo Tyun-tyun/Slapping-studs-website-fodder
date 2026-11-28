@@ -46,28 +46,49 @@
 body[data-page="about"] .phead h1{margin:0}
 body[data-page="about"] .pagelead{font-size:19px;line-height:1.55;max-width:58ch}
 
-/* --- the photograph band on the floor of the head ----------- */
-body[data-page="about"] .abband{margin:0;position:relative;overflow:clip}
-body[data-page="about"] .abband .ph{aspect-ratio:16/6;min-height:200px}
+/* --- the head and the club photograph, centred -------------
+   The squad photograph is only 750px wide, so it is no longer
+   stretched across the whole sheet (that cropped the heads and
+   blew it up twice over). It sits centred, at its own proportion,
+   with the caption centred under it. */
+body[data-page="about"] .phead--c{flex-direction:column;align-items:center;text-align:center;gap:0}
+body[data-page="about"] .phead--c .pagelead{margin-inline:auto;text-wrap:balance}
+body[data-page="about"] .abband{margin:clamp(30px,4vw,52px) auto 0;max-width:960px;padding-inline:var(--pad)}
+body[data-page="about"] .abband .ph{aspect-ratio:750/243;border-radius:3px}
 body[data-page="about"] .abband figcaption{
-  margin:0;padding-top:12px;
+  margin:0;padding-top:14px;text-align:center;
   font-size:14px;line-height:1.5;color:var(--ink-m);
 }
 body[data-page="about"] #club{padding-bottom:clamp(20px,2.6vw,32px)}
 
-/* --- the club in words, under two dated pictures ------------
-   The two archive pictures run as a pair across the sheet and
-   the prose sets in three columns underneath, so neither side
-   of the page is left holding nothing. */
+/* --- the club in two paragraphs ------------------------------ */
+body[data-page="about"] .abgrid{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(30px,5vw,80px);align-items:stretch;
+}
+body[data-page="about"] .abtext{max-width:64ch;margin:0 auto}
+/* the club in four figures: a field of ink, flat, square */
+body[data-page="about"] .abfacts{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,40px);
+  margin:0;padding:clamp(30px,3.6vw,52px);
+  background:var(--ink);color:var(--bone);
+}
+body[data-page="about"] .abfacts div{min-width:0}
+body[data-page="about"] .abfacts dt{
+  margin:0;font-family:var(--disp);font-stretch:76%;font-weight:800;
+  font-size:clamp(44px,5vw,78px);line-height:.92;color:var(--gold);white-space:nowrap;
+}
+body[data-page="about"] .abfacts dd{margin:10px 0 0;font-size:17px;line-height:1.45;color:var(--bone)}
+body[data-page="about"] .abtext p{margin:0;font-size:19px;line-height:1.65;color:var(--ink-b);max-width:none}
+body[data-page="about"] .abtext p + p{margin-top:1.1em}
+body[data-page="about"] .abtext p:first-child{font-size:21px;line-height:1.55;color:var(--ink)}
+
+/* --- two dated pictures of the world the club started in ----- */
 body[data-page="about"] .abfigs{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:clamp(18px,2.4vw,32px);
 }
-body[data-page="about"] .abcols{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
-  gap:clamp(22px,3vw,44px);margin-top:clamp(30px,3.6vw,48px);
-}
-body[data-page="about"] .abcols p.body{font-size:17px;line-height:1.65;max-width:none;margin:0}
 body[data-page="about"] .abfig{margin:0}
 body[data-page="about"] .abfig .ph{aspect-ratio:4/3}
 body[data-page="about"] .abfig figcaption{
@@ -93,19 +114,43 @@ body[data-page="about"] .sqname .sq{width:15px;height:15px;border-width:2px;bord
 body[data-page="about"] .sqdiv{margin:11px 0 0;font-size:15px;line-height:1.4;color:#6B5200}
 body[data-page="about"] .sqtext{margin:0;font-size:17px;line-height:1.6;color:var(--ink-b);max-width:56ch}
 
-/* --- where and when: picture and a plain list of facts ------- */
+/* --- the squads on a field of ink --------------------------- */
+body[data-page="about"] #squads{background:var(--ink)}
+body[data-page="about"] #squads .disp,body[data-page="about"] #squads .sqname{color:var(--bone)}
+body[data-page="about"] #squads .sqintro,body[data-page="about"] #squads .sqtext{color:var(--bone)}
+body[data-page="about"] #squads .sqdiv{color:var(--gold)}
+body[data-page="about"] #squads .tlink{color:var(--gold)}
+body[data-page="about"] #squads .sqname{font-size:clamp(26px,3vw,42px);gap:16px;white-space:nowrap}
+body[data-page="about"] #squads .sqname .sq{width:20px;height:20px}
+body[data-page="about"] #squads .sqtext{font-size:18px}
+body[data-page="about"] #squads .sqrow{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center}
+body[data-page="about"] #facts{background:var(--bone2)}
+
+/* --- where and when: the rink, and the facts a member needs ---
+   Picture on the left; on the right the three training evenings
+   set large as the one thing people come here to find, then the
+   rest as a two-column grid of plain facts. No rules, no boxes. */
 body[data-page="about"] .abwhere{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:clamp(28px,4vw,64px);align-items:start;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(28px,4.4vw,72px);align-items:start;
 }
 body[data-page="about"] .abwhere .ph{aspect-ratio:4/3}
-body[data-page="about"] .fctlist{
-  display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
-  gap:18px clamp(16px,2.4vw,36px);margin:0;
+body[data-page="about"] .abwhen{
+  margin:0;font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;
+  font-size:clamp(28px,3vw,42px);line-height:1.02;color:var(--ink);text-wrap:balance;
 }
-body[data-page="about"] .fctlist dt{margin:0;font-size:15px;line-height:1.4;color:#6B5200}
-body[data-page="about"] .fctlist dd{margin:0;font-size:17px;line-height:1.6;color:var(--ink-b)}
-body[data-page="about"] .abwhere .tlink{display:inline-block;margin-top:clamp(24px,3vw,34px);font-size:17px}
+body[data-page="about"] .abwhen small{
+  display:block;margin-top:12px;font-family:inherit;font-stretch:inherit;
+  font-size:clamp(20px,2vw,26px);color:#6B5200;
+}
+body[data-page="about"] .fctlist{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(24px,2.8vw,36px) clamp(20px,2.6vw,40px);margin:clamp(30px,3.6vw,48px) 0 0;
+}
+body[data-page="about"] .fctlist > div{min-width:0}
+body[data-page="about"] .fctlist dt{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.4;color:#6B5200}
+body[data-page="about"] .fctlist dd{margin:0;font-size:17px;line-height:1.55;color:var(--ink-b)}
+body[data-page="about"] .abwhere .tlink{display:inline-block;margin-top:clamp(28px,3.4vw,42px);font-size:17px}
 
 /* --- plain rows: no rules, no capitals. Rows are separated by
    space, the division and the fact keys are set in normal case
@@ -114,17 +159,15 @@ body[data-page="about"] .abfig .ph{border-radius:3px}
 body[data-page="about"] .abfig figcaption{font-size:14px}
 body[data-page="about"] .sqlist{gap:clamp(30px,3.6vw,46px)}
 body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;line-height:1.4;color:#6B5200}
-body[data-page="about"] .fctlist{gap:clamp(18px,2vw,26px) clamp(16px,2.4vw,36px)}
-body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1.6;color:#6B5200}
 
+@media (max-width:520px){
+  body[data-page="about"] .fctlist{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:860px){
+  body[data-page="about"] .abgrid,
   body[data-page="about"] .abfigs,
   body[data-page="about"] .abwhere,
-  body[data-page="about"] .sqrow,
-  body[data-page="about"] .fctlist{grid-template-columns:minmax(0,1fr)}
-  body[data-page="about"] .fctlist{gap:4px 0}
-  body[data-page="about"] .fctlist dd{margin-bottom:14px}
-  body[data-page="about"] .abband .ph{aspect-ratio:4/3}
+  body[data-page="about"] .sqrow{grid-template-columns:minmax(0,1fr)}
 }
 
 /* --- motion: each row and figure rises as it comes up -------
@@ -135,7 +178,6 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
 /* Translate only, never opacity: nothing on this page is ever
    invisible, with or without a scroll timeline. */
 @keyframes ab-rise{from{transform:translateY(20px)}to{transform:none}}
-@keyframes ab-pan{from{transform:scale(1.07) translateY(-1.4%)}to{transform:scale(1.07) translateY(1.4%)}}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     body[data-page="about"] .rise,
@@ -144,13 +186,6 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
       animation:ab-rise linear both;
       animation-timeline:view();
       animation-range:entry 2% entry 42%;
-    }
-    /* the one moving picture: the squad photograph drifts a few
-       pixels inside its band as the head scrolls past */
-    body[data-page="about"] .abband .ph{
-      animation:ab-pan linear both;
-      animation-timeline:view();
-      animation-range:cover 0% cover 100%;
     }
   }
 }
@@ -202,57 +237,27 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
 <section class="panel pagehead bone on-bone" id="club" data-label="The club">
   <div class="panel__in">
     <div class="wrap">
-      <div class="phead">
+      <div class="phead phead--c">
         <div>
           <h1 class="disp d2" data-ed="about.squads.h2">About the Slapping Studs</h1>
           <p class="body pagelead" data-ed="about.squads.lead">We are the student ice hockey club of Enschede: four squads, one coach and about sixty people sharing the ice at IJsbaan Twente three evenings a week.</p>
         </div>
-        <a class="tlink" href="join.html">Come to a practice</a>
       </div>
     </div>
   </div>
   <figure class="abband">
     <div class="ph" data-slot="about-squad" data-img="assets/photos/hero-squad-2026.jpg" data-ph="The club, season 2025&ndash;26" role="img" aria-label="The Slapping Studs squads together on the ice, season 2025-26"></div>
-    <div class="wrap"><figcaption data-ed="about.band.cap">The club together at IJsbaan Twente, season 2025&ndash;26. Our own photograph.</figcaption></div>
+    <figcaption data-ed="about.band.cap">The club together at IJsbaan Twente, season 2025&ndash;26. Our own photograph.</figcaption>
   </figure>
 </section>
 
-<!-- What the club is, in running text rather than in tiles, with
-     two dated pictures of the world it started in. Neither is of
-     the Studs, and both say so in their caption. -->
-<section class="panel bone on-bone" id="story" data-label="The club">
+<!-- Who we are, in two paragraphs, straight under the photograph. -->
+<section class="panel bone on-bone panel--cont" id="about" data-label="About us">
   <div class="panel__in">
     <div class="wrap">
-      <div class="phead">
-        <div>
-          <h2 class="disp d3" data-ed="about.story.h2">Founded in 1982, still run by students</h2>
-        </div>
-        <a class="tlink" href="history.html">The whole history</a>
-      </div>
-      <div class="abfigs">
-        <figure class="abfig rise">
-          <div class="ph" data-slot="about-1982" data-img="assets/nog-veel-mensen-op-het-ijs-ijshockey.jpg" data-ph="Ice hockey on the Amsterdam canals, January 1982" role="img" aria-label="People playing ice hockey on a frozen canal in Amsterdam, January 1982">
-            <span class="phcredit">Photo: Hans van Dijk / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
-          </div>
-          <figcaption data-ed="about.fig1.cap">Ice hockey on the Amsterdam canals, 17 January 1982 &mdash; the winter the club was founded. Not the Studs, and not our picture.</figcaption>
-        </figure>
-        <figure class="abfig rise">
-          <div class="ph" data-slot="about-campus" data-img="assets/technische-hogeschool-twente-en-de-campus-interieur.jpg" data-ph="The Twente campus, 1964" role="img" aria-label="The interior of the Technische Hogeschool Twente campus in 1964">
-            <span class="phcredit">Photo: Joop van Bilsen / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
-          </div>
-          <figcaption data-ed="about.fig2.cap">The Twente campus in 1964, eighteen years before the first Studs practice. A press photograph, not ours.</figcaption>
-        </figure>
-      </div>
-      <div class="abcols">
-        <div class="rise">
-          <p class="body" data-ed="about.story.p1">SIJHV The Slapping Studs was founded in February 1982 and has been playing in Enschede ever since. It is the oldest student ice hockey association in the Netherlands, and it is affiliated with the University of Twente &mdash; though it has never been closed off to one school. UT and Saxion students skate here, and so do people who are not studying at all.</p>
-        </div>
-        <div class="rise">
-          <p class="body" data-ed="about.story.p2">Fifty to sixty members are spread over four squads with one coach between them. English is the working language of the club: on the ice, at practice and in the club&rsquo;s own business, because English is what the room actually has in common.</p>
-        </div>
-        <div class="rise">
-          <p class="body" data-ed="about.story.p3">Nobody is expected to turn up knowing how to play. Most members start in the Cadets, where there is no league and nothing is assumed. The club lends skates, a helmet with a cage, gloves, pads, a stick and a neck guard, and the first practice costs nothing &mdash; you need a pair of gloves and the willingness to fall over in front of strangers.</p>
-        </div>
+      <div class="abtext rise">
+        <p class="body" data-ed="about.story.p1">SIJHV The Slapping Studs is the student ice hockey association of Enschede. We were founded in February 1982, which makes us the oldest student ice hockey club in the Netherlands, and we are still run by students. We are affiliated with the University of Twente, but the ice is open to everyone: UT and Saxion students skate with us, and so do people who are not studying at all.</p>
+        <p class="body" data-ed="about.story.p2">Fifty to sixty members share four squads and one coach, and English is the language of the club, on the ice and off it. Nobody has to arrive knowing how to play: most people start in the Cadets, the club lends you all the gear, and your first practice is free.</p>
       </div>
     </div>
   </div>
@@ -261,7 +266,7 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
 <!-- The four squads. One row each, no tiles and no yellow band;
      the mark in front of each name is the .sq-* swatch the whole
      site uses, so the squad colours stay defined in one file. -->
-<section class="panel bone on-bone panel--cont" id="squads" data-label="Squads">
+<section class="panel" id="squads" data-label="Squads">
   <div class="panel__in">
     <div class="wrap">
       <div class="phead">
@@ -306,11 +311,41 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
   </div>
 </section>
 
-<!-- Where the club actually is, and what a member walks into. -->
-<section class="panel bone on-bone panel--cont" id="facts" data-label="Where and when">
+<!-- The year the club started: two dated pictures of the world it
+     began in. Neither is of the Studs, and both say so in their
+     caption. -->
+<section class="panel bone on-bone panel--cont" id="story" data-label="Founded in 1982">
   <div class="panel__in">
     <div class="wrap">
       <div class="phead psub">
+        <div>
+          <h2 class="disp d3" data-ed="about.story.h2">Founded in 1982, still run by students</h2>
+        </div>
+        <a class="tlink" href="history.html">The whole history</a>
+      </div>
+      <div class="abfigs">
+        <figure class="abfig rise">
+          <div class="ph" data-slot="about-1982" data-img="assets/nog-veel-mensen-op-het-ijs-ijshockey.jpg" data-ph="Ice hockey on the Amsterdam canals, January 1982" role="img" aria-label="People playing ice hockey on a frozen canal in Amsterdam, January 1982">
+            <span class="phcredit">Photo: Hans van Dijk / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
+          </div>
+          <figcaption data-ed="about.fig1.cap">Ice hockey on the Amsterdam canals, 17 January 1982 &mdash; the winter the club was founded. Not the Studs, and not our picture.</figcaption>
+        </figure>
+        <figure class="abfig rise">
+          <div class="ph" data-slot="about-campus" data-img="assets/technische-hogeschool-twente-en-de-campus-interieur.jpg" data-ph="The Twente campus, 1964" role="img" aria-label="The interior of the Technische Hogeschool Twente campus in 1964">
+            <span class="phcredit">Photo: Joop van Bilsen / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
+          </div>
+          <figcaption data-ed="about.fig2.cap">The Twente campus in 1964, eighteen years before the first Studs practice. A press photograph, not ours.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Where the club actually is, and what a member walks into. -->
+<section class="panel bone on-bone" id="facts" data-label="Where and when">
+  <div class="panel__in">
+    <div class="wrap">
+      <div class="phead">
         <div>
           <h2 class="disp d3" data-ed="about.facts.h2">Where and when we skate</h2>
         </div>
@@ -323,22 +358,20 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
           <figcaption data-ed="about.rink.cap">IJsbaan Twente, Colosseum 90 &mdash; our home ice. Photographed by someone else; the building is the right one.</figcaption>
         </figure>
         <div class="rise">
+          <p class="abwhen" data-ed="about.when">Monday, Wednesday and Friday<small data-ed="about.when.s">Evenings at IJsbaan Twente</small></p>
           <dl class="fctlist">
-            <dt data-ed="about.f1.k">Home ice</dt>
-            <dd data-ed="about.f1.v">IJsbaan Twente, Colosseum 90, 7521 PT Enschede &mdash; about fifteen minutes by bike from the campus.</dd>
-            <dt data-ed="about.f2.k">Training</dt>
-            <dd data-ed="about.f2.v">Monday, Wednesday and Friday evenings.</dd>
-            <dt data-ed="about.f3.k">Who can join</dt>
-            <dd data-ed="about.f3.v">Students at the UT and at Saxion, and people who are not students at all.</dd>
-            <dt data-ed="about.f4.k">Gear</dt>
-            <dd data-ed="about.f4.v">The club lends skates, a helmet with a cage, gloves, pads, a stick and a neck guard. The first practice is free.</dd>
-            <dt data-ed="about.f5.k">Language</dt>
-            <dd data-ed="about.f5.v">English, on the ice and off it.</dd>
-            <dt data-ed="about.f6.k">The board</dt>
-            <dd data-ed="about.f6.v">bestuur@slappingstuds.nl &middot; Postbus 217, 7500 AE Enschede</dd>
+            <div><dt data-ed="about.f1.k">Home ice</dt>
+            <dd data-ed="about.f1.v">IJsbaan Twente, Colosseum 90, 7521 PT Enschede &mdash; about fifteen minutes by bike from the campus.</dd></div>
+            <div><dt data-ed="about.f3.k">Who can join</dt>
+            <dd data-ed="about.f3.v">Students at the UT and at Saxion, and people who are not students at all.</dd></div>
+            <div><dt data-ed="about.f4.k">Gear</dt>
+            <dd data-ed="about.f4.v">The club lends skates, a helmet with a cage, gloves, pads, a stick and a neck guard. The first practice is free.</dd></div>
+            <div><dt data-ed="about.f5.k">Language</dt>
+            <dd data-ed="about.f5.v">English, on the ice and off it.</dd></div>
+            <div><dt data-ed="about.f6.k">The board</dt>
+            <dd data-ed="about.f6.v">bestuur@slappingstuds.nl<br>Postbus 217, 7500 AE Enschede</dd></div>
           </dl>
           <a class="tlink" href="join.html">Sign up for a free practice</a>
-          <p class="formnote todo" style="margin-top:clamp(26px,3vw,38px)">Placeholder &mdash; squad descriptions, training evenings and member numbers to be confirmed by the board.</p>
         </div>
       </div>
     </div>
@@ -361,7 +394,7 @@ body[data-page="about"] .fctlist dt{font-size:15px;font-weight:600;line-height:1
         </div>
         <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
         <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
-        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
       </div>
       <div class="fbot">
         <span>Design proposal &middot; 2026 &middot; not the live site</span>

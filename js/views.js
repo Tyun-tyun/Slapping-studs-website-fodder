@@ -522,7 +522,6 @@
           '<span class="stepcard__k">'+esc(st.n)+'</span>'+
           '<h3 class="stepcard__t">'+esc(st.title)+'</h3>'+
           '<p class="stepcard__b">'+esc(st.body)+'</p>'+
-          (i===0?'<a class="tlink stepcard__go" href="'+S.url("join")+'">Sign up for a practice &rarr;</a>':'')+
           tools("steps",st.id)+'</div>';
       }).join("");
 
@@ -907,25 +906,40 @@
             '<i>'+all.filter(function(g){return g.team===t;}).length+'</i></button>';
         }).join("");
 
+      /* dd.mm.yy -> sortable number; the time of day, when a game
+         has not been played yet, breaks ties on the same date */
+      var dkey = function(g){
+        var m = /([0-9]+)[.]([0-9]+)[.]([0-9]+)/.exec(g.date||"");
+        return m ? (2000+(+m[3]))*10000 + (+m[2])*100 + (+m[1]) : 0;
+      };
+      var tkey = function(g){
+        var m = /^([0-9]+):([0-9]+)$/.exec(g.result||"");
+        return m ? (+m[1])*60 + (+m[2]) : 0;
+      };
+      var done = function(g){ return /[0-9][ ]*[–-][ ]*[0-9]/.test(g.result); };
+      var now = new Date(), today = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+      /* Two lists, each starting at today and walking away from it:
+         what is coming up, soonest first; what has been played,
+         latest first. A cancelled game sits where its date puts it. */
+      var coming = rows.filter(function(g){ return !done(g) && dkey(g) >= today; })
+        .sort(function(x,y){ return dkey(x)-dkey(y) || tkey(x)-tkey(y); });
+      var played = rows.filter(function(g){ return done(g) || dkey(g) < today; })
+        .sort(function(x,y){ return dkey(y)-dkey(x) || tkey(y)-tkey(x); });
+      var sub = function(t,n){ return '<tr class="gsub"><td colspan="6">'+t+'<i>'+n+'</i></td></tr>'; };
+
       $("#gamesbody").innerHTML = rows.length
-        ? rows.map(function(g){ return gameRow(g,"games"); }).join("")
+        ? (coming.length ? sub("Coming up", coming.length)+coming.map(function(g){ return gameRow(g,"games"); }).join("") : "")+
+          (played.length ? sub("Played", played.length)+played.map(function(g){ return gameRow(g,"games"); }).join("") : "")
         : '<tr><td colspan="6" class="name">No games for this squad yet.</td></tr>';
 
       if($("#gsummary")){
         var w = rows.filter(function(g){return g.outcome==="w";}).length;
         var l = rows.filter(function(g){return g.outcome==="l";}).length;
-        /* upcoming = no score yet and not cancelled; a result carries "3–2" */
-        var done = function(g){ return /ds*[–-]s*d/.test(g.result); };
-        var ups = rows.filter(function(g){ return !done(g) && g.outcome!=="x"; });
-        var played = rows.filter(done).length;
-        /* the list runs newest first, so the next game is the last
-           upcoming row */
-        var nx = ups[ups.length-1];
         $("#gsummary").innerHTML =
-          statTile("Won", w, "of "+played+" played")+
-          statTile("Lost", l, "of "+played+" played")+
-          statTile("Upcoming", ups.length, nx ? "Next \u00b7 "+nx.date+" \u00b7 "+nx.team : "Season played out")+
-          statTile("Games", rows.length, sel==="all" ? "All squads" : sel);
+          statTile("Won", w, "")+
+          statTile("Lost", l, "")+
+          statTile("Upcoming", coming.length, "")+
+          statTile("Games", rows.length, "");
       }
     }
 
@@ -996,7 +1010,7 @@
     var w = rows.filter(function(g){return g.outcome==="w";}).length;
     var l = rows.filter(function(g){return g.outcome==="l";}).length;
     var seasonLabel = sel==="all" ? (seasons.length ? seasons[seasons.length-1]+" \u2013 "+seasons[0] : "All seasons") : "Season "+sel;
-    $("#pgsummary").innerHTML =
+    if($("#pgsummary")) $("#pgsummary").innerHTML =
       statTile("Won", w, "of "+rows.length+" games")+
       statTile("Lost", l, "of "+rows.length+" games")+
       statTile("Drawn / other", rows.length-w-l, "draws, tournament places")+
@@ -1246,14 +1260,8 @@
 
     if(!$("#trainmember")) return;
     $("#trainmember").innerHTML = S.can("view.calendar") ?
-      '<div class="gatemsg" style="margin-top:34px"><div>'+
-      '<p style="margin:0 0 8px;font-size:17px;font-weight:700;color:var(--bone)">Your next sessions</p>'+
-      '<p><strong style="color:var(--bone)">Tue 21:15</strong> — Group B, IJsbaan Twente, Colosseum 90. '+
-      '<strong style="color:var(--bone)">Thu 22:00</strong> — full squad, tactics.</p></div>'+
-      '<a class="btn btn-sm" href="'+S.url("pictures")+'">Add to calendar</a></div>' :
-      '<div class="gatemsg" style="margin-top:34px">'+
-      '<p>Exact training times, rink addresses are visible to signed-in members.</p>'+
-      '<a class="btn btn-sm" href="'+S.url("signin")+'">Sign in</a></div>';
+      '<p class="trjoin__note"><strong>Your next sessions</strong> &mdash; Tue 21:15, Group B, IJsbaan Twente. Thu 22:00, full squad, tactics. <a href="'+S.url("pictures")+'">Add to calendar</a></p>' :
+      '<p class="trjoin__note">Exact training times and rink addresses are shown to signed-in members. <a href="'+S.url("signin")+'">Sign in</a></p>';
   };
 
   /* ---------------- board ----------------------------------- */
@@ -1435,7 +1443,6 @@
       '<ul class="joinlist">'+
       '<li>No experience needed</li><li>Nothing to bring but sports clothes</li>'+
       '<li>Open to UT, Saxion and non-students</li></ul>'+
-      '<a class="btn btn-gold btn-sm" href="'+S.url("join")+'">Sign up for a practice</a>'+
       '<a class="tlink joinmore" href="'+S.url("training")+'">How it works</a>'+
       '</div></div>';
   };
@@ -1479,9 +1486,7 @@
          '<a href="'+u("competitions")+'">Competitions <i>'+C().comps.length+'</i></a></div></div>';
 
     h += '<div class="navitem hasmenu" data-nav="hockey"><a href="'+u("hockey")+'">Hockey</a><div class="menu">'+
-         '<a href="'+u("hockey","what")+'">What is ice hockey</a>'+
-         '<a href="'+u("hockey","gear")+'">Gear <i>'+C().gear.length+'</i></a>'+
-         '<a href="'+u("hockey","rules")+'">Rules to start <i>'+C().rules.length+'</i></a></div></div>';
+         '<a href="'+u("hockey","what")+'">What is ice hockey</a></div></div>';
 
     h += '<div class="navitem hasmenu" data-nav="pictures"><a href="'+u("pictures")+'">Pictures</a><div class="menu">'+
          '<a href="'+pic("games")+'">Games <span class="gate m">'+(gallery?"Open":"Members")+'</span></a>'+
@@ -1508,7 +1513,7 @@
       '<span class="an2">'+esc(s.name.split(" ")[0])+
       '<span class="ar"><span class="dot '+(s.role==="admin"?"a":s.role==="coach"||s.role==="moderator"?"c":"m")+
       '" style="display:inline-block;margin-right:5px"></span>'+esc(s.role)+'</span></span></button>'
-      : '<a class="chip chip-join" href="'+S.url("join")+'">Want to join?</a>'+
+      : ''+
         '<a class="chip" href="'+S.url("signin")+'"><span class="dot"></span>Sign in</a>';
 
     if(!s){ $("#acctmenu").innerHTML = ""; return; }

@@ -79,27 +79,6 @@ body[data-page="games"] .pagelead{font-size:19px;line-height:1.5}
      ================================================================ -->
 <main>
 
-<!-- Ink intro: the same pagehead past-games.html opens with. Team
-     filter + won/lost/upcoming tallies for whatever is on screen.
-     renderGames() (js/views.js) fills #gfilters and #gsummary;
-     the filter is one delegated click in js/app.js (data-gteam). -->
-<section class="panel panel--strip" id="fixtures" data-label="This season">
-  <div class="panel__in">
-    <div class="wrap">
-      <div class="phead">
-        <div>
-          <h1 class="disp d2" data-ed="games.fixtures.h2">Fixtures and results</h1>
-          <p class="body pagelead" data-ed="games.fixtures.lead">Every game of every squad this season, played and still to come. Pick a squad below to see just theirs.</p>
-        </div>
-        <a class="tlink" href="competitions.html">Competitions and tables</a>
-      </div>
-    </div>
-  </div>
-  <!-- gold strip, same as stats.html: won / lost / upcoming / games
-       for the squad picked below - renderGames() fills #gsummary -->
-  <div class="strip"><div class="wrap" id="gsummary"></div></div>
-</section>
-
 <!-- Paper half of the rhythm - same ink-intro / bone-data pairing
      as past-games.html #results + #archive and competitions.html
      #leagues + #standings. Table ids are unchanged. -->
@@ -108,7 +87,8 @@ body[data-page="games"] .pagelead{font-size:19px;line-height:1.5}
     <div class="wrap">
       <div class="phead">
         <div>
-          <h2 class="disp d3" data-ed="games.list.h2">Game by game</h2>
+          <h1 class="disp d2" data-ed="games.fixtures.h2">Fixtures and results</h1>
+          <p class="body pagelead" data-ed="games.fixtures.lead">Every game of every squad this season, played and still to come. Pick a squad below to see just theirs.</p>
         </div>
         <a class="tlink" href="past-games.html">Past seasons</a>
       </div>
@@ -141,7 +121,7 @@ body[data-page="games"] .pagelead{font-size:19px;line-height:1.5}
         </div>
         <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
         <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
-        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="join.html">Sign up for a practice</a><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
       </div>
       <div class="fbot">
         <span>Design proposal &middot; 2026 &middot; not the live site</span>

@@ -85,8 +85,9 @@
 .rk-ld + .rk-ld{border-left:1px solid var(--rule-l1)}
 .rk-ld:first-child{padding-left:0}
 .rk-ld__h{
-  margin:0;display:flex;align-items:center;gap:14px;
-  font-size:16px;font-weight:600;color:var(--ink-m);
+  margin:0;
+  font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;
+  font-size:clamp(24px,2.3vw,32px);line-height:1;letter-spacing:.02em;color:var(--ink);
 }
 .rk-ld__who{display:flex;align-items:center;gap:14px;min-width:0}
 .rk-ld__who b{
@@ -121,7 +122,10 @@
 .rk-q:first-child{padding-left:0}
 .rk-q + .rk-q{border-left:1px solid var(--rule-l1)}
 .rk-q>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.rk-q h3{margin:0;font-size:15px;font-weight:600;color:var(--ink-m)}
+.rk-q h3{
+  margin:0 0 4px;font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;
+  font-size:20px;line-height:1;letter-spacing:.02em;color:var(--ink);
+}
 .rk-q b{
   font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:18px;color:var(--ink);
 }
@@ -201,7 +205,7 @@
   font-family:var(--disp);font-stretch:66%;font-weight:800;
   font-size:clamp(52px,5vw,72px);line-height:.8;color:var(--gold-d);
 }
-.rk-aw__t{margin:0;font-family:var(--disp);font-stretch:82%;font-weight:700;font-size:21px;line-height:1.1;color:var(--ink)}
+.rk-aw__t{margin:0;font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:22px;line-height:1.05;color:var(--ink)}
 .rk-aw__w{font-size:16px;color:var(--ink-b);line-height:1.35}
 .rk-aw__w i{font-style:normal;color:var(--ink-m)}
 .rk-aw__u{font-size:14px;color:var(--ink-m);margin-top:auto;padding-top:4px}

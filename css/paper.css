@@ -1066,3 +1066,39 @@ body[data-page="home"] #calendar .newsgrid{grid-template-columns:minmax(0,1fr);g
   .fs--lead .fs__h{font-size:26px}
 }
 #comps .pcell{height:100%}
+
+/* games.html group heads: "Coming up" / "Played" - a row of its own,
+   set apart by space and type, no rule */
+.gtable tr.gsub td{
+  padding:34px 0 10px;border:0;background:none;
+  font-family:var(--disp);font-stretch:82%;font-weight:800;
+  font-size:20px;color:var(--ink);text-align:left;
+}
+.gtable tr.gsub:first-child td{padding-top:14px}
+.gtable tr.gsub:hover td{background:none}
+.gtable tr.gsub td i{font-style:normal;font-weight:600;font-size:15px;color:var(--ink-m);margin-left:10px}
+
+
+/* ============================================================
+   TRAINING, closing block: one tone-step panel, no lines or boxes.
+   ============================================================ */
+.trjoin{
+  margin-top:clamp(48px,6vw,88px);background:var(--bone3);border-radius:3px;
+  padding:clamp(32px,5vw,72px);
+  display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;
+}
+.trjoin__h{margin:0;font-size:clamp(40px,5.4vw,78px);line-height:.92}
+.trjoin__p{margin:22px 0 30px;font-size:19px;line-height:1.55;color:var(--ink-b);max-width:34ch}
+.trjoin__steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}
+.trjoin__steps li{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.trjoin__steps .n{
+  font-family:Archivo,sans-serif;font-stretch:75%;font-weight:900;
+  font-size:clamp(52px,6vw,84px);line-height:.8;color:var(--gold);min-width:.7em;
+}
+.trjoin__steps h4{margin:0 0 6px;font-size:22px;color:var(--ink)}
+.trjoin__steps p{margin:0;font-size:16px;line-height:1.5;color:var(--ink-b)}
+#trainmember{grid-column:1/-1;margin:0}
+.trjoin__note{margin:0;font-size:16px;color:var(--ink-b)}
+.trjoin__note strong{color:var(--ink)}
+.trjoin__note a{color:var(--ink);font-weight:700;margin-left:8px}
+@media (max-width:820px){.trjoin{grid-template-columns:1fr}}
