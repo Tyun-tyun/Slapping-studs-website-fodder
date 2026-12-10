@@ -298,6 +298,11 @@ body[data-page="account"]{background:var(--bone)}
 .lk-ov .pr-date span{font-size:13px;font-weight:600;color:var(--ink-l)}
 .lk-ov .pr-time{font-size:16px;font-weight:600}
 .lk-ov .pr-time span{font-size:14px;font-weight:400;color:var(--ink-m)}
+/* a coach has no reply to give, so the count of players coming sits at the
+   right edge of the row (where a player's three buttons would be); the
+   number is a puck, like the counts on the stats filters */
+.pr-going{display:flex;align-items:center;gap:10px;justify-self:end;padding-left:14px;font-size:14px;color:var(--ink-m)}
+.pr-going b{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:16px;background:var(--ink);color:var(--gold);font-size:14px;font-weight:700}
 .lk-ov .pr-dot{border-width:1.5px}
 .lk-ov .pr-row.out .pr-date,.lk-ov .pr-row.out .pr-time{opacity:.5}
 
@@ -433,7 +438,8 @@ body[data-page="account"]{background:var(--bone)}
   .tk-day b{font-size:40px}
   .pr-list::before{left:57px}
   .pr-row{grid-template-columns:48px 20px minmax(0,1fr);row-gap:6px}
-  .pr-row .lk-trio{grid-column:3;padding-left:14px}
+  .pr-row .lk-trio,.pr-row .pr-going{grid-column:3;padding-left:14px}
+  .pr-going{justify-self:start}
   .lk-trio button{padding:0 6px}
   .lk-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
   .lk-row .lk-when{grid-column:1 / -1;display:flex;gap:8px;align-items:baseline}

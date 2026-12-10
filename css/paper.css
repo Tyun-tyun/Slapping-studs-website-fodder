@@ -1081,6 +1081,52 @@ body[data-page="home"] #calendar .newsgrid{grid-template-columns:minmax(0,1fr);g
 .gtable tr.gsub:hover td{background:none}
 .gtable tr.gsub td i{font-style:normal;font-weight:600;font-size:15px;color:var(--ink-m);margin-left:10px}
 
+/* --- fixture tables on a phone: each game becomes a small card ----
+   Six or seven columns do not fit 360-400px, and the one that matters
+   (the result) ended up off-screen. On a phone a row reads:
+     date · team                     result
+     Fixture, large                  result
+     venue                           Sheet
+   games.html:      date, team, fixture, venue, result, sheet
+   past-games.html: season, date, team, fixture, venue, result, sheet
+   (the season is dropped there: the date already carries the year). */
+@media (max-width:640px){
+  .gtable{min-width:0}
+  .gtable thead{display:none}
+  .gtable,.gtable tbody{display:block;width:100%}
+  .gtable tr:not(.gsub){
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"date team res" "fix fix res" "ven ven sheet";
+    column-gap:12px;row-gap:4px;align-items:baseline;
+    padding:14px 0;border-bottom:1px solid var(--rule-l1);
+  }
+  .gtable tr.gsub{display:block}
+  .gtable tr.gsub td{display:block}
+  .gtable tr:not(.gsub) td{padding:0;border:0;white-space:normal;text-align:left;min-width:0}
+  .gtable tr:not(.gsub):hover td{background:none}
+
+  body[data-page="games"] .gtable td:nth-child(1),
+  body[data-page="pastgames"] .gtable td:nth-child(2){grid-area:date}
+  body[data-page="games"] .gtable td:nth-child(2),
+  body[data-page="pastgames"] .gtable td:nth-child(3){grid-area:team}
+  body[data-page="games"] .gtable td:nth-child(3),
+  body[data-page="pastgames"] .gtable td:nth-child(4){grid-area:fix}
+  body[data-page="games"] .gtable td:nth-child(4),
+  body[data-page="pastgames"] .gtable td:nth-child(5){grid-area:ven}
+  body[data-page="games"] .gtable td:nth-child(5),
+  body[data-page="pastgames"] .gtable td:nth-child(6){grid-area:res}
+  body[data-page="games"] .gtable td:nth-child(6),
+  body[data-page="pastgames"] .gtable td:nth-child(7){grid-area:sheet}
+  body[data-page="pastgames"] .gtable tr:not(.gsub) td:nth-child(1){display:none}
+
+  .gtable tr:not(.gsub) td{font-size:14px;color:var(--ink-m)}
+  .gtable tr:not(.gsub) td.name{font-size:17px;line-height:1.25;color:var(--ink)}
+  .gtable tr:not(.gsub) td.res{align-self:center;text-align:right;font-size:20px;white-space:nowrap}
+  .gtable tr:not(.gsub) td.res.w{color:var(--gold-d)}
+  .gtable tr:not(.gsub) td:last-child{text-align:right;justify-self:end}
+  .gtable tr:not(.gsub) td:last-child:not(:has(a)){visibility:hidden} /* "—": no sheet yet */
+}
+
 
 /* ============================================================
    TRAINING, closing block: one tone-step panel, no lines or boxes.

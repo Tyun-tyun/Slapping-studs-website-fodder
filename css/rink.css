@@ -12,6 +12,24 @@
 .rk-lab{font-size:15px;font-weight:600;color:var(--ink-m)}
 .rk-grp .filters{margin-bottom:0}
 
+/* The filter chips are small rinks: 2.35 : 1 at the least (200 x 85 ft),
+   corner radius a third of the height, the player count a puck. A longer
+   label just makes the rink longer. */
+#statseasons .filt,#statfilters .filt{
+  --ch:38px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:var(--ch);min-width:calc(var(--ch) * 200 / 85);padding:0 16px;
+  border-radius:calc(var(--ch) * .33);
+  font-size:14px;transition:background .16s,color .16s;
+}
+#statseasons .filt.on,#statfilters .filt.on{font-weight:700}
+#statfilters .filt i{
+  display:inline-grid;place-items:center;flex:none;
+  min-width:24px;height:24px;margin-right:-8px;padding:0 5px;border-radius:12px;
+  background:var(--ink);color:var(--gold);
+  font-style:normal;font-size:12px;font-weight:700;opacity:1;
+}
+
 .rk-empty{margin:0;padding:clamp(28px,4vw,48px) 0;font-size:17px;color:var(--ink-m)}
 
 /* ---- the round picture ----------------------------------- */

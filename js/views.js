@@ -1509,22 +1509,26 @@
     var s = S.state.session;
 
     $("#hactions").innerHTML = s ?
-      '<button class="acct" id="acctbtn"><span class="av">'+esc(initials(s.name))+'</span>'+
-      '<span class="an2">'+esc(s.name.split(" ")[0])+
+      '<button class="acct rc-'+(s.role==="admin"?"a":s.role==="coach"||s.role==="moderator"?"c":"m")+'" id="acctbtn" title="'+esc(s.name+" · "+s.role)+'"><span class="av">'+esc(initials(s.name))+'</span>'+
+      '<span class="an2"><span class="nm">'+esc(s.name.split(" ")[0])+'</span>'+
       '<span class="ar"><span class="dot '+(s.role==="admin"?"a":s.role==="coach"||s.role==="moderator"?"c":"m")+
-      '" style="display:inline-block;margin-right:5px"></span>'+esc(s.role)+'</span></span></button>'
+      '" style="display:inline-block;margin-right:5px"></span>'+esc(s.role)+'</span></span><span class="cl"></span></button>'
       : ''+
         '<a class="chip" href="'+S.url("signin")+'"><span class="dot"></span>Sign in</a>';
 
     if(!s){ $("#acctmenu").innerHTML = ""; return; }
 
     var acc = S.accounts.filter(function(a){ return a.role === s.role; })[0] || {can:[]};
-    var rc = s.role==="admin" ? "a" : s.role==="coach" ? "c" : "m";
+    var rc = s.role==="admin" ? "a" : s.role==="coach"||s.role==="moderator" ? "c" : "m";
+
+    var parts = (s.sub||"").split(" · ");
+    if(parts.length > 1 && (parts[0].toLowerCase() === s.role || parts[0].toLowerCase() === "board")) parts.shift();
+    var subtxt = parts.join(" · ");
 
     $("#acctmenu").innerHTML =
-      '<div class="amh"><span class="av">'+esc(initials(s.name))+'</span><div>'+
+      '<div class="amh rc-'+rc+'"><span class="av">'+esc(initials(s.name))+'</span><div class="amt">'+
       '<div class="amn">'+esc(s.name)+'</div>'+
-      '<div class="amr"><span class="dot '+rc+'"></span>'+esc(s.role)+' · '+esc(s.sub)+'</div></div></div>'+
+      '<div class="amr"><i class="tag">'+esc(s.role.charAt(0).toUpperCase()+s.role.slice(1))+'</i>'+(subtxt?'<span>'+esc(subtxt)+'</span>':'')+'</div></div></div>'+
       '<div class="amlist">'+
       '<a href="'+S.accountUrl()+'">My account</a>'+
       (S.can("console.use") ?
@@ -1533,8 +1537,8 @@
       '<a href="'+S.url("pictures")+'">Photo albums</a>'+
       '<a href="'+S.url("signin")+'">Switch account</a>'+
       '<button data-act="signout">Sign out</button></div>'+
-      '<div class="amperm">You can:<br>'+
-      acc.can.map(function(c){ return '<span>+</span> '+esc(c); }).join("<br>")+'</div>';
+      '<div class="amperm"><b>You can</b>'+
+      acc.can.map(function(c){ return '<div>'+esc(c)+'</div>'; }).join("")+'</div>';
   };
 
   /* ---------------- editable page copy ---------------------- */

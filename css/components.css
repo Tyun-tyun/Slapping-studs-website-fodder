@@ -511,22 +511,59 @@ tr:hover td{background:rgba(237,234,225,.03)}
 .bm .be:hover{color:var(--bone)}
 
 /* ---------------- account chip & menu ---------------------- */
-.acct{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:rgba(237,234,225,.03);color:var(--bone);cursor:pointer} /* a <button> does not inherit colour - without this the name renders black on ink */
-.acct:hover{border-color:var(--bone)}
-.av{width:28px;height:28px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;background:var(--ink3);color:var(--bone)}
-.acct .an2{display:flex;flex-direction:column;gap:2px;font-family:var(--hdr-ui);font-weight:600;font-size:13px;letter-spacing:0;text-align:left;line-height:1.2}
-.acct .ar{display:block;font-family:var(--mono);font-size:13px;letter-spacing:0;color:var(--ice)}
-.acctmenu{position:absolute;top:calc(100% - 6px);right:var(--pad);width:290px;background:var(--ink2);border:1px solid var(--line-d);box-shadow:0 26px 60px rgba(0,0,0,.6);display:none;z-index:80}
+.acct{display:flex;align-items:center;gap:12px;padding:5px 12px 5px 5px;border-radius:24px;overflow:hidden;background:var(--bone);border:0;color:var(--ink);cursor:pointer;transition:background .16s} /* a <button> does not inherit colour - without this the name renders black on ink */
+.acct:hover{background:var(--gold)}
+.acct .cl{width:5px;align-self:stretch;margin:-5px 0 -5px 6px;background:var(--gold);transition:background .16s} /* the centre line of the rink */
+.acct:hover .cl{background:var(--ink)}
+.acct:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.acct::after{content:"";width:6px;height:6px;margin-left:4px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
+.av{width:32px;height:32px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.04em;background:var(--ink);color:var(--gold);flex:none}
+.acct .av{width:44px;height:44px;border-radius:50%;border:3px solid var(--gold);font-family:"NY Rangers",var(--disp);font-weight:400;font-size:17px;letter-spacing:.04em;transition:background .16s,color .16s,border-color .16s} /* the face-off circle */
+.acct:hover .av{border-color:var(--bone)}
+.acct .an2{display:flex;flex-direction:column;gap:3px;font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:0;text-align:left;line-height:1.1}
+.acct .ar{display:flex;align-items:center;font-weight:600;font-size:14px;letter-spacing:0;color:var(--gold-d);transition:color .16s}
+.acct:hover .ar{color:var(--ink)}
+.acct .ar .dot{display:none!important}
+
+/* Rink proportions. An NHL surface is 200 x 85 ft: 2.35 : 1, corner radius
+   28 ft (a third of the short side). 2.35 : 1 is the MINIMUM here: a short
+   name sits in a true-proportion rink, a long one makes the rink longer so the
+   name always stays readable (up to 240px, then an ellipsis). */
+.acct{display:flex;align-items:stretch;gap:0;height:56px;min-width:calc(56px * 200 / 85);max-width:240px;padding:0;border-radius:18px}
+.acct::after{display:none}
+.acct .av{align-self:center;margin:0 9px 0 8px;width:40px;height:40px;font-size:16px}
+.acct .cl{margin:0;flex:none}
+.acct .an2{flex:1 1 auto;justify-content:center;min-width:0;overflow:hidden;padding:0 16px 0 10px;font-size:15px}
+.acct .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* beyond 240px the name is cut with an ellipsis; the full one is in the tooltip and the menu */
+.acct .ar{font-size:13px}
+
+.acctmenu{position:absolute;top:calc(100% + 6px);right:var(--pad);width:332px;background:var(--bone);color:var(--ink);box-shadow:0 22px 50px rgba(0,0,0,.38);border-radius:28px;overflow:hidden;display:none;z-index:80}
 .acctmenu.on{display:block}
-.amh{padding:16px;display:flex;gap:12px;align-items:center}
-.amh .av{width:38px;height:38px;font-size:12px}
-.amn{font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;font-size:16px;line-height:1.1}
-.amr{font-family:var(--mono);font-size:13px;letter-spacing:0;margin-top:5px;display:flex;align-items:center;gap:6px;color:var(--ice)}
-.amlist{padding:7px}
-.amlist button,.amlist a{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:10px 11px;font-family:var(--mono);font-size:13px;letter-spacing:0;color:rgba(237,234,225,.75);cursor:pointer;text-decoration:none}
-.amlist button:hover,.amlist a:hover{background:var(--ink3);color:var(--gold)}
-.amperm{padding:12px 16px 16px;font-family:var(--mono);font-size:13px;line-height:1.8;color:var(--ice);letter-spacing:0}
-.amperm span{color:var(--ok)}
+.amh{padding:22px 22px 20px;display:flex;gap:16px;align-items:flex-start}
+.amh .av{width:60px;height:60px;border-radius:50%;border:4px solid var(--gold);font-family:"NY Rangers",var(--disp);font-weight:400;font-size:22px;letter-spacing:.04em}
+.amt{min-width:0;padding-top:1px}
+.amn{font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;font-size:24px;line-height:1;letter-spacing:.005em;color:var(--ink)}
+.amr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:9px;font-size:14px;line-height:1.3;color:var(--ink-m)}
+.amr .tag{padding:0;margin:0;font-style:normal;font-weight:800;font-size:15px;color:var(--gold-d)}
+.amlist{padding:0 10px 12px}
+.amlist button,.amlist a{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:13px 12px;font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:0;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .14s,color .14s}
+.amlist button:hover,.amlist a:hover{background:var(--gold);color:var(--ink)}
+.amlist button[data-act="signout"]{color:var(--ink-m)}
+.amlist button[data-act="signout"]:hover{background:var(--ink);color:var(--bone)}
+.acctmenu .gate{background:var(--ink);color:var(--gold);font-style:normal;font-family:var(--disp);font-weight:700;font-size:13px;padding:3px 8px;opacity:1}
+.amperm{padding:20px 22px 24px;background:#E4E0D3;font-size:14px;line-height:1.4;color:var(--ink-b);display:flex;flex-direction:column;gap:9px}
+.amperm b{font-family:var(--disp);font-stretch:76%;font-weight:800;text-transform:uppercase;font-size:16px;color:var(--ink);margin-bottom:3px}
+.amperm div{position:relative;padding-left:18px}
+.amperm div::before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;background:var(--gold-d)}
+
+@media (max-width:620px){
+  /* the name is hidden here, so drop the two-halves plan and fall back to avatar + arrow */
+  .acct{display:flex;align-items:center;gap:8px;height:auto;min-width:0;max-width:none;padding:5px 12px 5px 5px;border-radius:24px}
+  .acct .av{margin:0}
+  .acct .av{width:44px;height:44px;font-size:17px}
+  .acct .cl{display:none}
+  .acct::after{display:block}
+}
 
 /* ---------------- sign-in cards ---------------------------- */
 .signin{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px;background:transparent;margin-top:44px}

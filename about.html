@@ -167,7 +167,9 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
   body[data-page="about"] .abgrid,
   body[data-page="about"] .abfigs,
   body[data-page="about"] .abwhere,
-  body[data-page="about"] .sqrow{grid-template-columns:minmax(0,1fr)}
+  body[data-page="about"] .sqrow,
+  body[data-page="about"] #squads .sqrow{grid-template-columns:minmax(0,1fr)} /* the #squads rule above outranks the plain one, so name it too */
+  body[data-page="about"] #squads .sqname{white-space:normal}
 }
 
 /* --- motion: each row and figure rises as it comes up -------

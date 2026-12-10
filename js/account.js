@@ -384,8 +384,9 @@
           return '<li class="pr-row'+(mine === "out" ? " out" : "")+'" id="d-'+s.date+'">'+
             '<div class="pr-date"><b class="num">'+s.d.getDate()+'</b><span>'+MON[s.d.getMonth()]+'</span><span>'+DAYS[s.d.getDay()].slice(0,3)+'</span></div>'+
             '<i class="pr-dot'+(mine ? " on" : "")+'" aria-hidden="true"></i>'+
-            '<div class="pr-time num">'+esc(s.time)+(acc.team ? "" : '<span>'+goingCount(s.date)+' going so far</span>')+'</div>'+
-            (acc.team ? trio("data-rsvp", s.date, ["in","maybe","out"], mine) : "")+'</li>';
+            '<div class="pr-time num">'+esc(s.time)+'</div>'+
+            (acc.team ? trio("data-rsvp", s.date, ["in","maybe","out"], mine)
+                      : '<div class="pr-going"><b class="num">'+goingCount(s.date)+'</b><span>going so far</span></div>')+'</li>';
         }).join("")+'</ul>';
     }).join("");
     return '<section class="lk-card"><div class="lk-cardhead"><h2>Practices</h2><span class="lk-meta">'+all.length+' in the next four weeks</span></div>'+

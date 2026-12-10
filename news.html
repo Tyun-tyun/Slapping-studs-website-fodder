@@ -63,6 +63,10 @@ body[data-page="news"] #top .phead > div{min-width:0}
    large, tilted, pale, running off the right edge and sitting
    behind the title - placed by eye, not aligned to any block.
    Decoration only: no alt text, no clicks. */
+/* the horse runs off the right edge on purpose; clip it there so the
+   page does not scroll sideways on a tablet (clip, not hidden, keeps
+   the sticky bits working) */
+body[data-page="news"] main{overflow-x:clip}
 body[data-page="news"] .nwhorse{
   position:absolute;z-index:0;pointer-events:none;
   top:calc(var(--hdr) + clamp(10px,2vw,34px));right:-3vw;
