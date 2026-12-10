@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IJsbaan Twente - model</title>
+<!-- A render tool, not a page of the site. It builds IJsbaan Twente and the ground
+     round it as a paper architectural model in three.js and draws one still:
+       ?view=out   the hall from above the car park, south-east, three-quarter
+       ?view=in    the roof lifted off: the 400 m oval and the 30 x 60 m rink inside
+     Where things are comes from OpenStreetMap (site-data.js): the hall's outline
+     (a stadium 192 x 81 m, turned 10 degrees off north), the building along its east
+     wall, the car parks, ponds, woods and paths. Heights and the facade come from
+     photographs. The stills were saved from this page into assets/ijsbaan-*.jpg.
+     Units: 1 = 10 metres. x east, y up, z south. -->
+<style>html,body{margin:0;height:100%;background:#EDEAE1;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head>
+<body>
+<script src="../../js/three.min.js"></script>
+<script src="site-data.js"></script>
+<script>
+(function(){
+"use strict";
+const T = THREE, PI = Math.PI;
+const q = new URLSearchParams(location.search);
+const view = q.get("view") || "out";
+const inside = view === "in";
+
+const renderer = new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0xEDEAE1, 1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new T.Scene();
+
+const std = (c, r, m, o) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:r, metalness:m || 0}, o || {}));
+const M = {
+  ground: std(0xE6E4DE, .95), grass: std(0xDCDED6, .95), wood: std(0xD3D7CB, .95),
+  water: std(0xA9BCC6, .18, .15), park: std(0xD8D7D2, .9), road: std(0xCBC9C3, .9),
+  roof: std(0xDCDFE1, .4, .35), tube: std(0xA8B8CD, .24, .9), glass: std(0x36424C, .1, .6),
+  strut: std(0x7E9A88, .5, .3), white: std(0xF1EFE9, .8), grey: std(0xD5D6D3, .7),
+  blue: std(0x2F4C7A, .5, .1), lamp: std(0xB4B8BB, .35, .8), gold: std(0xF7C325, .45, 0, {side:T.DoubleSide}),
+  tree: std(0xA6B096, .9), tree2: std(0x98A48A, .9), trunk: std(0xCFC9BA, .9),
+  ice: std(0xF3F7FA, .1), floor: std(0xD6D4CD, .9), line: std(0x93A9B8, .5), lineGold: std(0xF7C325, .5)
+};
+
+/* ---- the map: metres east (x) and north (y) to world units ---- */
+const S = 1 / 10;
+const V2 = p => new T.Vector2(p[0] * S, p[1] * S);
+function flat(pts, y, mat, holes){
+  const sh = new T.Shape(pts.map(V2));
+  (holes || []).forEach(h => sh.holes.push(new T.Path(h.map(V2))));
+  const g = new T.ShapeGeometry(sh, 24); g.rotateX(-PI / 2);
+  const m = new T.Mesh(g, mat); m.position.y = y; m.receiveShadow = true; scene.add(m); return m;
+}
+function prism(pts, y0, h, mat, holes, bevel){
+  const sh = new T.Shape(pts.map(V2));
+  (holes || []).forEach(hh => sh.holes.push(new T.Path(hh.map(V2))));
+  const g = new T.ExtrudeGeometry(sh, Object.assign({depth:h, bevelEnabled:false, curveSegments:24}, bevel || {}));
+  g.rotateX(-PI / 2);
+  const m = new T.Mesh(g, mat); m.position.y = y0; m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+}
+const W = (x, y) => [x * S, -y * S];           // a map point to world x, z
+function inPoly(p, P){
+  let c = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++){
+    if ((P[i][1] > p[1]) !== (P[j][1] > p[1]) && p[0] < (P[j][0] - P[i][0]) * (p[1] - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c;
+  }
+  return c;
+}
+function segDist(p, a, b){
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+}
+
+/* ---- the ground ---- */
+const ground = new T.Mesh(new T.PlaneGeometry(400, 400).rotateX(-PI / 2), M.ground);
+ground.receiveShadow = true; scene.add(ground);
+const A = SITE.areas, L = SITE.lines;
+const of = k => A.filter(a => a.k === k).map(a => a.p);
+of("grass").forEach(p => flat(p, .002, M.grass));
+of("scrub").forEach(p => flat(p, .003, M.grass));
+of("forest").forEach(p => flat(p, .004, M.wood));
+of("parking").forEach(p => flat(p, .006, M.park));
+of("water").forEach(p => flat(p, .007, M.water));
+// paths and roads, as flat ribbons
+L.forEach(l => {
+  const pos = [], idx = [];
+  l.p.forEach((p, i) => {
+    const a = l.p[Math.max(0, i - 1)], b = l.p[Math.min(l.p.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1]; const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n;
+    const h = l.w / 2;
+    const L1 = W(p[0] - dy * h, p[1] + dx * h), R1 = W(p[0] + dy * h, p[1] - dx * h);
+    pos.push(L1[0], .008, L1[1], R1[0], .008, R1[1]);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  });
+  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, M.road); m.receiveShadow = true; scene.add(m);
+});
+of("building").forEach(p => prism(p, 0, .45, M.grey));
+
+/* ---- the hall: a stadium from the map's outline ---- */
+const C1 = [-15.0, -49.8], C2 = [4.4, 59.2], R = 40.7;      // the two end centres and the radius, metres
+const LEN = Math.hypot(C2[0] - C1[0], C2[1] - C1[1]);
+const U = [(C2[0] - C1[0]) / LEN, (C2[1] - C1[1]) / LEN], N_ = [U[1], -U[0]];   // along the hall, and out of its east side
+const MID = [(C1[0] + C2[0]) / 2, (C1[1] + C2[1]) / 2];
+function stadium(r, n, c1, c2){
+  c1 = c1 || C1; c2 = c2 || C2; n = n || 160; const p = [];
+  for (let i = 0; i < n / 2; i++){ const t = i / (n / 2) * PI; p.push([c2[0] + r * (N_[0] * Math.cos(t) + U[0] * Math.sin(t)), c2[1] + r * (N_[1] * Math.cos(t) + U[1] * Math.sin(t))]); }
+  for (let i = 0; i < n / 2; i++){ const t = PI + i / (n / 2) * PI; p.push([c1[0] + r * (N_[0] * Math.cos(t) + U[0] * Math.sin(t)), c1[1] + r * (N_[1] * Math.cos(t) + U[1] * Math.sin(t))]); }
+  return p;
+}
+const local = (u, v) => [MID[0] + U[0] * u + N_[0] * v, MID[1] + U[1] * u + N_[1] * v];
+const GLASS = .42;                                // 4.2 m of glazing round the foot
+prism(stadium(R - 1.2, 200), 0, GLASS, M.glass, [stadium(R - 2, 200)]);
+// the green V struts in front of the glass
+(function(){
+  const ring = stadium(R - .4, 150), g = new T.CylinderGeometry(.018, .018, Math.hypot(GLASS, .5), 6);
+  ring.forEach((p, i) => {
+    const nx = ring[(i + 1) % ring.length], w = W(p[0], p[1]), w2 = W(nx[0], nx[1]);
+    const m = new T.Mesh(g, M.strut);
+    m.position.set(w[0], GLASS / 2, w[1]);
+    m.rotation.set(0, -Math.atan2(w2[1] - w[1], w2[0] - w[0]), (i % 2 ? 1 : -1) * .85);
+    m.castShadow = true; scene.add(m);
+  });
+})();
+// the silver roll round the eaves
+prism(stadium(R - 3, 200), GLASS + .25, .001, M.tube, [stadium(R - 4.5, 200)],
+      {bevelEnabled:true, bevelThickness:.25, bevelSize:.3, bevelSegments:16});
+// the roof: from inside the roll up to a ridge along the hall, hipped over the round ends
+if (!inside) (function(){
+  const ring = stadium(R - 1.5, 240), K = 30, y0 = GLASS + .48, H = .9, n = ring.length;
+  const pos = [], uv = [], idx = [];
+  for (let k = 0; k <= K; k++){
+    const f = k / K, y = y0 + H * (1 - Math.pow(1 - f, 1.5)), t = .996 * f;
+    ring.forEach((p, i) => {
+      const d = Math.max(0, Math.min(LEN, (p[0] - C1[0]) * U[0] + (p[1] - C1[1]) * U[1]));
+      const s = [C1[0] + U[0] * d, C1[1] + U[1] * d];
+      const w = W(p[0] + (s[0] - p[0]) * t, p[1] + (s[1] - p[1]) * t);
+      pos.push(w[0], y, w[1]); uv.push(i / n * 150, f);
+    });
+  }
+  for (let k = 0; k < K; k++) for (let i = 0; i < n; i++){
+    const a = k * n + i, b = k * n + (i + 1) % n, c = (k + 1) * n + i, d = (k + 1) * n + (i + 1) % n;
+    idx.push(a, b, c, b, d, c);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const cv = document.createElement("canvas"); cv.width = 64; cv.height = 4;
+  const cx = cv.getContext("2d"); cx.fillStyle = "#e2e4e5"; cx.fillRect(0, 0, 64, 4); cx.fillStyle = "#c4c8cb"; cx.fillRect(0, 0, 6, 4);
+  const tex = new T.CanvasTexture(cv); tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.anisotropy = 16;
+  const mat = M.roof.clone(); mat.map = tex; mat.side = T.DoubleSide;
+  const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; scene.add(m);
+  // plant on the roof, where the photograph has it
+  const unit = (u, v, w, d, h, mt) => { const c = local(u, v), wc = W(c[0], c[1]);
+    const b = new T.Mesh(new T.BoxGeometry(w * S, h, d * S), mt); b.position.set(wc[0], y0 + H * .72 + h / 2, wc[1]);
+    b.rotation.y = Math.atan2(U[0], U[1]) - PI; b.castShadow = true; scene.add(b); };
+  unit(20, 14, 12, 8, .2, M.grey); unit(34, 20, 6, 6, .16, M.lamp); unit(-10, 16, 9, 5, .14, M.grey);
+})();
+
+/* ---- the building along the east wall, in four parts from the map ---- */
+const wallX = y => 25.1 + (y + 56.9) * (19.4 / 109);           // the hall's east wall, metres
+const Wl = y => [wallX(y), y];
+prism([[40.2, -59.5], [42.0, -49.6], [52.3, 8.0], Wl(8), Wl(-56.9)], 0, .36, M.glass);                       // low glazed strip
+prism([[40.2, -59.5], [42.0, -49.6], [52.3, 8.0], Wl(8), Wl(-56.9)], .36, .04, M.grey);
+prism([[52.3, 8.0], [54.3, 7.6], [56.8, 22.0], [54.8, 22.3], [55.9, 28.6], Wl(28.6), Wl(8)], 0, 1.05, M.grey);
+prism([[55.9, 28.6], [60.0, 28.2], [61.5, 34.9], [57.2, 35.7], [58.5, 42.9], Wl(42.9), Wl(28.6)], 0, .5, M.glass);   // glazed wing
+prism([[55.9, 28.6], [60.0, 28.2], [61.5, 34.9], [57.2, 35.7], [58.5, 42.9], Wl(42.9), Wl(28.6)], .5, .1, M.white);
+prism([[58.5, 42.9], [59.6, 49.0], [44.5, 51.7], Wl(42.9)], 0, .95, M.blue);                                    // the dark blue block
+// the blue mosaic and a dark plinth on the grey block's east face
+(function(){
+  const J = [54.3, 7.6], I = [56.8, 22.0], len = Math.hypot(I[0] - J[0], I[1] - J[1]);
+  const cv = document.createElement("canvas"); cv.width = 1460; cv.height = 1050;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#D5D6D3"; c.fillRect(0, 0, 1460, 1050);
+  c.fillStyle = "#cbccc9"; for (let x = 0; x < 1460; x += 73) c.fillRect(x, 0, 3, 800);
+  c.fillStyle = "#3e4348"; c.fillRect(0, 800, 1460, 250);
+  const blues = ["#2F4C7A", "#3F6699", "#26406a", "#5277a8", "#1f3557", "#7f9cc4"];
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let gx = 0; gx < 16; gx++) for (let gy = 0; gy < 6; gy++){
+    if (rnd() < .22) continue;
+    c.fillStyle = blues[Math.floor(rnd() * blues.length)];
+    c.fillRect(160 + gx * 64, 260 + gy * 74, 60, 70);
+  }
+  c.fillStyle = "#2b3035"; c.fillRect(1180, 700, 140, 350);
+  const tex = new T.CanvasTexture(cv); tex.anisotropy = 16;
+  const m = new T.Mesh(new T.PlaneGeometry(len * S, 1.05), std(0xffffff, .7, 0, {map:tex}));
+  const mid = W((J[0] + I[0]) / 2, (J[1] + I[1]) / 2), nx = (I[1] - J[1]) / len, ny = -(I[0] - J[0]) / len;
+  m.position.set(mid[0] + nx * .012, .525, mid[1] - ny * .012);
+  m.rotation.y = Math.atan2(nx, -ny);
+  m.receiveShadow = true; scene.add(m);
+  // two flags in front of it, in the club's gold
+  [[64, 12], [65, 17]].forEach(p => {
+    const w = W(p[0], p[1]);
+    const pole = new T.Mesh(new T.CylinderGeometry(.014, .014, 1.6, 8), M.lamp); pole.position.set(w[0], .8, w[1]); pole.castShadow = true; scene.add(pole);
+    const f = new T.Mesh(new T.PlaneGeometry(.4, .26, 10, 1), M.gold), v = f.geometry.attributes.position;
+    for (let i = 0; i < v.count; i++) v.setZ(i, Math.sin((v.getX(i) + .2) * 9) * .03);
+    f.geometry.computeVertexNormals(); f.position.set(w[0] + .2, 1.45, w[1]); f.castShadow = true; scene.add(f);
+  });
+})();
+
+/* ---- inside: the floor, the 400 m oval, the 30 x 60 m rink ---- */
+if (inside){
+  flat(stadium(R - 2, 200), .02, M.floor);
+  const tr = (r, y, mat, holeR) => { const m = prism(stadium(r, 200), y, .02, mat, holeR ? [stadium(holeR, 200)] : null); m.castShadow = false; return m; };
+  tr(38.5, .022, M.ice, 25.5);
+  [29.5, 33.5].forEach(r => tr(r + .2, .043, M.line, r - .2));
+  // the rink, with its boards
+  function rr(w, h, rad, n){ const p = []; const q = n / 4, cu = w / 2 - rad, cv = h / 2 - rad;
+    for (let k = 0; k < 4; k++) for (let i = 0; i <= q; i++){ const t = (k + i / q) * PI / 2;
+      p.push(local((k === 0 || k === 3 ? cu : -cu) + rad * Math.cos(t), (k < 2 ? cv : -cv) + rad * Math.sin(t))); }
+    return p; }
+  prism(rr(60, 30, 8.5, 64), .022, .02, M.ice);
+  prism(rr(60.8, 30.8, 8.9, 64), .022, .11, M.white, [rr(60, 30, 8.5, 64)]);
+  const bar = (u, w, mat) => prism([local(u - w / 2, -14.8), local(u + w / 2, -14.8), local(u + w / 2, 14.8), local(u - w / 2, 14.8)], .043, .004, mat);
+  bar(0, .5, M.line); bar(-11.5, 1, M.lineGold); bar(11.5, 1, M.lineGold); bar(-26.5, .3, M.line); bar(26.5, .3, M.line);
+  [[0, 0], [-20, 7], [-20, -7], [20, 7], [20, -7]].forEach(c => {
+    const w = W(...local(c[0], c[1])); const r = new T.Mesh(new T.RingGeometry(.43, .47, 64).rotateX(-PI / 2), M.line);
+    r.position.set(w[0], .045, w[1]); scene.add(r); });
+  // stands along the west straight
+  for (let s = 0; s < 4; s++){
+    const v0 = -(R - 3.2 - s * 1.1), v1 = v0 - 1.2;
+    prism([local(-40, v0), local(40, v0), local(40, v1), local(-40, v1)], 0, .1 + s * .1, M.grey);
+  }
+}
+
+/* ---- the car park: lamps along the aisles, and cars parked either side ---- */
+const parks = of("parking"), waters = of("water"), forests = of("forest"), scrubs = of("scrub"), builds = of("building");
+(function(){
+  const carG = new T.BoxGeometry(.44, .13, .18), cabG = new T.BoxGeometry(.24, .1, .16);
+  const cols = [0xE8E6E1, 0x2A2F34, 0x93A9B8, 0x8A8E91, 0xD7D2C5, 0x3F5370, 0xF2F1EE, 0x6F777E];
+  const mats = cols.map(c => std(c, .35, .4));
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  L.filter(l => l.w === 5 && l.p.some(p => parks.some(P => inPoly(p, P)))).forEach(l => {
+    for (let i = 1; i < l.p.length; i++){
+      const a = l.p[i - 1], b = l.p[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len, nx = uy, ny = -ux;
+      for (let d = 3; d < len - 3; d += 2.6) for (const side of [-1, 1]){
+        if (rnd() < .6) continue;
+        const p = [a[0] + ux * d + nx * side * 5.2, a[1] + uy * d + ny * side * 5.2];
+        if (!parks.some(P => inPoly(p, P))) continue;
+        const w = W(p[0], p[1]), mt = mats[Math.floor(rnd() * mats.length)];
+        const g = new T.Group();
+        const body = new T.Mesh(carG, mt); body.position.y = .085; g.add(body);
+        const cab = new T.Mesh(cabG, mt); cab.position.set(-.02, .19, 0); g.add(cab);
+        g.children.forEach(c => { c.castShadow = true; c.receiveShadow = true; });
+        g.position.set(w[0], 0, w[1]); g.rotation.y = Math.atan2(-ny, nx) + PI / 2 + (rnd() - .5) * .08; scene.add(g);
+      }
+      if (i % 2) for (let d = 10; d < len; d += 30){
+        const w = W(a[0] + ux * d, a[1] + uy * d);
+        const pole = new T.Mesh(new T.CylinderGeometry(.016, .022, 1.0, 8), M.lamp); pole.position.set(w[0], .5, w[1]); pole.castShadow = true; scene.add(pole);
+        const arm = new T.Mesh(new T.BoxGeometry(.5, .018, .03), M.lamp); arm.position.set(w[0], .99, w[1]); arm.rotation.y = Math.atan2(uy, ux); arm.castShadow = true; scene.add(arm);
+      }
+    }
+  });
+})();
+
+/* ---- trees: in the woods from the map, soft and round like a model maker's ---- */
+(function(){
+  let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const g = new T.IcosahedronGeometry(1, 3), spots = [];
+  const roadNear = p => L.some(l => { for (let i = 1; i < l.p.length; i++) if (segDist(p, l.p[i - 1], l.p[i]) < l.w / 2 + 3) return true; return false; });
+  const hallNear = p => { const d = Math.max(0, Math.min(LEN, (p[0] - C1[0]) * U[0] + (p[1] - C1[1]) * U[1]));
+    return Math.hypot(p[0] - C1[0] - U[0] * d, p[1] - C1[1] - U[1] * d) < R + 14; };
+  for (let x = -330; x < 330; x += 8.5) for (let y = -330; y < 330; y += 8.5){
+    const p = [x + (rnd() - .5) * 7, y + (rnd() - .5) * 7];
+    if (Math.hypot(p[0] - 20, p[1]) > 330) continue;
+    const wood = forests.some(P => inPoly(p, P)), scrub = !wood && scrubs.some(P => inPoly(p, P));
+    if (!wood && !scrub) continue;
+    if (rnd() > (wood ? .8 : .3)) continue;
+    if (waters.some(P => inPoly(p, P)) || parks.some(P => inPoly(p, P)) || builds.some(P => inPoly(p, P)) || hallNear(p) || roadNear(p)) continue;
+    spots.push([p, wood]);
+  }
+  const m1 = new T.InstancedMesh(g, M.tree, spots.length), m2 = new T.InstancedMesh(g, M.tree2, spots.length);
+  const tr = new T.InstancedMesh(new T.CylinderGeometry(.03, .04, 1, 6), M.trunk, spots.length);
+  const o = new T.Object3D(); let n1 = 0, n2 = 0;
+  spots.forEach(([p, wood], i) => {
+    const s = wood ? .38 + rnd() * .34 : .2 + rnd() * .14, w = W(p[0], p[1]);
+    o.position.set(w[0], s * 1.1 + (wood ? .32 : .12), w[1]); o.scale.set(s, s * 1.12, s); o.rotation.set(0, rnd() * 6, 0); o.updateMatrix();
+    (rnd() < .55 ? (m1.setMatrixAt(n1++, o.matrix)) : (m2.setMatrixAt(n2++, o.matrix)));
+    o.position.set(w[0], (wood ? .32 : .12) / 2 + .02, w[1]); o.scale.set(1, wood ? .36 : .16, 1); o.updateMatrix(); tr.setMatrixAt(i, o.matrix);
+  });
+  m1.count = n1; m2.count = n2;
+  [m1, m2, tr].forEach(m => { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
+})();
+
+/* ---- light: a soft room for the reflections, one sun from the south for the shadows ---- */
+(function(){
+  const room = new T.Scene();
+  const glow = v => new T.MeshBasicMaterial({color:new T.Color(v, v, v * .97), side:T.DoubleSide});
+  room.add(new T.Mesh(new T.SphereGeometry(80, 32, 16), glow(.55)));
+  const fl = new T.Mesh(new T.PlaneGeometry(300, 300), glow(.72)); fl.rotation.x = -PI / 2; fl.position.y = -1; room.add(fl);
+  [[60, 18, 0, 40, 30, 2.3], [30, 18, -40, 20, 10, 1.5], [30, 18, 40, 14, -20, 1.1]].forEach(l => {
+    const p = new T.Mesh(new T.PlaneGeometry(l[0], l[1]), glow(l[5])); p.position.set(l[2], l[3], l[4]); p.lookAt(0, 0, 0); room.add(p); });
+  const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .04).texture;
+})();
+scene.add(new T.HemisphereLight(0xffffff, 0xD9D3C4, .6));
+const sun = new T.DirectionalLight(0xffffff, 1.8);
+sun.position.set(9, 24, 20);
+sun.target.position.set(0, 0, 0); scene.add(sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, {left:-26, right:26, top:26, bottom:-26, near:1, far:90});
+sun.shadow.bias = -.0003; sun.shadow.normalBias = .02; sun.shadow.radius = 3;
+scene.add(sun);
+
+/* ---- the camera ---- */
+const cam = new T.PerspectiveCamera(+q.get("fov") || (inside ? 24 : 22), innerWidth / innerHeight, 1, 500);
+function aim(t, dir, dist){ const d = new T.Vector3().fromArray(dir).normalize().multiplyScalar(dist);
+  cam.position.copy(new T.Vector3().fromArray(t).add(d)); cam.lookAt(new T.Vector3().fromArray(t)); }
+if (inside) aim([-.4, 0, .2], [.5, .9, .62], 46);
+else        aim([1.6, .4, .4], [.75, .5, .62], +q.get("dist") || 50);
+scene.fog = new T.Fog(0xEDEAE1, cam.position.length() * .9, cam.position.length() * 1.9);
+renderer.render(scene, cam);
+window.__done = true;
+})();
+</script>
+</body>
+</html>

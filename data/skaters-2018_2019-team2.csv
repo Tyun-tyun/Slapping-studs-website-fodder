@@ -1,0 +1,36 @@
+rank,name,no,pos,gp,g,a,pts,ppg,pp,sh,gw,ht,pim
+1,Matthias Kruit,40,C,7,5,4,9,1.29,1,0,0,1,10
+2,Patrick Smith,86,C,3,6,0,6,2,1,0,1,1,0
+3,Casper Lastdrager,50,RD,5,3,2,5,1,1,0,0,0,8
+4,Lauri Viljami,29,RW,2,4,0,4,2,1,0,0,1,2
+5,Jesper Lind,13,LW,2,1,3,4,2,1,0,0,0,0
+6,Vincent Schilling,51,LW,1,3,0,3,3,1,0,0,1,0
+7,Peter van Arkel,42,C,7,2,1,3,0.43,0,0,0,0,2
+8,Elmer Lastdrager,12,Honorary,1,1,2,3,3,0,0,0,0,0
+9,Joyce Bolder,21,LW,8,1,1,2,0.25,0,0,0,0,2
+9,Miles Zwicky,16,LW,2,1,1,2,1,0,1,0,0,2
+11,Frank Lammers,36,C,12,0,2,2,0.17,0,0,0,0,0
+12,Laura Kester,66,LD,9,1,0,1,0.11,1,0,0,0,4
+12,Heleen Broeze,19,LW,13,1,0,1,0.08,0,0,1,0,0
+12,Jesse Lohman,7,RW,5,1,0,1,0.2,0,0,0,0,2
+12,Erin McCrea,3,LD,6,1,0,1,0.17,0,0,0,0,0
+12,Ruben Bralts,33,RW,8,1,0,1,0.13,0,0,0,0,2
+17,Vito Böke,61,LD,3,0,1,1,0.33,0,0,0,0,2
+17,Willy Tijsen,97,C,4,0,1,1,0.25,0,0,0,0,2
+17,Joey Niemeijer,28,RD,8,0,1,1,0.13,0,0,0,0,4
+17,Paul Harms,18,RD,7,0,1,1,0.14,0,0,0,0,6
+17,Kick van Beek,11,RD,3,0,1,1,0.33,0,0,0,0,2
+17,Michael van Beek,10,LD,5,0,1,1,0.2,0,0,0,0,4
+23,Erik Ekevik,23,LW,1,0,0,0,0,0,0,0,0,0
+23,Sylvio van Ditzhuyzen,44,G,10,0,0,0,0,0,0,0,0,0
+23,Kim Zwart,22,C,6,0,0,0,0,0,0,0,0,0
+23,Coen Ariens,77,LW,5,0,0,0,0,0,0,0,0,0
+23,Nick Bergmans,5,LD,5,0,0,0,0,0,0,0,0,0
+23,Nienke Nijenhuis,23,RW,8,0,0,0,0,0,0,0,0,0
+23,Giovanni Meciani,17,RW,1,0,0,0,0,0,0,0,0,0
+23,Aafke Schreurs,27,LD,3,0,0,0,0,0,0,0,0,0
+23,Tom Smeets,30,LD,8,0,0,0,0,0,0,0,0,2
+23,Saskia Nies,4,RD,7,0,0,0,0,0,0,0,0,6
+23,Ádám Kemény,75,RD,3,0,0,0,0,0,0,0,0,0
+23,Jorik van Beek,,G,1,0,0,0,0,0,0,0,0,0
+23,Max Klemm,6,RW,1,0,0,0,0,0,0,0,0,0
