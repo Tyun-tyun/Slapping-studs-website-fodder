@@ -242,11 +242,8 @@
 
     var list = rowsOf(sc, f);
 
-    /* --- the line at the head of the page --- */
-    $("#scoremeta").innerHTML =
-      '<span>'+esc(sc.intro || "")+'</span>'+
-      '<span>'+list.length+' skaters</span>'+
-      '<span>synced '+esc(stamp(live))+'</span>';
+    /* the line at the head of the page (games played, skaters, sync time) is gone */
+    if($("#scoremeta")) $("#scoremeta").innerHTML = "";
 
     var empty = !list.length;
     show("#rkbody", !empty); show("#rkempty", empty);
