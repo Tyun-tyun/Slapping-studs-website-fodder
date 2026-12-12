@@ -1603,7 +1603,7 @@
       '<span class="ar"><span class="dot '+(s.role==="admin"?"a":s.role==="coach"||s.role==="moderator"?"c":"m")+
       '" style="display:inline-block;margin-right:5px"></span>'+esc(s.role)+'</span></span><span class="cl"></span></button>'
       : ''+
-        '<a class="chip" href="'+S.url("signin")+'"><span class="dot"></span>Sign in</a>';
+        '<a class="chip chip-in" href="'+S.url("signin")+'"><span class="dot"></span><span class="nm">Sign in</span><span class="cl"></span></a>';
 
     if(!s){ $("#acctmenu").innerHTML = ""; return; }
 

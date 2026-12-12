@@ -1056,3 +1056,16 @@ tr[data-sheet]:hover td.name{color:var(--gold)}
 @media (min-width:900px){.heroabout .heroabout__lead{white-space:nowrap}}
 .hero--introtop .panel__in .wrap{display:flex;flex-direction:column}
 .hero--introtop .heroabout{order:-1;margin:0 0 22px}
+
+/* Signed out: the Sign in button is the same rink as the account chip -
+   same height, same 200 x 85 proportion, same corner radius, same
+   centre line - so the header does not jump when someone signs in. */
+.hactions .chip.chip-in{display:flex;align-items:stretch;gap:0;box-sizing:border-box;height:56px;min-width:138px;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--bone);color:var(--ink);font-family:var(--disp);font-weight:800;font-size:15px;transition:background .16s}
+.hactions .chip.chip-in:hover{background:var(--gold);color:var(--ink)}
+.hactions .chip.chip-in .dot{align-self:center;margin:0 0 0 18px;flex:none}
+.hactions .chip.chip-in .nm{align-self:center;padding:0 18px 0 9px}
+.hactions .chip.chip-in .cl{width:5px;flex:none;background:var(--gold);transition:background .16s}
+.hactions .chip.chip-in:hover .cl{background:var(--ink)}
+@media (max-width:620px){
+  .hactions .chip.chip-in{height:54px;min-width:0;border-radius:24px}
+}
