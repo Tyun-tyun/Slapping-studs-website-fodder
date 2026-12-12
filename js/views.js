@@ -276,7 +276,12 @@
 
     for(var day=1; day<=daysInMonth; day++){
       var items = byDay[day] || [];
-      var kind = items.length ? items[0].kind : "";
+      /* colour by squad: yellow Studs 1, grey Studs 2, black Stallions;
+         anything that is not a squad's game is mustard */
+      var first = items.filter(function(e){ return e.kind === "home" || e.kind === "away"; })[0] || items[0];
+      var kind = !items.length ? "" :
+        first && (first.kind === "home" || first.kind === "away") ?
+          ({"Studs 1":"studs1","Studs 2":"studs2","Stallions":"stallions"}[first.team] || "other") : "other";
       /* Kick-off time rides in the top corner beside the date: the
          first piece of the event's meta line ("21:15 · IJsbaan
          Twente"), or the first clock time of a range. Whatever
@@ -287,8 +292,15 @@
         var hm = m.match(/^\d{1,2}:\d{2}/);
         time = hm ? hm[0] : m;
       }
+      /* A home or away game opens its page: signed in, the member's own
+         game page where they answer; signed out, the public page with
+         the facts. Other events (BBQ, stand, tournament) stay plain. */
+      var game = items.filter(function(e){ return e.kind === "home" || e.kind === "away"; })[0];
+      var gameLink = game ?
+        '<a class="calcell__link" href="'+esc(S.can("account.view") ? S.accountUrl("game", game.id) : S.gameUrl(game.id))+
+        '" aria-label="'+esc(game.title)+' - open the game page"></a>' : '';
       cells +=
-        '<div class="calcell'+(kind?" calcell--"+kind:"")+'">'+
+        '<div class="calcell'+(kind?" calcell--"+kind:"")+(game?" calcell--link":"")+'">'+gameLink+
           '<div class="caltop"><span class="caldate">'+day+'</span>'+
             (time ? '<span class="caltime">'+esc(time)+'</span>' : '')+
           '</div>'+
@@ -354,7 +366,7 @@
       /* the jersey number leads the name line (NY Rangers face, see
          paper.css) rather than floating over the picture */
       '<div class="plb"><div class="pn"><span class="no">'+(String(p.no)==="0" ? "" : "#"+esc(p.no))+'</span> '+esc(p.name)+'</div>'+
-      '<div class="pp"><span class="sq sq-'+esc(String(p.team).replace(/\s+/g,"").toLowerCase())+'"></span>'+
+      '<div class="pp">'+
         esc(p.team)+' <i>&middot;</i> '+(POSK[p.pos]||esc(p.pos))+'</div></div>'+
       tools("players",p.id)+'</div>';
   }
@@ -589,6 +601,75 @@
      are rows in sheetgoals / sheetpens / sheetlineup with the
      same .game. One document serves every sheet, so a sheet the
      board types into the admin console is readable at once. */
+  /* ---------------- an upcoming game, for the public ---------
+     game.html?id=... for a game that has not been played, from one
+     of two places: the calendar (events[], ids like e2) or the
+     fixture list (games[], real fixtures with a kick-off time where
+     the result will be). Signed out, a visitor reads the facts:
+     when, where, which squad, how to get there. Names, replies and
+     the van stay in the member area: a signed-in member who opens
+     the link is sent to their own game page. */
+  function upcomingFromEvent(ev){
+    var parts = String(ev.meta||"").split("\u00b7").map(function(x){ return x.trim(); });
+    return {id:ev.id, title:ev.title, team:ev.team,
+      d:new Date(CAL_YEAR, CAL_MONTHS.indexOf(ev.mm), parseInt(ev.dd,10)),
+      time:parts[0] || "", place:parts.slice(1).join(" \u00b7 "),
+      home:ev.kind === "home", member:true, col:"events"};
+  }
+  function upcomingFromFixture(g){
+    var m = /([0-9]+)[.]([0-9]+)[.]([0-9]+)/.exec(g.date||"");
+    return {id:g.id, title:g.fixture, team:g.team,
+      d:m ? new Date(2000+(+m[3]), (+m[2])-1, +m[1]) : null,
+      time:String(g.result||"").trim(), place:g.venue || "",
+      home:/ijsbaan twente/i.test(String(g.venue||"")), member:true, col:"games"};
+  }
+  /* a fixture is upcoming when its result slot still holds a clock time */
+  function isUpcomingFixture(g){
+    return /^[0-9]{1,2}:[0-9]{2}$/.test(String(g.result||"").trim()) && !hasSheet(g.id);
+  }
+
+  function renderUpcomingGame(u, hero, sheet){
+    var signedIn = S.can("account.view");
+    if(u.member && signedIn){ location.replace(S.accountUrl("game", u.id)); return; }
+
+    var DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], d = u.d;
+    document.title = u.title+" \u2014 The Slapping Studs";
+    hero.innerHTML =
+      '<div class="gtk">'+
+        '<div class="gtk-main">'+
+          '<p class="gtk-comp">Upcoming game &middot; <b>'+(u.home ? "Home" : "Away")+'</b></p>'+
+          '<p class="gtk-team">'+esc(u.title)+'</p>'+
+          '<p class="gtk-rec">'+esc([u.team, u.place].filter(Boolean).join(" \u00b7 "))+'</p>'+
+          '<div class="gtk-foot"></div>'+
+        '</div>'+
+        '<div class="gtk-stub">'+
+          (d ? '<p class="gtk-day">'+d.getDate()+'</p>'+
+               '<p class="gtk-mo">'+DAYN[d.getDay()]+' &middot; '+CAL_MONTHNAMES[d.getMonth()]+' '+d.getFullYear()+'</p>' : '')+
+          (u.time ? '<p class="gtk-time">'+esc(u.time)+'</p>' : '')+
+          (u.place ? '<p class="gtk-place">'+esc(u.place)+'</p>' : '')+
+        '</div>'+
+      '</div>'+
+      tools(u.col,u.id);
+
+    var there = u.home ?
+      '<p class="body">Home game at '+esc(u.place || "the rink")+'. Colosseum 90, about 15 minutes by bike from campus.</p>'+
+      '<a class="tlink" href="https://www.openstreetmap.org/search?query=Colosseum%2090%2C%207521%20PT%20Enschede" target="_blank" rel="noopener">Directions</a>' :
+      '<p class="body">Away game'+(u.place ? ' in '+esc(u.place) : '')+'.'+
+        (u.member ? ' The club arranges the trip through the member area: a seat in the club van, or a lift in a member&rsquo;s car.' : '')+'</p>';
+
+    /* signed out: the way in, and back to this game afterwards */
+    var members = signedIn ? "" :
+      '<section><p class="gs-h">Members</p>'+
+        '<p class="body">Members say whether they can play'+(u.home ? '' : ' and book their place in the van')+', and see who else is coming. Sign in to answer for this game.</p>'+
+        '<a class="btn btn-gold" href="'+S.url("signin")+'?next='+encodeURIComponent(S.gameUrl(u.id))+'">Sign in</a></section>';
+
+    sheet.innerHTML =
+      '<div class="gs-up'+(members ? '' : ' gs-up--one')+'">'+
+        '<section><p class="gs-h">Getting there</p>'+there+'</section>'+members+
+      '</div>';
+    if($("#gsmeta")) $("#gsmeta").innerHTML = "";
+  }
+
   S.renderGameSheet = function(){
     var hero = $("#gshero"), sheet = $("#gssheet");
     if(!hero || !sheet) return;                // not the game page
@@ -600,6 +681,15 @@
     var gs = byGame("gamesheets")[0];
     var fx = (C().games || []).concat(C().pastgames || [])
                .filter(function(g){ return g.id === id; })[0];
+
+    /* an upcoming game from the calendar has no sheet yet */
+    var up = (C().events || []).filter(function(e){
+      return e.id === id && (e.kind === "home" || e.kind === "away");
+    })[0];
+    if(up){ renderUpcomingGame(upcomingFromEvent(up), hero, sheet); return; }
+    if(!gs && fx && C().games.indexOf(fx) > -1 && isUpcomingFixture(fx)){
+      renderUpcomingGame(upcomingFromFixture(fx), hero, sheet); return;
+    }
 
     if(!gs){
       hero.innerHTML =
@@ -863,10 +953,11 @@
     return (C().gamesheets || []).some(function(r){ return r.game === id; });
   }
   function sheetCell(g){
-    return hasSheet(g.id) ? '<a class="tlink" href="'+esc(S.gameUrl(g.id))+'">Sheet</a>' : '&mdash;';
+    if(hasSheet(g.id)) return '<a class="tlink" href="'+esc(S.gameUrl(g.id))+'">Sheet</a>';
+    return isUpcomingFixture(g) ? '<a class="tlink" href="'+esc(S.gameUrl(g.id))+'">Details</a>' : '&mdash;';
   }
   function trOpen(g){
-    return hasSheet(g.id) ? '<tr data-sheet="'+esc(S.gameUrl(g.id))+'">' : '<tr>';
+    return hasSheet(g.id) || isUpcomingFixture(g) ? '<tr data-sheet="'+esc(S.gameUrl(g.id))+'">' : '<tr>';
   }
 
   function gameRow(g, col){

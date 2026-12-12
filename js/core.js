@@ -206,6 +206,13 @@ window.Studs = window.Studs || {};
     S.saveSession();
     S.setEditing(false);
     if(S.page() === "signin"){
+      /* a visitor sent here from a page (?next=game.html?id=g442) goes
+         back to it; only a document of this site is accepted */
+      var next = S.query("next");
+      if(/^[a-z0-9-]+\.html(\?[A-Za-z0-9=&%._-]*)?$/i.test(next) && S.BUILT.indexOf(next.split("?")[0]) > -1){
+        location.href = next;
+        return;
+      }
       /* members and coaches land in their own area; the board in
          the console it signs in to run */
       location.href = acc.role === "admin" || acc.role === "moderator" ? S.url("admin") : S.accountUrl();

@@ -167,14 +167,34 @@
   }
 
   /* ---------------- games and events ------------------------- */
+  /* A fixture of the games list that has not been played (its result
+     slot still holds the kick-off time) is read as a calendar event,
+     so replies, the squad and the trip work the same for both. */
+  function fixtureAsEvent(g){
+    if(!/^[0-9]{1,2}:[0-9]{2}$/.test(String(g.result||"").trim())) return null;
+    var m = /([0-9]+)[.]([0-9]+)[.]([0-9]+)/.exec(g.date||"");
+    if(!m) return null;
+    var d = new Date(2000 + (+m[3]), (+m[2]) - 1, +m[1]);
+    return {d:d, e:{id:g.id, dd:String(d.getDate()), mm:MON[d.getMonth()], title:g.fixture,
+      meta:String(g.result).trim()+" \u00b7 "+g.venue, team:g.team,
+      kind:/ijsbaan twente/i.test(String(g.venue||"")) ? "home" : "away"}};
+  }
   function upcomingEvents(){
-    return C().events.map(function(e){ return {e:e, d:eventDate(e)}; })
+    var list = C().events.map(function(e){ return {e:e, d:eventDate(e)}; });
+    (C().games || []).forEach(function(g){
+      var x = fixtureAsEvent(g);
+      if(x) list.push(x);
+    });
+    return list
       .filter(function(x){ return x.d && daysBetween(S.demoToday, x.d) >= 0; })
       .sort(function(a,b){ return a.d - b.d; });
   }
+  /* A game page opens for a calendar event, and also for a fixture */
   function eventById(id){
     var e = C().events.filter(function(x){ return x.id === id; })[0];
-    return e ? {e:e, d:eventDate(e)} : null;
+    if(e) return {e:e, d:eventDate(e)};
+    var g = (C().games || []).filter(function(x){ return x.id === id; })[0];
+    return g ? fixtureAsEvent(g) : null;
   }
   function availOf(who, ev){
     var r = col("avail").filter(function(x){ return x.who === who && x.ev === ev; })[0];

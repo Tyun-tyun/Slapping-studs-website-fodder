@@ -440,14 +440,14 @@ window.Studs.seed = {
      it (empty box). */
   kit:[
     {id:"kt1",item:"Skates",loan:"Yes - sizes 37 to 48"},
-    {id:"kt2",item:"Helmet with cage",loan:"Yes - and required"},
+    {id:"kt2",item:"Helmet with cage",loan:"Yes"},
     {id:"kt3",item:"Gloves",loan:"Yes"},
-    {id:"kt4",item:"Shoulder, elbow and shin pads",loan:"Yes - limited sizes"},
-    {id:"kt5",item:"Stick",loan:"Yes - club sticks at the bench"},
+    {id:"kt4",item:"Shoulder, elbow and shin pads",loan:"Yes"},
+    {id:"kt5",item:"Stick",loan:"Yes"},
     {id:"kt6",item:"Neck guard",loan:"Yes"},
-    {id:"kt7",item:"Sports clothes",loan:"Bring your own, please"},
-    {id:"kt8",item:"Towel and soap",loan:"For after - a shower beats the ride home"},
-    {id:"kt9",item:"Bottle of water",loan:"Bring your own"}
+    {id:"kt7",item:"Sports clothes",loan:""},
+    {id:"kt8",item:"Towel and soap",loan:""},
+    {id:"kt9",item:"Bottle of water",loan:""}
   ],
 
   /* body: a blank line starts a new paragraph; the first one is set large as

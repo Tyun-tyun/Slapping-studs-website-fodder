@@ -195,6 +195,10 @@
   transition:transform .12s ease;
 }
 .calcell:not(.calcell--pad):hover{transform:translateY(-2px)}
+/* a game square is a link: the whole square, under the admin buttons */
+.calcell--link{position:relative;cursor:pointer}
+.calcell__link{position:absolute;inset:0;z-index:1}
+.calcell__link:focus-visible{outline:2px solid var(--gold-d);outline-offset:-4px}
 .calcell--pad{background:transparent;opacity:.45}
 .caldate{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ink-b)}
 /* Date left, kick-off time right, on one baseline. */
@@ -778,7 +782,7 @@ tr:hover td{background:rgba(237,234,225,.03)}
 /* squad swatch: same colours as the jersey in the drawing */
 /* 11px, not the 7 it used to be: the striped squad needs room for
    its stripes to read as stripes rather than as a smudge. */
-.sq{display:inline-block;width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-sizing:border-box;
+.sq{display:none;width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-sizing:border-box;
   border:1px solid transparent}   /* the squad rules below set only border-color, so the style has to live here */
 /* THE FOUR SQUAD MARKS. The club dresses in three colours and one
    stripe, and the squads are exactly those four marks: Studs 1
@@ -791,7 +795,7 @@ tr:hover td{background:rgba(237,234,225,.03)}
 .sq-studs1{background:var(--gold);border-color:var(--gold)}
 /* The site has exactly one stripe and it names a squad, so it is
    data rather than decoration: hard stops, no blend. taste-skill-ignore */
-.sq-studs2{background:repeating-linear-gradient(135deg,var(--gold) 0 3px,var(--ink) 3px 5px);border-color:var(--gold)}
+.sq-studs2{background:#8A9096;border-color:#8A9096}
 .sq-stallions{background:var(--ink);border-color:var(--bone)}
 .sq-cadets{background:var(--bone);border-color:var(--ink)}
 
@@ -1022,3 +1026,33 @@ tr[data-sheet]:hover td.name{color:var(--gold)}
   .gs-tl__puck{margin-top:0}
   .gs-tl__name{overflow-wrap:break-word}
 }
+
+/* an upcoming game for the public: two plain columns under the ticket */
+.gs-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.gs-up .gs-h{margin-bottom:14px}
+.gs-up .body{margin:0 0 18px;font-size:18px;line-height:1.6;color:var(--ink-b);max-width:46ch}
+.gs-up--one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:720px){.gs-up{grid-template-columns:minmax(0,1fr)}}
+
+/* Calendar colours by squad: yellow Studs 1, grey Studs 2, black
+   Stallions; mustard for everything that is not a squad's game. */
+.calcell--studs1{background:var(--gold);border-color:transparent}
+.calcell--studs2{background:#BEC3C7;border-color:transparent}
+.calcell--stallions{background:var(--ink);border-color:transparent}
+.calcell--other{background:#CC9E00;border-color:transparent}
+.calcell--studs1 .caldate,.calcell--studs1 .calevt,.calcell--studs1 .caltime,
+.calcell--studs2 .caldate,.calcell--studs2 .calevt,.calcell--studs2 .caltime,
+.calcell--other .caldate,.calcell--other .calevt,.calcell--other .caltime{color:#141210}
+.calcell--stallions .caldate,.calcell--stallions .calevt{color:var(--bone)}
+.calcell--stallions .caltime{color:var(--gold)}
+
+/* Home: who we are, in the dark lower part of the photograph, under
+   the wordmark. The lead sentence is set a size up; the rest follows
+   in a calm column. .hero--introtop moves the block above the wordmark. */
+.heroabout{max-width:none;margin:26px 0 0;color:var(--bone)}
+.heroabout p{margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.55;text-wrap:pretty}
+.heroabout .heroabout__lead{font-size:clamp(20px,2.1vw,34px);line-height:1.2;font-weight:600;color:#fff;margin-bottom:14px}
+.heroabout p:not(.heroabout__lead){max-width:none;font-size:clamp(17px,1.5vw,23px);text-wrap:balance}
+@media (min-width:900px){.heroabout .heroabout__lead{white-space:nowrap}}
+.hero--introtop .panel__in .wrap{display:flex;flex-direction:column}
+.hero--introtop .heroabout{order:-1;margin:0 0 22px}

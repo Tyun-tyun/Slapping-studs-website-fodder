@@ -113,16 +113,42 @@ body[data-page="about"] .sqname .sq{width:15px;height:15px;border-width:2px;bord
 body[data-page="about"] .sqdiv{margin:11px 0 0;font-size:15px;line-height:1.4;color:#6B5200}
 body[data-page="about"] .sqtext{margin:0;font-size:17px;line-height:1.6;color:var(--ink-b);max-width:56ch}
 
-/* --- the squads on a field of ink --------------------------- */
-body[data-page="about"] #squads{background:var(--ink)}
-body[data-page="about"] #squads .disp,body[data-page="about"] #squads .sqname{color:var(--bone)}
-body[data-page="about"] #squads .sqintro,body[data-page="about"] #squads .sqtext{color:var(--bone)}
-body[data-page="about"] #squads .sqdiv{color:var(--gold)}
-body[data-page="about"] #squads .tlink{color:var(--gold)}
-body[data-page="about"] #squads .sqname{font-size:clamp(26px,3vw,42px);gap:16px;white-space:nowrap}
-body[data-page="about"] #squads .sqname .sq{width:20px;height:20px}
-body[data-page="about"] #squads .sqtext{font-size:18px}
-body[data-page="about"] #squads .sqrow{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:center}
+/* --- the squads: four cards on the same paper as the section above.
+   Name, division, one paragraph. Cards one and three are a tone
+   step darker; two and four are a thin gold frame. */
+body[data-page="about"] #squads{background:var(--bone)}
+body[data-page="about"] #squads .sqintro{max-width:62ch}
+body[data-page="about"] #squads .sqlist{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(14px,1.6vw,22px);
+}
+body[data-page="about"] #squads .sqrow{
+  display:flex;flex-direction:column;gap:14px;
+  padding:clamp(24px,2.6vw,36px) clamp(20px,2vw,28px) clamp(28px,3vw,40px);
+  border:1px solid transparent;
+}
+/* every other card is a tone step darker than the paper; the rest
+   carry only a thin gold frame */
+body[data-page="about"] #squads .sqrow:nth-child(odd){background:var(--bone2)}
+body[data-page="about"] #squads .sqrow:nth-child(even){border-color:#C79A00}
+body[data-page="about"] #squads .sqname{
+  font-size:clamp(18px,1.55vw,25px);gap:9px;line-height:1;
+  white-space:nowrap;
+}
+/* no colour marks here: the squads are told apart by their names */
+body[data-page="about"] #squads .sqname .sq{display:none}
+body[data-page="about"] #squads .sqdiv{margin:10px 0 0}
+body[data-page="about"] #squads .sqtext{font-size:17px;max-width:none}
+@media (max-width:1100px){
+  body[data-page="about"] #squads .sqlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  body[data-page="about"] #squads .sqlist{grid-template-columns:minmax(0,1fr)}
+}
+
+/* keep a section's top margin inside its own paper, so the dark
+   page behind it never shows as a strip between two light bands */
+body[data-page="about"] .panel__in{display:flow-root}
 body[data-page="about"] #facts{background:var(--bone2)}
 
 /* --- where and when: the rink, and the facts a member needs ---
@@ -265,7 +291,7 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
 <!-- The four squads. One row each, no tiles and no yellow band;
      the mark in front of each name is the .sq-* swatch the whole
      site uses, so the squad colours stay defined in one file. -->
-<section class="panel" id="squads" data-label="Squads">
+<section class="panel bone on-bone panel--cont" id="squads" data-label="Squads">
   <div class="panel__in">
     <div class="wrap">
       <div class="phead">
@@ -279,62 +305,32 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
       <div class="sqlist">
         <div class="sqrow rise">
           <div>
-            <h3 class="sqname"><span class="sq sq-studs1" aria-hidden="true"></span>Slapping Studs 1</h3>
+            <h3 class="sqname">Slapping Studs 1</h3>
             <p class="sqdiv" data-ed="about.t1.div">Sixth Division North</p>
           </div>
           <p class="sqtext" data-ed="about.t1">The most experienced squad in the club, and the one that takes the hardest games. If you have played before, this is usually where you are pointed.</p>
         </div>
         <div class="sqrow rise">
           <div>
-            <h3 class="sqname"><span class="sq sq-studs2" aria-hidden="true"></span>Slapping Studs 2</h3>
+            <h3 class="sqname">Slapping Studs 2</h3>
             <p class="sqdiv" data-ed="about.t2.div">Sixth Division North</p>
           </div>
           <p class="sqtext" data-ed="about.t2">The same division as Studs 1, which means the two squads meet each other in competition &mdash; the one fixture nobody on either bench needs reminding about.</p>
         </div>
         <div class="sqrow rise">
           <div>
-            <h3 class="sqname"><span class="sq sq-stallions" aria-hidden="true"></span>Striking Stallions</h3>
+            <h3 class="sqname">Striking Stallions</h3>
             <p class="sqdiv" data-ed="about.t3.div">Fifth Division North</p>
           </div>
           <p class="sqtext" data-ed="about.t3">Champions of the Fifth Division North in 2026 &mdash; the first divisional title in the club&rsquo;s history, won forty-four years after the first practice.</p>
         </div>
         <div class="sqrow rise">
           <div>
-            <h3 class="sqname"><span class="sq sq-cadets" aria-hidden="true"></span>Cadets</h3>
+            <h3 class="sqname">Cadets</h3>
             <p class="sqdiv" data-ed="about.t4.div">No league</p>
           </div>
           <p class="sqtext" data-ed="about.t4">Where most people start. No league games, no experience assumed, and most of a season to learn to skate, stop and shoot before anyone asks you to do all three at once.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- The year the club started: two dated pictures of the world it
-     began in. Neither is of the Studs, and both say so in their
-     caption. -->
-<section class="panel bone on-bone panel--cont" id="story" data-label="Founded in 1982">
-  <div class="panel__in">
-    <div class="wrap">
-      <div class="phead psub">
-        <div>
-          <h2 class="disp d3" data-ed="about.story.h2">Founded in 1982, still run by students</h2>
-        </div>
-        <a class="tlink" href="history.html">The whole history</a>
-      </div>
-      <div class="abfigs">
-        <figure class="abfig rise">
-          <div class="ph" data-slot="about-1982" data-img="assets/nog-veel-mensen-op-het-ijs-ijshockey.jpg" data-ph="Ice hockey on the Amsterdam canals, January 1982" role="img" aria-label="People playing ice hockey on a frozen canal in Amsterdam, January 1982">
-            <span class="phcredit">Photo: Hans van Dijk / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
-          </div>
-          <figcaption data-ed="about.fig1.cap">Ice hockey on the Amsterdam canals, 17 January 1982 &mdash; the winter the club was founded. Not the Studs, and not our picture.</figcaption>
-        </figure>
-        <figure class="abfig rise">
-          <div class="ph" data-slot="about-campus" data-img="assets/technische-hogeschool-twente-en-de-campus-interieur.jpg" data-ph="The Twente campus, 1964" role="img" aria-label="The interior of the Technische Hogeschool Twente campus in 1964">
-            <span class="phcredit">Photo: Joop van Bilsen / Anefo, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a></span>
-          </div>
-          <figcaption data-ed="about.fig2.cap">The Twente campus in 1964, eighteen years before the first Studs practice. A press photograph, not ours.</figcaption>
-        </figure>
       </div>
     </div>
   </div>
@@ -350,17 +346,13 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
      own breathing room, and never a screen more. -->
   <footer class="sitefoot">
     <div class="wrap">
-      <div class="fgrid row g-4">
-        <div class="fcol col-12 col-lg-3">
-          <div class="wordmark"><span class="n">Slapping Studs</span><span class="s">SIJHV &middot; EST. 1982 &middot; ENSCHEDE</span></div>
-          <p class="body" data-ed="ft.b">The oldest student ice hockey association in the Netherlands, affiliated with the University of Twente.</p>
-        </div>
-        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Club</h5><a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a></div>
-        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Play</h5><a href="games.html">This season</a><a href="past-games.html">Past seasons</a><a href="hockey.html#what">New to hockey</a><a href="hockey.html#gear">Gear</a></div>
-        <div class="fcol col-6 col-md-4 col-lg-3"><h5>Join &amp; members</h5><a href="pictures.html">Pictures</a><a href="sign-in.html">Sign in</a><a href="contact.html#find">Where to find us</a></div>
+      <div class="ftop">
+        <div class="wordmark"><span class="n">Slapping Studs</span><span class="s">SIJHV &middot; EST. 1982 &middot; ENSCHEDE</span></div>
+        <nav class="flinks" aria-label="Footer">
+          <a href="about.html">About us</a><a href="history.html">History</a><a href="training.html">Training</a><a href="players.html">Players</a><a href="games.html">Games</a><a href="hockey.html#what">New to hockey</a><a href="pictures.html">Pictures</a><a href="contact.html#find">Where to find us</a><a href="sign-in.html">Sign in</a>
+        </nav>
       </div>
       <div class="fbot">
-        <span>Design proposal &middot; 2026 &middot; not the live site</span>
         <span data-ed="ft.meta">Postbus 217, 7500 AE Enschede &middot; bestuur@slappingstuds.nl</span>
       </div>
     </div>
