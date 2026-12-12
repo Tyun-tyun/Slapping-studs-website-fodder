@@ -232,7 +232,7 @@ body[data-page="account"]{background:var(--bone)}
 
 /* the club van: nine places, the driver's among them */
 .vanbox{margin:8px 0 0}
-.van{display:grid;grid-template-columns:repeat(3,minmax(0,56px));gap:8px;width:max-content;max-width:100%}
+div.van{display:grid;grid-template-columns:repeat(3,minmax(0,56px));gap:8px;width:max-content;max-width:100%}
 .van .v{
   display:grid;place-items:center;width:56px;height:56px;border-radius:var(--rk);
   background:transparent;border:1.5px solid var(--ctl);
@@ -340,6 +340,7 @@ body[data-page="account"]{background:var(--bone)}
 .lk-ov .lk-seg button:hover{background:var(--bone3);border-color:var(--ink-l);color:var(--ink)}
 .lk-ov .lk-seg button.on{background:var(--ink);border-color:var(--ink);color:var(--bone);font-weight:700}
 .lk-ov .lk-seg button.on.in,.lk-ov .lk-seg button.on.yes{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.lk-trio button.on.maybe,.tk .lk-trio button.on.maybe,.lk-ov .pr-row .lk-trio button.on.maybe{background:#d6d3c9;border-color:#d6d3c9;color:var(--ink)}
 
 /* member points: the figure is the number the card exists to show */
 .lk-ov .lk-figure{display:flex;align-items:baseline;gap:8px;margin:4px 0 14px;font-size:16px;color:var(--ink-m)}
@@ -465,3 +466,6 @@ body[data-page="account"]{background:var(--bone)}
 .lk-step button{width:32px;padding:0;font-size:18px;font-weight:700;color:var(--text)}
 .lk-step button:disabled{opacity:.35;cursor:default}
 .lk-low{color:var(--neg)!important;font-weight:700}
+
+/* "Maybe" is a light grey wherever it is selected, in every list and ticket */
+.lk button.on.maybe,.lk .lk-seg button.on.maybe,.lk-ov .lk-seg button.on.maybe,.lk-game .lk-seg button.on.maybe,.lk-trio button.on.maybe,.tk .lk-trio button.on.maybe,.lk-ov .pr-row .lk-trio button.on.maybe{background:#d6d3c9;border-color:#d6d3c9;color:var(--ink)}

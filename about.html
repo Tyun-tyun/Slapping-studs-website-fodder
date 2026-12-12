@@ -51,12 +51,12 @@ body[data-page="about"] .pagelead{font-size:19px;line-height:1.55;max-width:58ch
    stretched across the whole sheet (that cropped the heads and
    blew it up twice over). It sits centred, at its own proportion,
    with the caption centred under it. */
-body[data-page="about"] .phead--c{flex-direction:column;align-items:center;text-align:center;gap:0}
+body[data-page="about"] .phead--c{flex-direction:column;align-items:flex-start;text-align:left;gap:0}
 body[data-page="about"] .phead--c .pagelead{margin-inline:auto;text-wrap:balance}
-body[data-page="about"] .abband{margin:clamp(30px,4vw,52px) auto 0;max-width:960px;padding-inline:var(--pad)}
+body[data-page="about"] .abband{margin:clamp(30px,4vw,52px) auto 0;max-width:var(--maxw);padding-inline:var(--pad)}
 body[data-page="about"] .abband .ph{aspect-ratio:750/243;border-radius:3px}
 body[data-page="about"] .abband figcaption{
-  margin:0;padding-top:14px;text-align:center;
+  margin:0;padding-top:14px;text-align:left;
   font-size:14px;line-height:1.5;color:var(--ink-m);
 }
 body[data-page="about"] #club{padding-bottom:clamp(20px,2.6vw,32px)}
@@ -66,7 +66,7 @@ body[data-page="about"] .abgrid{
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
   gap:clamp(30px,5vw,80px);align-items:stretch;
 }
-body[data-page="about"] .abtext{max-width:64ch;margin:0 auto}
+body[data-page="about"] .abtext{max-width:none;margin:0}
 /* the club in four figures: a field of ink, flat, square */
 body[data-page="about"] .abfacts{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -80,9 +80,8 @@ body[data-page="about"] .abfacts dt{
   font-size:clamp(44px,5vw,78px);line-height:.92;color:var(--gold);white-space:nowrap;
 }
 body[data-page="about"] .abfacts dd{margin:10px 0 0;font-size:17px;line-height:1.45;color:var(--bone)}
-body[data-page="about"] .abtext p{margin:0;font-size:19px;line-height:1.65;color:var(--ink-b);max-width:none}
-body[data-page="about"] .abtext p + p{margin-top:1.1em}
-body[data-page="about"] .abtext p:first-child{font-size:21px;line-height:1.55;color:var(--ink)}
+body[data-page="about"] .abtext p{margin:0;font-size:19px;line-height:1.65;color:var(--ink);max-width:none}
+body[data-page="about"] #about .abtext{padding-top:clamp(28px,3.4vw,44px)}
 
 /* --- two dated pictures of the world the club started in ----- */
 body[data-page="about"] .abfigs{
@@ -242,7 +241,6 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
       <div class="phead phead--c">
         <div>
           <h1 class="disp d2" data-ed="about.squads.h2">About the Slapping Studs</h1>
-          <p class="body pagelead" data-ed="about.squads.lead">We are the student ice hockey club of Enschede: four squads, one coach and about sixty people sharing the ice at IJsbaan Twente three evenings a week.</p>
         </div>
       </div>
     </div>
@@ -258,8 +256,7 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
   <div class="panel__in">
     <div class="wrap">
       <div class="abtext rise">
-        <p class="body" data-ed="about.story.p1">SIJHV The Slapping Studs is the student ice hockey association of Enschede. We were founded in February 1982, which makes us the oldest student ice hockey club in the Netherlands, and we are still run by students. We are affiliated with the University of Twente, but the ice is open to everyone: UT and Saxion students skate with us, and so do people who are not studying at all.</p>
-        <p class="body" data-ed="about.story.p2">Fifty to sixty members share four squads and one coach, and English is the language of the club, on the ice and off it. Nobody has to arrive knowing how to play: most people start in the Cadets, the club lends you all the gear, and your first practice is free.</p>
+        <p class="body" data-ed="about.story.p1">SIJHV The Slapping Studs is the student ice hockey association of Enschede. We were founded in February 1982, which makes us the oldest student ice hockey club in the Netherlands, and we are still run by students. We are affiliated with the University of Twente, but the ice is open to everyone: UT and Saxion students skate with us, and so do people who are not studying at all. Fifty to sixty members share four squads and one coach, and English is the language of the club, on the ice and off it. Nobody has to arrive knowing how to play: most people start in the Cadets, the club lends you all the gear, and your first practice is free.</p>
       </div>
     </div>
   </div>
@@ -343,42 +340,6 @@ body[data-page="about"] .sqdiv{margin:10px 0 0;font-size:15px;font-weight:600;li
   </div>
 </section>
 
-<!-- Where the club actually is, and what a member walks into. -->
-<section class="panel bone on-bone" id="facts" data-label="Where and when">
-  <div class="panel__in">
-    <div class="wrap">
-      <div class="phead">
-        <div>
-          <h2 class="disp d3" data-ed="about.facts.h2">Where and when we skate</h2>
-        </div>
-      </div>
-      <div class="abwhere">
-        <figure class="abfig rise">
-          <div class="ph" data-slot="about-rink" data-img="assets/ijsbaan-twente.jpg" data-ph="IJsbaan Twente, Colosseum 90" role="img" aria-label="The IJsbaan Twente building, Colosseum 90, Enschede">
-            <span class="phcredit">Photo: Tubantia, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></span>
-          </div>
-          <figcaption data-ed="about.rink.cap">IJsbaan Twente, Colosseum 90 &mdash; our home ice. Photographed by someone else; the building is the right one.</figcaption>
-        </figure>
-        <div class="rise">
-          <p class="abwhen" data-ed="about.when">Monday, Wednesday and Friday<small data-ed="about.when.s">Evenings at IJsbaan Twente</small></p>
-          <dl class="fctlist">
-            <div><dt data-ed="about.f1.k">Home ice</dt>
-            <dd data-ed="about.f1.v">IJsbaan Twente, Colosseum 90, 7521 PT Enschede &mdash; about fifteen minutes by bike from the campus.</dd></div>
-            <div><dt data-ed="about.f3.k">Who can join</dt>
-            <dd data-ed="about.f3.v">Students at the UT and at Saxion, and people who are not students at all.</dd></div>
-            <div><dt data-ed="about.f4.k">Gear</dt>
-            <dd data-ed="about.f4.v">The club lends skates, a helmet with a cage, gloves, pads, a stick and a neck guard. The first practice is free.</dd></div>
-            <div><dt data-ed="about.f5.k">Language</dt>
-            <dd data-ed="about.f5.v">English, on the ice and off it.</dd></div>
-            <div><dt data-ed="about.f6.k">The board</dt>
-            <dd data-ed="about.f6.v">bestuur@slappingstuds.nl<br>Postbus 217, 7500 AE Enschede</dd></div>
-          </dl>
-          <a class="tlink" href="join.html">Sign up for a free practice</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 </main>
 

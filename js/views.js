@@ -988,11 +988,9 @@
     var sel = S.state.pgSeason;
 
     $("#pgfilters").innerHTML =
-      '<button class="filt'+(sel==="all"?" on":"")+'" data-pgseason="all">All seasons'+
-      '<i>'+C().pastgames.length+'</i></button>'+
+      '<button class="filt'+(sel==="all"?" on":"")+'" data-pgseason="all">All time</button>'+
       seasons.map(function(s){
-        return '<button class="filt'+(sel===s?" on":"")+'" data-pgseason="'+esc(s)+'">'+esc(s)+
-          '<i>'+C().pastgames.filter(function(g){return g.season===s;}).length+'</i></button>';
+        return '<button class="filt'+(sel===s?" on":"")+'" data-pgseason="'+esc(s)+'">'+esc(s)+'</button>';
       }).join("");
 
     var rows = C().pastgames.filter(function(g){ return sel==="all" || g.season===sel; });
@@ -1327,6 +1325,7 @@
       $("#piclead").innerHTML   = esc(opened.meta)+' &middot; <span style="color:var(--gold)">'+vis+'</span>';
       $("#picaction").innerHTML = '<button class="tlink" data-album="">&larr; All albums</button>';
       $("#picfilters").innerHTML = "";
+      $("#picbrow").hidden = false; $("#piclead").hidden = false; $("#pich1").style.cssText = "";
 
       $("#picsub").textContent = photos.length ? photos.length+(photos.length===1?" photo":" photos") : "Nothing uploaded yet";
       $("#pich2").textContent  = "The photos";
@@ -1362,6 +1361,9 @@
 
     $("#picbrow").textContent = open ? "Season 25/26" : "Members only";
     $("#pich1").innerHTML     = open ? "Albums from the season" : "The gallery is behind the door";
+    /* the albums list itself needs no heading block: only the filters stay (the h1 stays for screen readers) */
+    $("#picbrow").hidden = open; $("#piclead").hidden = open;
+    $("#pich1").style.cssText = open ? "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap" : "";
     $("#piclead").innerHTML   = open
       ? "Games, tournaments, promo nights and coach film, sorted by album. Open one to browse or, as a coach or board member, to add photos."
       : "Photos of members stay with members. Sign in to open the albums; below is the shape of what is inside.";
@@ -1389,11 +1391,7 @@
           '<div class="an">'+esc(a.title)+'</div>'+
           '<div class="am">'+esc(a.meta)+'</div>'+tools("albums",a.id)+'</div>';
       }).join("")+'</div>'+
-      (shown.length ? "" : '<div class="gatemsg" style="margin-top:20px"><p>No albums in this section yet.</p></div>')+
-      (S.can("album.upload") ?
-        '<div class="gatemsg" style="margin-top:24px">'+
-        '<p>Open an album to add photos. Anything you upload is resized and kept in this browser — the live site would store it on the club server.</p>'+
-        (S.can("console.use")?'<button class="btn btn-sm" data-add="albums">New album</button>':'')+'</div>' : "");
+      (shown.length ? "" : '<div class="gatemsg" style="margin-top:20px"><p>No albums in this section yet.</p></div>');
   };
 
   /* ---------------- sign-up page ---------------------------- */
@@ -1534,11 +1532,7 @@
       (S.can("console.use") ?
         '<a href="'+S.url("admin")+'">Admin console <i class="gate a">'+(S.isAdmin()?"Godmode":"Moderator")+'</i></a>'+
         '<button data-act="toggleedit">'+(S.state.editing?"Stop editing the page":"Edit this page inline")+'</button>' : '')+
-      '<a href="'+S.url("pictures")+'">Photo albums</a>'+
-      '<a href="'+S.url("signin")+'">Switch account</a>'+
-      '<button data-act="signout">Sign out</button></div>'+
-      '<div class="amperm"><b>You can</b>'+
-      acc.can.map(function(c){ return '<div>'+esc(c)+'</div>'; }).join("")+'</div>';
+      '<button data-act="signout">Sign out</button></div>';
   };
 
   /* ---------------- editable page copy ---------------------- */

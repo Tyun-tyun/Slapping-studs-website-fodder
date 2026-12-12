@@ -82,33 +82,13 @@
      ================================================================ -->
 <main>
 
-<!-- Ink head + gold strip (the training / competitions design): the
-     strip is the four squads with their head-counts, filled by
-     renderPlayersStrip() in js/views.js from the players collection.
-     The roster and the staff are two paper sections under it. -->
-<section class="panel panel--strip bone on-bone" id="top" data-label="Players">
-  <div class="panel__in">
-    <div class="wrap">
-      <div class="plhead row align-items-end gx-4 gx-lg-5 gy-4">
-        <div class="col-md-6">
-          <h1 class="disp pgtitle" data-ed="players.h1">Players</h1>
-          <p class="body pagelead" data-ed="players.roster.lead">Four squads and 59 skaters and goalies, season 2025/26. Every member gets a drawn character of their own.</p>
-        </div>
-        <figure class="plhead__pic col-md-6">
-          <img src="assets/photos/hero-squad-2026.jpg" alt="The Slapping Studs squad posing together on the ice, 2026" width="750" height="243">
-          <figcaption>The Slapping Studs on the ice, 2026</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- renderPlayers() fills #plfilters, #roster and #staffgrid.
      The squad filter is a single delegated click handler in
      js/app.js - see data-filt. -->
 <section class="panel bone on-bone" id="squad" data-label="Roster">
   <div class="panel__in">
     <div class="wrap">
+      <h1 data-ed="players.h1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Players</h1>
       <div class="phead">
         <div>
           <h2 class="disp d3" data-ed="players.roster.h2">The roster</h2>
@@ -148,14 +128,6 @@
           <div class="roster row row-cols-2 gx-2 gx-md-3 gy-4" id="staffgrid"></div>
           <button class="addtile" data-add="staff">+ Add staff member</button>
         </div>
-        <!-- Avatar hand-off: members draw their character on face.co
-             (free, no sign-up, exports PNG/SVG) and send the picture to
-             the board, which sets it in the player's photo slot. -->
-        <div class="col-md-6"><div class="avhint">
-          <h3 class="disp" data-ed="players.avatar.h3">Not happy with your character?</h3>
-          <p class="body" data-ed="players.avatar.text">Draw yourself on face.co &mdash; free, no sign-up. Download the PNG and send it to the board; we put it on your card.</p>
-          <a class="btn btn-gold" href="https://face.co/" target="_blank" rel="noopener noreferrer" data-ed="players.avatar.btn">Make my avatar</a>
-        </div></div>
       </div>
     </div>
   </div>

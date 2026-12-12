@@ -19,7 +19,7 @@
   --ch:38px;
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   height:var(--ch);min-width:calc(var(--ch) * 200 / 85);padding:0 16px;
-  border-radius:calc(var(--ch) * .33);
+  border-radius:999px;
   font-size:14px;transition:background .16s,color .16s;
 }
 #statseasons .filt.on,#statfilters .filt.on{font-weight:700}
