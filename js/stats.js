@@ -230,10 +230,17 @@
 
     /* --- the two filters --- */
     if($("#statseasons")){
-      var chips = [["all","All time"]].concat(live.seasons.map(function(s){ return [s, seasonLabel(s)]; }));
-      $("#statseasons").innerHTML = chips.map(function(c){
-        return '<button class="filt'+(c[0]===season?" on":"")+'" data-sseason="'+esc(c[0])+'">'+esc(c[1])+'</button>';
-      }).join("");
+      /* two steps: the club-wide and current-season chips on top, the
+         past seasons below as a quiet strip of short labels (25/26) */
+      var btn = function(v, label, cls){
+        return '<button class="filt'+cls+(v===season?" on":"")+'" data-sseason="'+esc(v)+'">'+esc(label)+'</button>';
+      };
+      var cur = live.current, past = live.seasons.filter(function(s){ return s!==cur; });
+      $("#statseasons").innerHTML =
+        '<div class="rk-now">'+btn("all","All time","")+(live.seasons.indexOf(cur)>=0 ? btn(cur, seasonLabel(cur), "") : "")+'</div>'+
+        (past.length ? '<div class="rk-past">'+past.map(function(s){
+          return btn(s, s.replace(/^\d\d(\d\d)\/\d\d(\d\d)$/, "$1/$2"), " sm");
+        }).join("")+'</div>' : '');
     }
     if($("#statfilters")) $("#statfilters").innerHTML = SQUADS.filter(function(t){ return scopeOf(season, t); }).map(function(t){
       var n = scopeOf(season, t).players.length;
