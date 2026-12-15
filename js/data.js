@@ -415,11 +415,9 @@ window.Studs.seed = {
 
   /* The week's ice, rendered on training.html (gold strip + tickets).
 
-     PLACEHOLDER times. The structure is the club's own: training is
-     Monday, Wednesday and Friday; groups 1-3 and 4-6 skate in
-     different slots on Monday and Wednesday (about 1.5 h each);
-     Friday is one hour for everybody and only on the 1st, 3rd and
-     5th Friday of the month.
+     Training is on Monday 20:30 - 22:30, Wednesday 21:30 - 23:00 and
+     Friday 21:15 - 22:15 (1st, 3rd and 5th Friday of the month),
+     for all groups.
        g1/t1 = first slot (group label, time), g2/t2 = second slot
        (leave empty when there is only one),
        len   = the line under the day,
@@ -427,12 +425,12 @@ window.Studs.seed = {
                empty = every week. The next dates are worked out
                from it, so nobody types them. */
   sessions:[
-    {id:"ts1",day:"Monday",len:"1½ h per group",
-     g1:"Groups 1–3",t1:"19:30 - 21:00",g2:"Groups 4–6",t2:"21:00 - 22:30",rule:""},
-    {id:"ts2",day:"Wednesday",len:"1½ h per group",
-     g1:"Groups 4–6",t1:"19:30 - 21:00",g2:"Groups 1–3",t2:"21:00 - 22:30",rule:""},
-    {id:"ts3",day:"Friday",len:"1 h · 1st, 3rd, 5th",
-     g1:"All groups",t1:"21:00 - 22:00",g2:"",t2:"",rule:"1,3,5"}
+    {id:"ts1",day:"Monday",len:"2 hours",
+     g1:"All groups",t1:"20:30 - 22:30",g2:"",t2:"",rule:""},
+    {id:"ts2",day:"Wednesday",len:"1.5 hours",
+     g1:"All groups",t1:"21:30 - 23:00",g2:"",t2:"",rule:""},
+    {id:"ts3",day:"Friday",len:"1 hour · 1st, 3rd & 5th Friday of the month",
+     g1:"All groups",t1:"21:15 - 22:15",g2:"",t2:"",rule:"1,3,5"}
   ],
 
   /* What to bring and what the club lends, one list. "Yes ..." in
@@ -539,6 +537,9 @@ window.Studs.seed = {
      saved the old chapters (an edit in the console) swaps them for these once,
      see S.load in js/core.js */
   chaptersRev:8,
+  /* bump when the training times in sessions[] change: a browser that
+     saved the old times takes these once, then they are the editor's again */
+  sessionsRev:5,
   /* Each chapter is read as up to three pages that follow one another in the same place
      (history.html): lead, then body, then quote. A chapter without a lead or a quote has
      fewer pages. Facts come from the club's own history pages (essays by Timo Benthem for

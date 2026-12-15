@@ -63,6 +63,11 @@ body[data-page="news"] #top .pgtitle{
   clip:rect(0 0 0 0);white-space:nowrap;border:0;
 }
 body[data-page="news"] #top > .panel__in{padding-bottom:0}
+/* the hidden title leaves no gap: the first heading sits right under the header */
+body[data-page="news"] main > #top > .panel__in{padding-top:var(--hdr)}
+body[data-page="news"] main > #posts > .panel__in{padding-top:clamp(14px,2vw,26px)}
+/* the small boxes show the date only; tag and author stay on the lead */
+body[data-page="news"] #newsfeed .post:not(:first-child) .pmx{display:none}
 /* One line drawing (assets/news-horse.png: ink on a transparent
    ground, cut from the supplied drawing; the original is
    assets/news-horse-2-src.png). It is a backdrop, not a figure:
@@ -107,6 +112,17 @@ body[data-page="news"] #newsfeed .post{
   transition:background .15s;
 }
 body[data-page="news"] #newsfeed .post:hover{background:var(--bone4)}
+/* the squads cards of the about page: every other box is a tone step
+   darker than the paper, the rest carry only a thin gold frame */
+body[data-page="news"] #newsfeed .post{background:transparent;border:1px solid transparent;transition:none}
+body[data-page="news"] #newsfeed .post:nth-child(even){background:var(--bone2)}
+body[data-page="news"] #newsfeed .post:nth-child(odd){border-color:#C79A00}
+body[data-page="news"] #newsfeed .post:hover,
+body[data-page="news"] #newsfeed .post:nth-child(even):hover{background:var(--bone2)}
+body[data-page="news"] #newsfeed .post:nth-child(odd):hover{background:transparent}
+body[data-page="news"] #newsfeed .pmeta,
+body[data-page="news"] #newsfeed .pmeta b{color:#6B5200}
+body[data-page="news"] #newsfeed .pmeta{font-weight:600}
 body[data-page="news"] #newsfeed .post > div:not(.ph){display:flex;flex-direction:column;flex:1}
 
 /* headline first, the line of facts under it, then the text */
@@ -140,6 +156,9 @@ body[data-page="news"] #newsfeed .post:first-child{
   background:none;padding:0;
 }
 body[data-page="news"] #newsfeed .post:first-child:hover{background:none}
+body[data-page="news"] #newsfeed .post:first-child{border-color:transparent}
+body[data-page="news"] #newsfeed .post:first-child .pmeta,
+body[data-page="news"] #newsfeed .post:first-child .pmeta b{color:var(--ink-m)}
 body[data-page="news"] #newsfeed .post:first-child > div:not(.ph){flex:none}
 body[data-page="news"] #newsfeed .post:first-child .pheadline{
   font-size:clamp(26px,3.4vw,50px);line-height:.9;

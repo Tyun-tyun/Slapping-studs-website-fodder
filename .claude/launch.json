@@ -20,6 +20,18 @@
         "5174"
       ],
       "port": 5174
+    },
+    {
+      "name": "local",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "/Users/tyuntyunkin/Desktop/Slapping-studs-website-fodder-main-3"
+      ],
+      "port": 8765
     }
   ]
 }

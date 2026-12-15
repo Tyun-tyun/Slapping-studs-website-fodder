@@ -173,7 +173,7 @@ body[data-page="account"]{background:var(--bone)}
 
 .tk{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px;margin-top:12px;
-  background:var(--acc);color:var(--ink);border-radius:var(--rc);
+  background:var(--acc);color:var(--ink);border-radius:var(--rc);cursor:pointer;
 }
 .tk-main{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 24px;min-width:0}
 .tk-title{font-size:22px;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0;margin:0}

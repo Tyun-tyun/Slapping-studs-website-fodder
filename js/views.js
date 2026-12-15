@@ -90,7 +90,7 @@
     return '<div class="post" data-item>'+
       ph("news:"+n.id, "", n.title)+'<div>'+
       '<h3 class="pheadline"><a href="'+esc(S.postUrl(n.id))+'">'+esc(n.title)+'</a></h3>'+
-      '<div class="pmeta">'+esc(n.date)+' · <b>'+esc(n.tag)+'</b> · '+esc(n.author)+
+      '<div class="pmeta">'+esc(n.date)+'<span class="pmx"> · <b>'+esc(n.tag)+'</b> · '+esc(n.author)+'</span>'+
       (draft?'<span class="draftpill">Draft</span>':'')+'</div>'+
       '<p class="pex">'+esc(n.excerpt)+'</p></div>'+tools("news",n.id)+'</div>';
   }
@@ -562,15 +562,17 @@
           '<span class="tkt__g">'+esc(g)+'</span>'+
           '<span class="tkt__t"><span class="tkt__tp">'+esc(m[1]+":"+m[2])+'</span> <span class="tkt__tp">\u2013 '+esc(m[3]+":"+m[4])+'</span></span></div>';
       };
-      var dates = nextDates(t.day, t.rule, 4);
+      /* "1 hour \u00b7 1st, 3rd & 5th Friday": the first part sits by the
+         day, anything after the dot goes in a note under the bar */
+      var lenParts = String(t.len||"").split(/\s*\u00b7\s*/);
+      var lenNote = lenParts.slice(1).join(" \u00b7 ");
       return '<div class="tkt" data-item>'+
-        '<div class="tkt__head"><b>'+esc(t.day)+'</b><span>'+esc(t.len)+'</span></div>'+
+        '<div class="tkt__head"><b>'+esc(t.day)+'</b><span>'+esc(lenParts[0])+'</span></div>'+
         '<div class="tkt__axis" aria-hidden="true">'+ticks.map(function(x,i){
           return '<span style="left:'+((x-ax0)/span*100)+'%" class="'+(i===0?"is-first":i===ticks.length-1?"is-last":"")+'">'+hhmm(x)+'</span>';
         }).join("")+'</div>'+
         '<div class="tkt__bar">'+blk(t.g1,t.t1)+blk(t.g2,t.t2)+'</div>'+
-        (dates.length ? '<div class="tkt__dates" aria-label="Next dates">'+
-          dates.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join("")+'</div>' : "")+
+        (lenNote ? '<p class="tkt__note">'+esc(lenNote)+'</p>' : "")+
         tools("sessions",t.id)+'</div>';
     }).join("");
 
@@ -584,7 +586,7 @@
       }
       return '<div class="kp__row'+(lends?" kp__row--yes":"")+'" data-item>'+
         '<i class="kp__box" aria-hidden="true"></i><b>'+esc(k.item)+'</b>'+
-        '<span>'+esc(note)+'</span>'+tools("kit",k.id)+'</div>';
+        tools("kit",k.id)+'</div>';
     };
     var kit = C().kit || [], isLend = function(k){ return /^yes/i.test(String(k.loan||"")); };
     if($("#kitbring")) $("#kitbring").innerHTML =
@@ -1349,7 +1351,7 @@
 
     if(!$("#trainmember")) return;
     $("#trainmember").innerHTML = S.can("view.calendar") ?
-      '<p class="trjoin__note"><strong>Your next sessions</strong> &mdash; Tue 21:15, Group B, IJsbaan Twente. Thu 22:00, full squad, tactics. <a href="'+S.url("pictures")+'">Add to calendar</a></p>' :
+      '<p class="trjoin__note"><strong>Your next sessions</strong> &mdash; Mon 20:30, Wed 21:30, IJsbaan Twente. Fri 21:15 on the 1st, 3rd and 5th Friday. <a href="'+S.url("pictures")+'">Add to calendar</a></p>' :
       '<p class="trjoin__note">Exact training times and rink addresses are shown to signed-in members. <a href="'+S.url("signin")+'">Sign in</a></p>';
   };
 

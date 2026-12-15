@@ -267,7 +267,7 @@
     $("#awards").innerHTML = aw;
     show("#teamsec", hasTeam);
     $("#teamstats").innerHTML = hasTeam ? teamBox(sc.team) : "";
-    if($("#extras")) $("#extras").innerHTML = duosHTML(sc.duos) + goaliesHTML(sc.goalies);
+    if($("#extras")) $("#extras").innerHTML = duosHTML(sc.duos);
 
     /* --- the full table: every column the club publishes --- */
     var rows = list.slice().sort(sortKey==="pts" ? sortBy("pts") : sortBy(sortKey));

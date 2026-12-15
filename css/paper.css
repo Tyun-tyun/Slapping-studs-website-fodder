@@ -623,7 +623,8 @@
   font-size:clamp(32px,3.2vw,40px);line-height:1;
 }
 .tkt__head span{
-  font-size:15px;color:var(--ink-m);
+  font-family:var(--disp);font-stretch:66%;font-weight:800;text-transform:uppercase;
+  font-size:18px;line-height:1;color:var(--ink-m);
 }
 /* the evening, as a bar: slots are blocks placed on the hour axis */
 .tkt__bar{position:relative;height:64px;background:var(--bone4)}
@@ -633,7 +634,7 @@
 }
 .tkt__blk--a{background:var(--gold);color:#141210}
 .tkt__blk--b{background:var(--ink);color:var(--bone)}
-.tkt__blk--c{background:var(--ice);color:#141210}
+.tkt__blk--c{background:var(--gold);color:#141210}
 .tkt__g{font-family:var(--mono);font-size:13px;letter-spacing:0;white-space:nowrap}
 .tkt__t{
   font-family:var(--disp);font-stretch:66%;font-weight:800;text-transform:uppercase;
@@ -647,6 +648,11 @@
 }
 .tkt__axis span.is-first{transform:none}
 .tkt__axis span.is-last{transform:translateX(-100%)}
+.tkt__note{
+  margin:10px 0 0;color:var(--ink-m);
+  font-family:var(--disp);font-stretch:66%;font-weight:800;text-transform:uppercase;
+  font-size:18px;line-height:1;
+}
 .tkt__dates{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tkt__dates span{
   background:rgba(17,20,23,.08);color:var(--ink);font-family:var(--mono);

@@ -343,8 +343,7 @@
     if(pts < rule.need) facts.push((rule.need - pts)+(rule.need - pts === 1 ? " more member point" : " more member points")+" needed");
     var finding = facts.length ? facts.join(", ").replace(/^./, function(c){ return c.toUpperCase(); })+"." : "Nothing waiting on you this week.";
 
-    var h = head("Overview", esc(finding));
-    h += '<div class="lk-grid lk-grid--rail lk-ov">';
+    var h = '<div class="lk-grid lk-grid--rail lk-ov">';
     h += '<div class="lk-col">'+gamesCard(acc)+practicesCard(acc)+'</div>';
     h += '<div class="lk-col">'+eventsCard(acc)+boardCard()+pointsCard(acc)+'</div>';
     h += '</div>';
@@ -372,7 +371,7 @@
       var e = x.e, t = squadAnswers(acc, e), own = acc.team === e.team;
       var ask = own ? trio("data-avail", e.id, ["yes","maybe","no"], availOf(acc.id, e.id))
         : '<p class="tk-count"><b class="num">'+t.yes.length+'</b> of '+t.total+' '+esc(e.team)+' players can play so far</p>';
-      return '<article class="tk'+(e.kind === "home" ? " home" : "")+'">'+
+      return '<article class="tk'+(e.kind === "home" ? " home" : "")+'" data-tk="'+S.accountUrl("game", e.id)+'">'+
         '<div class="tk-main">'+
           '<h3 class="tk-title"><a href="'+S.accountUrl("game", e.id)+'" data-lkview="game">'+esc(e.title)+'</a></h3>'+
           '<p class="tk-meta">'+(e.kind === "home" ? "Home" : "Away")+(eventPlace(e) ? " · "+esc(eventPlace(e)) : "")+(acc.team ? "" : " · "+esc(e.team))+'</p>'+
@@ -701,6 +700,17 @@
     root.addEventListener("click", function(e){
       var acc = me(); if(!acc) return;
       var t;
+
+      /* a click anywhere on a game ticket (not on its buttons or links)
+         opens that game's page, like the title does */
+      if(!e.target.closest("button, a") && (t = e.target.closest("[data-tk]"))){
+        if(e.metaKey || e.ctrlKey || e.shiftKey) return;
+        var tkHref = t.getAttribute("data-tk");
+        try{ history.pushState(null, "", tkHref); }catch(err){}
+        S.renderLK();
+        window.scrollTo(0, 0);
+        return;
+      }
 
       /* moving between views stays on the page */
       if((t = e.target.closest("[data-lkview]"))){

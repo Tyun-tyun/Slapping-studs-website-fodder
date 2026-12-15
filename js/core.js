@@ -63,6 +63,7 @@ window.Studs = window.Studs || {};
       var raw = localStorage.getItem(S.KEY_CONTENT);
       if(!raw) return S.clone(S.seed);
       var c = JSON.parse(raw);
+      var savedSessionsRev = c.sessionsRev|0;
       var savedChaptersRev = c.chaptersRev|0;   /* read before the fill below adds the seed's */
       /* content saved before a collection existed gets that
          collection's seed rows, so a new screen is never empty */
@@ -85,6 +86,11 @@ window.Studs = window.Studs || {};
         c.chapters = S.clone(S.seed.chapters);
         c.chaptersRev = S.seed.chaptersRev;
         try{ localStorage.setItem(S.KEY_CONTENT, JSON.stringify(c)); }catch(e){}   /* so it happens once */
+      }
+      if(savedSessionsRev < (S.seed.sessionsRev|0)){
+        c.sessions = S.clone(S.seed.sessions);
+        c.sessionsRev = S.seed.sessionsRev;
+        try{ localStorage.setItem(S.KEY_CONTENT, JSON.stringify(c)); }catch(e){}
       }
       if(Array.isArray(c.comps)) c.comps = c.comps.map(function(r){
         var s = r && (S.seed.comps || []).filter(function(x){ return x.id === r.id; })[0];
