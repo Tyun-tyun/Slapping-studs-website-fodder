@@ -591,9 +591,6 @@
 /* competitions.html: the division cards were sized by their table's
    min-width and pushed the page sideways on phones - pin the column
    and let the table scroll inside its own wrapper instead */
-#standingstables{grid-template-columns:minmax(0,1fr)}
-#standingstables .pcard{min-width:0}
-#standingstables .phead-p{flex-wrap:wrap;min-width:0}
 
 
 /* ============================================================
@@ -834,17 +831,12 @@ body .panel > .strip .stat .n,
 }
 .ph .phcap,.ph .phcredit{display:none}
 .ph.has-photo .phcap,.ph.has-photo .phcredit{display:block}
-.trwhere__photo .phcredit,.visitcard .ph .phcredit{
+.trwhere__photo .phcredit{
   top:8px;bottom:auto;right:10px;font-size:13px;color:#fff;
   background:rgba(12,13,14,.62);padding:3px 8px;text-shadow:none;
 }
 /* the rink photo is a building; frame it on the building */
-.ph.trwhere__photo.has-photo,.visitcard .ph.has-photo{background-position:50% 72%}
-
-/* --- join.html: the visit card under the rink photo --- */
-.visitcard .ph{border:0;min-height:clamp(220px,30vh,320px)}
-.visitcard .visitbody .addr{font-size:17px;margin:12px 0 18px}
-.visitcard .visitmail{border-top:0;padding-top:0;font-size:15px;color:rgba(237,234,225,.78)}
+.ph.trwhere__photo.has-photo{background-position:50% 72%}
 
 @media (max-width:640px){
   .pgtitle{font-size:clamp(48px,14vw,64px)}
@@ -944,29 +936,6 @@ body[data-page="home"] #calendar .ann .tag{
 }
 body[data-page="home"] #calendar .annwhen{font-size:14px;color:var(--ink-m)}
 body[data-page="home"] #calendar .anntext{font-weight:400;color:var(--ink-b)}
-
-/* ---- the join section, on ink: the same moves in the dark's own
-   tones. The title sits on one rule, the fields lose their fill and
-   keep a hairline, the rink card loses its box and is just the photo
-   with the text under it. The gold buttons are untouched. */
-body[data-page="home"] #join .phead{
-  padding-bottom:20px;border-bottom:1px solid var(--line-d);
-}
-body[data-page="home"] #join label{font-weight:600;color:rgba(237,234,225,.82)}
-body[data-page="home"] #join input,
-body[data-page="home"] #join select,
-body[data-page="home"] #join textarea{
-  background:transparent;border:1px solid rgba(237,234,225,.28);border-radius:3px;
-}
-body[data-page="home"] #join input:focus,
-body[data-page="home"] #join select:focus,
-body[data-page="home"] #join textarea:focus{border-color:var(--gold)}
-body[data-page="home"] #join select option{background:var(--ink2);color:var(--bone)}
-body[data-page="home"] #join .formnote{font-size:14px;color:rgba(237,234,225,.62)}
-body[data-page="home"] #join .visitcard{background:transparent}
-body[data-page="home"] #join .visitcard .ph{border-radius:3px}
-body[data-page="home"] #join .visitbody{padding:20px 0 0}
-body[data-page="home"] #join .visitbody .addr{color:rgba(237,234,225,.82)}
 
 /* ============================================================
    TRAINING in the same language as the member area and About:
@@ -1094,8 +1063,8 @@ body[data-page="home"] #calendar .newsgrid{grid-template-columns:minmax(0,1fr);g
      Fixture, large                  result
      venue                           Sheet
    games.html:      date, team, fixture, venue, result, sheet
-   past-games.html: season, date, team, fixture, venue, result, sheet
-   (the season is dropped there: the date already carries the year). */
+   past-games.html: date, team, fixture, result, sheet
+   (no season or venue column there: the season is the filter above the table). */
 @media (max-width:640px){
   .gtable{min-width:0}
   .gtable thead{display:none}
@@ -1112,18 +1081,19 @@ body[data-page="home"] #calendar .newsgrid{grid-template-columns:minmax(0,1fr);g
   .gtable tr:not(.gsub):hover td{background:none}
 
   body[data-page="games"] .gtable td:nth-child(1),
-  body[data-page="pastgames"] .gtable td:nth-child(2){grid-area:date}
+  body[data-page="pastgames"] .gtable td:nth-child(1){grid-area:date}
   body[data-page="games"] .gtable td:nth-child(2),
-  body[data-page="pastgames"] .gtable td:nth-child(3){grid-area:team}
+  body[data-page="pastgames"] .gtable td:nth-child(2){grid-area:team}
   body[data-page="games"] .gtable td:nth-child(3),
-  body[data-page="pastgames"] .gtable td:nth-child(4){grid-area:fix}
-  body[data-page="games"] .gtable td:nth-child(4),
-  body[data-page="pastgames"] .gtable td:nth-child(5){grid-area:ven}
+  body[data-page="pastgames"] .gtable td:nth-child(3){grid-area:fix}
+  body[data-page="games"] .gtable td:nth-child(4){grid-area:ven}
   body[data-page="games"] .gtable td:nth-child(5),
-  body[data-page="pastgames"] .gtable td:nth-child(6){grid-area:res}
+  body[data-page="pastgames"] .gtable td:nth-child(4){grid-area:res}
   body[data-page="games"] .gtable td:nth-child(6),
-  body[data-page="pastgames"] .gtable td:nth-child(7){grid-area:sheet}
-  body[data-page="pastgames"] .gtable tr:not(.gsub) td:nth-child(1){display:none}
+  body[data-page="pastgames"] .gtable td:nth-child(5){grid-area:sheet}
+
+  /* past-games has no venue cell: two rows, the sheet link beside the fixture */
+  body[data-page="pastgames"] .gtable tr:not(.gsub){grid-template-areas:"date team res" "fix fix sheet"}
 
   .gtable tr:not(.gsub) td{font-size:14px;color:var(--ink-m)}
   .gtable tr:not(.gsub) td.name{font-size:17px;line-height:1.25;color:var(--ink)}

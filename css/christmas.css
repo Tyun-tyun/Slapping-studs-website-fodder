@@ -1,0 +1,186 @@
+/* ============================================================
+   christmas.css — the Christmas version, as one layer on top.
+   Loaded last on every page together with js/christmas.js.
+   Put it on or take it off with:  node tools/christmas.js on|off
+   ============================================================ */
+
+/* ---------------- palette ----------------------------------
+   The club's own black and gold stay as they are, the paper is a
+   little warmer. One new colour, berry, does the talking. Fir green is
+   for the header bar, its menus and the footer: as the ground of the whole
+   site it was tried and turned down. The footer and its firs share it. */
+:root{
+  --bone:#F5F0E4; --bone2:#E9E2D2; --bone3:#EDE6D7; --bone4:#DED6C3;
+  --rule-l1:#E1D9C8; --rule-l2:#D3CBB8; --rule-l3:#B3AD98;
+  --berry:#A61E2D; --berry-d:#8A1723;
+}
+.amperm{background:var(--bone3)}
+
+body>header{--ink:#0E2B22;--ink2:#133529;--ink3:#1C4638}
+/* over the cover photo too, where the bar is otherwise see-through */
+body[data-page="home"] header:not(.collapsed):not(.navopen)::before{opacity:1}
+
+/* the page's own title is the berry one; section titles stay black */
+.on-bone h1,
+main>.panel.on-bone:first-child .phead h2{color:var(--berry-d)}
+
+/* ---------------- lights under the header ------------------ */
+.xm-lights{position:absolute;top:100%;left:0;width:100%;height:210px;margin-top:-3px;overflow:hidden;pointer-events:none;transition:opacity .25s}
+.xm-lights svg{position:absolute;top:0;left:0;display:block}
+/* reading comes first: they are there at the top of a page only */
+header.collapsed .xm-lights,header.navopen .xm-lights{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+/* out of sight, out of work */
+header.collapsed :is(.xm-glow,.xm-ball),header.navopen :is(.xm-glow,.xm-ball){animation-play-state:paused}
+.xm-glow{will-change:opacity;animation:xm-tw 3.6s ease-in-out infinite}
+@keyframes xm-tw{0%,100%{opacity:1}50%{opacity:.25}}
+.xm-ball{will-change:transform;transform-origin:50% 0;animation:xm-sway 7s ease-in-out infinite alternate}
+@keyframes xm-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.xm-glow,.xm-ball{animation:none!important}.xm-glow{opacity:.7}}
+
+/* the snow buttons step down to clear the lights */
+.snowctl{top:calc(var(--hdr) + 34px)}
+
+/* ---------------- home: the calendar on berry --------------- */
+body[data-page="home"] #calendar{background:var(--berry-d);color:var(--bone)}
+body[data-page="home"] #calendar::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:12px;
+  background:repeating-linear-gradient(-45deg,var(--bone) 0 12px,var(--berry) 12px 24px);
+}
+body[data-page="home"] #calendar .nh-cal{border-bottom-color:rgba(245,240,228,.4)}
+body[data-page="home"] #calendar :is(h2,.calmonth,.callegend,.calweekdays){color:var(--bone)}
+body[data-page="home"] #calendar .tlink{color:var(--gold)}
+body[data-page="home"] #calendar .tlink:hover{color:var(--bone)}
+body[data-page="home"] #calendar .calcell--pad{opacity:.75}
+body[data-page="home"] #calendar .calcell--pad .caldate{color:rgba(245,240,228,.9)}
+body[data-page="home"] #calendar .calsw{outline:1px solid rgba(245,240,228,.55)}
+
+/* the colours of a present: gold paper, fir green, the club's black,
+   and white with a candy edge for everything that is not a team */
+.calcell--studs2{background:#1F5744}
+.calcell--studs2 .caldate,.calcell--studs2 .calevt{color:var(--bone)}
+.calcell--studs2 .caltime{color:var(--gold)}
+.calcell--other{background:repeating-linear-gradient(-45deg,#FFFDF7 0 6px,var(--berry) 6px 12px) 0 0/100% clamp(4px,.55vw,8px) no-repeat,#FFFDF7}
+.calcell--other .caldate,.calcell--other .calevt,.calcell--other .caltime{color:var(--berry-d)}
+.calsw.calcell--other{background:repeating-linear-gradient(-45deg,#FFFDF7 0 3px,var(--berry) 3px 6px)}
+
+/* ---------------- footer: a line of firs -------------------- */
+.sitefoot{z-index:3;margin-top:0;background:#0E2B22}      /* the green of the header; the front firs grow out of it */
+.sitefoot .flinks a{color:rgba(245,240,228,.88)}
+.sitefoot .flinks a:hover{color:var(--gold)}
+.sitefoot .fbot{color:rgba(245,240,228,.72)}
+.sitefoot::before{
+  content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);
+  height:clamp(38px,5vw,72px);pointer-events:none;
+  background:url("../assets/christmas/firs-front.svg?4") 0 100%/auto 100% repeat-x,
+             url("../assets/christmas/firs-back.svg?4") 40px 100%/auto 100% repeat-x;
+}
+/* the last section leaves them room */
+main>.panel:last-child:not(.panel--cover) .panel__in{padding-bottom:calc(var(--sect-pad) + clamp(38px,5vw,72px))}
+.xm-wish{color:var(--gold);font-weight:600}
+
+/* ---------------- member area --------------------------------
+   Colour and a hat only: the practice dots and the points squares
+   stay as they are (bulbs and baubles there were too much). */
+@media (min-width:861px){                             /* clear of the lights and the firs */
+  .lk-side,.lk-main{padding-top:58px}
+  .lk-side{padding-bottom:calc(24px + clamp(38px,5vw,72px))}
+}
+@media (max-width:860px){.lk{padding-top:calc(var(--hdr,74px) + 26px)}}
+.lk-main{padding-bottom:calc(64px + clamp(38px,5vw,72px))}   
+.lk .lk-title{color:var(--berry-d)}
+
+/* a hat for my own character, beside my name and on my profile */
+.lk-me,.lk-previewav{position:relative}
+.lk-me::before,.lk-previewav::after{content:"";position:absolute;background:url("../assets/christmas/hat.svg") 0 0/100% auto no-repeat;aspect-ratio:100/74;pointer-events:none}
+.lk-me::before{left:5px;top:-13px;width:42px;transform:rotate(-6deg)}
+.lk-previewav::after{left:28%;top:3%;width:50%}
+/* who already wears a cap keeps it (the cap's brim in js/avatar.js) */
+.lk-me:has(path[d^="M52 84h96"])::before,.lk-previewav:has(path[d^="M52 84h96"])::after{display:none}
+
+/* where I am: a stick of candy */
+.lk-nav a{position:relative}
+.lk-nav a[aria-current="page"]::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:var(--rk) 0 0 var(--rk);
+  background:repeating-linear-gradient(-45deg,#fff 0 5px,var(--berry) 5px 10px);
+}
+
+/* the torn-off half of a ticket is berry */
+.tk-day{background:var(--berry);color:#fff;border-left-color:rgba(255,255,255,.6);border-radius:0 var(--rc) var(--rc) 0}
+
+/* ---------------- home: the ribbon round the calendar ------- */
+.xm-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+
+/* the firs come to life (js/christmas.js draws them and what passes) */
+.xm-woods{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(clamp(38px,5vw,72px) + 190px);overflow:hidden;pointer-events:none;contain:strict}
+/* each row of trees is its own sheet, so what passes between them does not repaint them */
+.xm-woods svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.sitefoot.has-woods::before{display:none}
+.xm-fir,.xm-team{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xm-fir{transform-box:fill-box;transform-origin:50% 100%}
+.xm-fir.is-shaken{animation:xm-shake .6s ease-out}
+@keyframes xm-shake{0%,100%{transform:none}15%{transform:rotate(5deg)}35%{transform:rotate(-4deg)}55%{transform:rotate(2.5deg)}78%{transform:rotate(-1deg)}}
+
+/* ---------------- the other pages -----------------------------
+   The head of a page is wrapped like the calendar on the home page:
+   berry, with a candy stripe along its lower edge. */
+:is(#what,#leagues,#record,#lost,#score,body[data-page="training"] #top,body[data-page="contact"] #top)>.panel__in,
+#club>.panel__in{background:var(--berry-d);color:var(--bone)}
+:is(#what,#leagues,#record,#score,body[data-page="training"] #top,body[data-page="contact"] #top)>.panel__in{padding-bottom:calc(clamp(22px,3vw,36px) + 24px)}
+/* where the list follows in the same section only the heading is wrapped,
+   out to both edges of the window */
+:is(#squad,#games,body[data-page="pastgames"] #archive){isolation:isolate;overflow-x:clip}
+:is(#squad,#games,body[data-page="pastgames"] #archive) .phead{position:relative;margin-bottom:calc(clamp(24px,3vw,36px) + 52px)}
+:is(#squad,#games,body[data-page="pastgames"] #archive) .phead::before{
+  content:"";position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;top:-400px;bottom:-40px;background:var(--berry-d);
+}
+:is(#what,#leagues,#record,#score,#club,body[data-page="training"] #top,body[data-page="contact"] #top)>.panel__in::after,
+:is(#squad,#games,body[data-page="pastgames"] #archive) .phead::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:repeating-linear-gradient(-45deg,var(--bone) 0 12px,var(--berry) 12px 24px);
+}
+:is(#squad,#games,body[data-page="pastgames"] #archive) .phead::after{left:50%;right:auto;width:100vw;margin-left:-50vw;bottom:-52px}
+main>:is(#what,#leagues,#record,#lost,#club,#squad,#games,#archive,#top).panel:first-child :is(.phead,.hk-hero,.lost__text) :is(h1,h2,p){color:var(--bone)}
+#score.panel .tlink,#games.panel .phead .tlink{color:var(--gold)}
+#games .phead .tlink:hover,#score .tlink:hover{color:var(--bone)}
+body[data-page="signin"] main>#top.panel h1,body[data-page="news"] main>#top.panel h1{color:var(--berry-d)}
+body[data-page="notfound"]{background:#0E2B22}
+#lost{background:var(--berry-d)}
+
+/* albums without a cover yet are presents: paper, ribbon and a bow */
+.album .ph:not(.has-photo){
+  background:linear-gradient(var(--gold),var(--gold)) 70% 0/7% 100% no-repeat,linear-gradient(var(--gold),var(--gold)) 0 58%/100% 9% no-repeat,var(--berry-d);
+}
+.album .ph:not(.has-photo)::before{display:none}
+.album .ph:not(.has-photo)::after{content:"";position:absolute;inset:auto;left:69.6%;top:55.500%;width:38%;aspect-ratio:120/84;transform:translate(-50%,-36%);background:url("../assets/christmas/bow.svg") 0 0/100% 100% no-repeat;transition:transform .25s}
+.album[data-album]:hover .ph:not(.has-photo)::after{transform:translate(-50%,-42%) rotate(-5deg) scale(1.08)}
+
+/* Santa hats: the board, and a player when you point at the card */
+.ct-board .bav{position:relative}
+.ct-board .bav::after,.pl--av .ph--avatar:not(.has-photo)::after{
+  content:"";position:absolute;inset:auto;left:28%;top:3%;width:50%;aspect-ratio:100/74;pointer-events:none;
+  background:url("../assets/christmas/hat.svg") 0 0/100% auto no-repeat;
+}
+.pl--av .ph--avatar:not(.has-photo)::after{display:block;transform:translateY(-130%) rotate(-14deg);transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
+.pl--av:hover .ph--avatar:not(.has-photo)::after{transform:none}
+@media (prefers-reduced-motion:reduce){.pl--av .ph--avatar::after,.album .ph::after{transition:none!important}}
+
+/* and the drawn horse (js/christmas.js lays the box over the drawing) */
+.xm-onhorse{position:absolute;z-index:0;pointer-events:none}
+.xm-onhorse::before{content:"";position:absolute;aspect-ratio:100/74;background:url("../assets/christmas/hat.svg") 0 0/100% auto no-repeat}
+.xm-onhorse.is-news::before{left:32.500%;top:-3%;width:29%;transform:rotate(-8deg)}
+.xm-onhorse.is-archive::before{left:44%;top:-4%;width:25%;transform:rotate(-8deg)}
+
+/* the ticket on a game sheet stays paper */
+#score .gtk{background:var(--bone)}
+#gshero:not(:has(.gtk)) :is(h1,h2,p){color:var(--bone)}
+#leagues .strip{padding-top:22px}
+#score .gtk-stub::before,#score .gtk-stub::after{background:var(--berry-d)}
+/* room for the hat under the link beside the title */
+body[data-page="news"] .nwhorse{top:calc(var(--hdr) + clamp(10px,2vw,34px) + 52px)}
+
+/* ---------------- home: a tree for the A of SLAPPING ---------
+   .8em is the height of a capital in the wordmark's face */
+.xm-word{white-space:nowrap}
+.xm-tree{display:inline-block;margin:0 .045em 0 .004em}
+.xm-tree>span{font-size:0;letter-spacing:0}
+.xm-tree svg{display:inline-block;height:.8em;width:.512em;overflow:visible;vertical-align:baseline}

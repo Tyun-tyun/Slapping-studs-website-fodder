@@ -8,6 +8,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Competitions &mdash; The Slapping Studs</title>
 <meta name="description" content="The competitions the four Slapping Studs squads play in, and where each of them stands.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Slapping Studs">
+<meta property="og:title" content="Competitions &mdash; The Slapping Studs">
+<meta property="og:description" content="The competitions the four Slapping Studs squads play in, and where each of them stands.">
+<meta property="og:image" content="https://slappingstuds.nl/assets/icons/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
@@ -18,14 +29,14 @@
      components - the same system worked on paper - and not an
      override of the first. deck.css is last of the layout files
      because it is the one that decides how a section is sized. -->
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/grid.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/paper.css">
-<link rel="stylesheet" href="css/deck.css">
-<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/tokens.css?v=cd3b03c5">
+<link rel="stylesheet" href="css/base.css?v=1e9a4dd3">
+<link rel="stylesheet" href="css/grid.css?v=86d5ff26">
+<link rel="stylesheet" href="css/layout.css?v=6d41bc0e">
+<link rel="stylesheet" href="css/components.css?v=b5acc45a">
+<link rel="stylesheet" href="css/paper.css?v=ee25d7f4">
+<link rel="stylesheet" href="css/deck.css?v=97e2cba0">
+<link rel="stylesheet" href="css/admin.css?v=87ce0179">
 <!-- ===== /SHARED HEAD ===== -->
 <style>
 /* page-scoped: the h1 leads the first screen; gold-strip tiles
@@ -45,15 +56,6 @@ body[data-page="competitions"] .strip .stat{background:transparent;padding:22px 
 body[data-page="competitions"] .strip .stat .v{font-size:clamp(34px,3.8vw,52px);line-height:.9;color:var(--gold-d)}
 body[data-page="competitions"] .strip .stat .k{font-size:14px;font-weight:600;color:var(--ink-m);margin-top:10px}
 body[data-page="competitions"] .strip .stat .n{font-size:14px;color:var(--ink-m)}
-
-/* the tables follow the summary row with room to breathe now that no rule closes the head */
-body[data-page="competitions"] #standings .panel__in{padding-top:clamp(36px,5vw,72px)}
-body[data-page="competitions"] #standings .phead{margin-bottom:clamp(20px,2.6vw,32px)}
-body[data-page="competitions"] #standingstables{gap:clamp(36px,4vw,56px)}
-body[data-page="competitions"] #standingstables .pcard{background:transparent;padding:0}
-body[data-page="competitions"] #standingstables .phead-p{margin-bottom:12px}
-body[data-page="competitions"] #standingstables .plabel{font-size:14px;font-weight:600}
-body[data-page="competitions"] #standingstables .pheadline{font-stretch:66%;font-size:26px;text-transform:uppercase}
 
 /* the competitions, under the tables: each one a band across the page, its name
    set large on the left and what it is on the right; every second band is a
@@ -79,6 +81,7 @@ body[data-page="competitions"] #comps .pcell.gold::before{background:var(--gold)
   body[data-page="competitions"] #comps .pcell{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<link rel="stylesheet" href="css/christmas.css?v=be8abe55">
 </head>
 <!-- data-page  = which document this is; js/routes.js maps it to a URL
      data-nav   = which top-level nav item lights up -->
@@ -121,8 +124,8 @@ body[data-page="competitions"] #comps .pcell.gold::before{background:var(--gold)
 <main>
 
 <!-- Ink head + gold strip (stats.html design). The strip is where
-     each of our squads stands, derived from the standings rows
-     marked us=yes - renderCompStrip() in js/views.js. -->
+     each of our squads stands, counted from the real results
+     - renderCompStrip() in js/views.js. -->
 <section class="panel panel--strip bone on-bone" id="leagues" data-label="The competitions">
   <div class="panel__in">
     <div class="wrap">
@@ -137,41 +140,12 @@ body[data-page="competitions"] #comps .pcell.gold::before{background:var(--gold)
   <div class="strip"><div class="wrap" id="compstrip"></div></div>
 </section>
 
-<!-- renderStandings() in js/views.js groups the standings
-     collection by division and writes one card per
-     division, in the order the divisions first appear.
-     The board reorders the tables by reordering the
-     records, not by editing this file. -->
-<section class="panel bone on-bone panel--cont" id="standings" data-label="Standings">
-  <div class="panel__in">
-    <div class="wrap">
-      <div class="phead">
-        <div>
-          <h2 class="disp d3" data-ed="comps.standings.h2">Division tables</h2>
-        </div>
-      </div>
-      <div class="pgrid" id="standingstables"></div>
-      <button class="addtile" data-add="standings">+ Add a row</button>
-
-      <!-- A table of abbreviations is unreadable to anyone who does
-           not already know the league. These three are the ones a
-           first-time reader actually stops at. -->
-      <div class="pkeys">
-        <span class="pkey"><b>OTW</b><span>Won in overtime or a shootout. Two points, not three.</span></span>
-        <span class="pkey"><b>GD</b><span>Goal difference across the season so far.</span></span>
-        <span class="pkey"><b>Yellow row</b><span>A Slapping Studs squad.</span></span>
-      </div>
-      <p class="mono formnote todo" style="margin-top:22px">Placeholder &mdash; positions and numbers to be filled from the league's own results.</p>
-    </div>
-  </div>
-</section>
-
 <section class="panel bone on-bone" id="leaguelist" data-label="Leagues">
   <div class="panel__in">
     <div class="wrap">
       <div class="phead">
         <div>
-          <h2 class="disp d3" data-ed="comps.list.h2">Four competitions this season</h2>
+          <h2 class="disp d3" data-ed="comps.list.h2">Four competitions</h2>
         </div>
       </div>
       <div id="comps"></div>
@@ -212,15 +186,16 @@ body[data-page="competitions"] #comps .pcell.gold::before{background:var(--gold)
 <!-- Load order: content, roles and the URL map, then the engine.
      Plain scripts, not modules, so a page can be opened straight
      from disk without a local server. -->
-<script src="js/data.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/routes.js"></script>
-<script src="js/core.js"></script>
-<script src="js/live-games.js"></script>
-<script src="js/avatar.js"></script>
-<script src="js/deck.js"></script>
-<script src="js/views.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/app.js"></script>
+<script src="js/data.js?v=b9031f77"></script>
+<script src="js/auth.js?v=e589498f"></script>
+<script src="js/routes.js?v=72084fba"></script>
+<script src="js/core.js?v=93c9b1f1"></script>
+<script src="js/live-games.js?v=eb247a68"></script>
+<script src="js/avatar.js?v=a87dde64"></script>
+<script src="js/deck.js?v=900d82d3"></script>
+<script src="js/views.js?v=970012dd"></script>
+<script src="js/admin.js?v=4f38dbc6"></script>
+<script src="js/app.js?v=673c15f0"></script>
+<script src="js/christmas.js?v=2c04855e"></script>
 </body>
 </html>

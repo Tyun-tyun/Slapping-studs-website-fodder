@@ -1,0 +1,29 @@
+/* ============================================================
+   snow.css — the snow on the home cover (js/snow.js).
+   Two canvases: lying snow behind the wordmark, so it fits the
+   letters exactly; balls and flakes in front of it and the intro.
+   ============================================================ */
+.snow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+/* balls and snowmen stand in front of the intro, whole: letters showing
+   through a face spoil it. Melt clears them off the text */
+.hero .heroabout{position:relative;z-index:1}
+.snow~.snow{z-index:2}
+
+/* the cover is for playing: its wordmark and intro are never selected
+   (the board's edit mode excepted, or the text could not be edited) */
+body:not(.editing) .hero,body:not(.editing) .hero *{user-select:none;-webkit-user-select:none}
+
+/* room under the intro for the drift on the floor of the cover */
+.hero.has-snow .panel__in{padding-bottom:clamp(44px,9vh,80px)}
+
+.hero.snow-grab{cursor:grab}
+.hero.snow-hold,.hero.snow-hold *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+
+.snowctl{position:absolute;z-index:3;top:calc(var(--hdr) + 10px);right:max(var(--pad),calc((100% - var(--maxw))/2 + var(--pad)));display:flex;gap:22px}
+.snowctl button{
+  background:none;border:0;padding:10px 0;cursor:pointer;
+  font-family:var(--disp);font-size:16px;font-weight:600;color:var(--bone);
+  text-shadow:0 1px 6px rgba(12,13,14,.8);
+}
+.snowctl button:hover,.snowctl button[aria-pressed="true"]{color:var(--gold)}
+.snowctl button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}

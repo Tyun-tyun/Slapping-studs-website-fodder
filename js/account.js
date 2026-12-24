@@ -89,7 +89,7 @@
   }
   function profile(acc){
     var p = col("profiles").filter(function(r){ return r.id === acc.id; })[0];
-    if(!p){ p = {id:acc.id, shirt:"", emergency:"", photo:"yes", roster:"yes", avatar:{}}; col("profiles").push(p); }
+    if(!p){ p = {id:acc.id, shirt:"", emergency:"", photo:"yes", avatar:{}}; col("profiles").push(p); }
     if(!p.avatar) p.avatar = {};
     return p;
   }
@@ -380,7 +380,7 @@
         '<div class="tk-day"><b class="num">'+x.d.getDate()+'</b><span>'+DAYS[x.d.getDay()].slice(0,3)+' '+MON[x.d.getMonth()]+'</span><span class="num">'+esc(eventTime(e))+'</span></div>'+
       '</article>';
     }).join("");
-    return '<section class="lk-card"><div class="lk-cardhead"><h2>Upcoming games</h2>'+(list.length ? '<span class="lk-meta">'+relDay(list[0].d)+'</span>' : "")+'</div>'+
+    return '<section class="lk-card"><div class="lk-cardhead"><h2>Upcoming games</h2></div>'+
       (body || '<p class="lk-empty">No games for your squad left this season.</p>')+
       '<a class="lk-more" href="'+S.accountUrl("games")+'" data-lkview="games">All games &amp; lifts</a></section>';
   }
@@ -408,14 +408,14 @@
                       : '<div class="pr-going"><b class="num">'+goingCount(s.date)+'</b><span>going so far</span></div>')+'</li>';
         }).join("")+'</ul>';
     }).join("");
-    return '<section class="lk-card"><div class="lk-cardhead"><h2>Practices</h2><span class="lk-meta">'+all.length+' in the next four weeks</span></div>'+
+    return '<section class="lk-card"><div class="lk-cardhead"><h2>Practices</h2></div>'+
       (body || '<p class="lk-empty">No practices in the next four weeks.</p>')+
       '<a class="lk-more" href="'+S.accountUrl("schedule")+'" data-lkview="schedule">All of Training</a></section>';
   }
 
   function boardCard(){
     var a = C().announcements.slice(0,3);
-    return '<section class="lk-card"><div class="lk-cardhead"><h2>From the board</h2><span class="lk-meta">'+C().announcements.length+' notices</span></div>'+
+    return '<section class="lk-card"><div class="lk-cardhead"><h2>From the board</h2></div>'+
       (a.length ? '<ul class="lk-notes">'+a.map(function(x){
         return '<li><b>'+esc(x.tag)+'</b><p>'+esc(x.text)+'</p><span>'+esc(x.when)+'</span></li>';
       }).join("")+'</ul>' : '<p class="lk-empty">No notices from the board right now.</p>')+'</section>';
@@ -439,7 +439,7 @@
   /* club events that are not games, with a reply */
   function eventsCard(acc){
     var evs = upcomingEvents().filter(function(x){ return !isGame(x.e); });
-    return '<section class="lk-card"><div class="lk-cardhead"><h2>Club events</h2><span class="lk-meta">'+evs.length+' coming up</span></div>'+
+    return '<section class="lk-card"><div class="lk-cardhead"><h2>Club events</h2></div>'+
       (evs.length ? '<ul class="lk-list lk-list--stack">'+evs.map(function(x){
         return '<li class="lk-row"><div class="lk-when"><b>'+fmtDay(x.d)+'</b><span>'+esc(eventTime(x.e))+'</span></div>'+
           '<div class="lk-what"><b>'+esc(x.e.title)+'</b><span>'+esc(eventPlace(x.e))+' · '+relDay(x.d)+'</span></div>'+
@@ -457,12 +457,7 @@
       .forEach(function(x){ items.push({d:x.d, event:x.e}); });
     items.sort(function(a,b){ return a.d - b.d; });
 
-    var sub = C().sessions.map(function(s){
-      var t = dash(s.t1 || s.t2).split("–")[0].trim();
-      return s.day+" "+t+(s.rule ? " (weeks "+s.rule.replace(/,/g, ", ")+")" : "");
-    }).join(", ")+". IJsbaan Twente.";
-
-    var h = head("Training", esc(sub));
+    var h = head("Training");
 
     var weeks = {};
     items.forEach(function(it){ var w = Math.floor(daysBetween(S.demoToday, it.d) / 7); (weeks[w] = weeks[w] || []).push(it); });
@@ -499,18 +494,10 @@
   function viewGames(acc){
     var games = upcomingEvents().filter(function(x){ return isGame(x.e); });
     var squads = acc.team ? [acc.team] : (acc.coaches||[]);
-    var mineCount = games.filter(function(x){ return squads.indexOf(x.e.team) > -1; }).length;
-    var h = head("Games & lifts", games.length ?
-      mineCount+" of the "+games.length+" games left this season are "+(acc.team ? "for "+esc(acc.team) : "for your squads")+". Open a game to see everyone’s name." :
-      "No games left this season.");
+    var h = head("Games & lifts");
     h += '<div class="lk-col">'+games.map(function(x){ return gameCard(acc, x, squads.indexOf(x.e.team) > -1); }).join("")+'</div>';
     if(!games.length) h += '<section class="lk-card"><p class="lk-empty">The season is over. Fixtures for next season appear here when the league publishes them.</p></section>';
     return h;
-  }
-
-  function gameHead(x){
-    var e = x.e;
-    return '<p class="lk-line">'+fmtLong(x.d)+' · '+esc(e.meta)+(e.team ? ' · '+esc(e.team) : "")+'</p>';
   }
 
   /* who can play, with names. compact: first names on one line. */
@@ -568,13 +555,12 @@
 
   function gameCard(acc, x, ours){
     var e = x.e;
-    var h = '<section class="lk-card lk-game"><div class="lk-cardhead"><h2>'+esc(e.title)+'</h2>'+
-      '<span class="lk-meta">'+(e.kind === "home" ? "Home" : "Away")+' · '+relDay(x.d)+'</span></div>'+gameHead(x);
-    h += '<div class="lk-split"><div>'+squadBlock(acc, e, ours)+'</div><div>';
-    if(e.kind === "away") h += travelBlock(acc, e);
-    else h += '<h3>Getting there</h3><p class="lk-line">Home game at '+esc(eventPlace(e))+'. Colosseum 90, about 15 minutes by bike from campus.</p>'+
-      '<a class="lk-textbtn" href="https://www.openstreetmap.org/search?query=Colosseum%2090%2C%207521%20PT%20Enschede" target="_blank" rel="noopener">Directions</a>';
-    h += '</div></div><a class="lk-more" href="'+S.accountUrl("game", e.id)+'" data-lkview="game">Open the game page</a></section>';
+    var h = '<div class="lk-gameblock"><div class="lk-head"><div><h2 class="lk-gtitle"><a href="'+S.accountUrl("game", e.id)+'" data-lkview="game">'+esc(e.title)+'</a></h2>'+
+      '<p class="lk-sub">'+fmtLong(x.d)+' \u00b7 '+esc(e.meta)+(e.team ? ' \u00b7 '+esc(e.team) : "")+' \u00b7 '+(e.kind === "home" ? "Home" : "Away")+' \u00b7 '+relDay(x.d)+'</p></div>'+
+      '<div class="lk-actions"><a class="lk-textbtn" href="'+S.accountUrl("game", e.id)+'" data-lkview="game">Open the game page</a></div></div>';
+    h += '<div class="lk-grid lk-grid--2"><section class="lk-card lk-game">'+squadBlock(acc, e, ours)+'</section>';
+    if(e.kind === "away") h += '<section class="lk-card lk-game">'+travelBlock(acc, e)+'</section>';
+    h += '</div></div>';
     return h;
   }
 
@@ -585,11 +571,7 @@
     var h = head(e.title, fmtLong(x.d)+' · '+esc(e.meta)+(e.team ? ' · '+esc(e.team) : "")+' · '+relDay(x.d),
       '<a class="lk-textbtn" href="'+S.accountUrl("games")+'" data-lkview="games">All games</a>');
     h += '<div class="lk-grid lk-grid--2"><section class="lk-card lk-game">'+squadBlock(acc, e, ours)+'</section>'+
-      '<section class="lk-card lk-game">'+
-      (e.kind === "away" ? travelBlock(acc, e) :
-        '<h3>Getting there</h3><p class="lk-line">Home game at '+esc(eventPlace(e))+'. Colosseum 90, about 15 minutes by bike from campus.</p>'+
-        '<a class="lk-textbtn" href="https://www.openstreetmap.org/search?query=Colosseum%2090%2C%207521%20PT%20Enschede" target="_blank" rel="noopener">Directions</a>')+
-      '</section></div>';
+      (e.kind === "away" ? '<section class="lk-card lk-game">'+travelBlock(acc, e)+'</section>' : "")+'</div>';
     return h;
   }
 
@@ -670,15 +652,8 @@
       '<div class="lk-card lk-setpanel">'+
       toggleRow("photo", p.photo === "yes", "Photos of me in public albums",
         p.photo === "yes" ? "Team and game photos with you in them can be shown to visitors." : "You’re only in members-only albums. The board blurs or skips you in public ones.")+
-      toggleRow("roster", p.roster === "yes", "Show me on the public roster",
-        p.roster === "yes" ? "Visitors see your character, name and number on the Players page." : "Only signed-in members see you on the roster.")+
       '</div></section>';
 
-    /* account */
-    h += '<section class="lk-set"><div class="lk-setlabel"><h2>Account</h2><p>Signed in as '+esc(acc.role)+'.</p></div>'+
-      '<div class="lk-card lk-setpanel"><ul class="lk-kv">'+acc.can.map(function(c){ return '<li><span>'+esc(c)+'</span></li>'; }).join("")+'</ul>'+
-      '<div class="lk-avfoot"><a class="lk-textbtn" href="'+S.url("signin")+'">Switch account</a>'+
-      '<button type="button" class="lk-textbtn" data-act="signout">Sign out</button></div></div></section>';
     return h;
   }
   function toggleRow(key, on, title, desc){

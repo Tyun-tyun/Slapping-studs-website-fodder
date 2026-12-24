@@ -12,6 +12,8 @@
      js/live-games.js        overrides games, pastgames, gamesheets,
                              sheetgoals, sheetpens, sheetlineup in the
                              site's content (same shape as data.js)
+     js/sheets/<game>.js     one game's goals, penalties and lineup,
+                             loaded by game.html for that game only
      data/live-games.json    the same rows, to copy from
      data/games-<season>.csv one fixtures table per season
 
@@ -339,9 +341,22 @@ async function main(){
      invented league tables (the club publishes none) */
   overlay("live-games.js", "Loaded after core.js on every page: real fixtures replace the placeholders, also over a copy saved in the browser.",
     {games:data.games, pastgames:data.pastgames, gamesheets:data.gamesheets, standings:[]});
-  /* game.html only: the goals, penalties and lineups (the big part) */
-  overlay("live-sheets.js", "Loaded after core.js on game.html: goals, penalties and lineups of every game sheet.",
-    {sheetgoals:data.sheetgoals, sheetpens:data.sheetpens, sheetlineup:data.sheetlineup});
+  /* game.html only: the goals, penalties and lineups (the big part), one small
+     file per game so a sheet loads only its own rows (game.html?id=g425 loads
+     js/sheets/g425.js). A full run starts from an empty folder, so a game the
+     club took down loses its file too. */
+  const sheetDir = path.join(ROOT, "js", "sheets");
+  if(!CURRENT_ONLY && fs.existsSync(sheetDir)) fs.rmSync(sheetDir, {recursive:true});
+  fs.mkdirSync(sheetDir, {recursive:true});
+  const oneGame = gid => r => r.game === gid;
+  data.gamesheets.forEach(s => {
+    if(CURRENT_ONLY && !new Set(games.map(g => g.id)).has(s.game)) return;
+    overlay(path.join("sheets", s.game+".js"), "Loaded after core.js on game.html?id="+s.game+": the goals, penalties and lineup of this one game.",
+      {sheetgoals:data.sheetgoals.filter(oneGame(s.game)), sheetpens:data.sheetpens.filter(oneGame(s.game)),
+       sheetlineup:data.sheetlineup.filter(oneGame(s.game))});
+  });
+  const oldAll = path.join(ROOT, "js", "live-sheets.js");     /* the old all-in-one file */
+  if(fs.existsSync(oldAll)) fs.rmSync(oldAll);
 
   /* csv per season */
   const cols = ["id","date","team","fixture","venue","result"];
@@ -357,4 +372,5 @@ async function main(){
   console.log("Games this season: "+games.length+" · archive: "+pastgames.length+" · sheets: "+out.gamesheets.length+
     " (goals "+out.sheetgoals.length+", penalties "+out.sheetpens.length+", lineup rows "+out.sheetlineup.length+")");
 }
-main().catch(e => { console.error(e); process.exit(1); });
+main().then(() => require("./stamp.js")())   /* new data, new ?v= on the pages */
+  .catch(e => { console.error(e); process.exit(1); });

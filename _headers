@@ -1,0 +1,33 @@
+# Cache rules for the host. Netlify and Cloudflare Pages read this file
+# as it is; on Apache the same rules go in .htaccess. Hosts that ignore
+# it (GitHub Pages) just serve everything with their own short cache.
+#
+# Pages (*.html) are left to the host's default, which on both is
+# "check every time": a news post or an edit shows up at once.
+#
+# js/ and css/ are kept for a year without asking: every page links
+# them with ?v=<hash> (tools/stamp.js), so a changed file has a new
+# address. Run node tools/stamp.js after editing anything in js/ or
+# css/, or the year-long copy of the old file is what people get.
+# js/sheets/ follows the same rule through game.html's sheetsRev.
+#
+# Rules must not overlap: where two match, both hosts join the values.
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# fonts never change under the same name
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# photos and icons can be swapped under the same name (a new squad
+# photo as hero-squad-2026.jpg), so a week, then a quick check
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

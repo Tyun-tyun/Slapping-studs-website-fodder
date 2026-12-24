@@ -34,7 +34,6 @@ window.Studs = window.Studs || {};
     gTeam:    "all",  // this-season team filter (games.html)
     adTab:    "news", // admin console collection
     lastDeleted: null,// for the undo toast
-    joinSent: null,   // the sign-up just submitted, for the thank-you state
     calMonth: 3        // home calendar - 0-based month, starts on April
                         //   (2026: where the seeded events collection begins)
   };
@@ -257,7 +256,7 @@ window.Studs = window.Studs || {};
   /* ---------- record schema --------------------------------
      Drives both the admin console tables and the edit drawer.
      field = [key, label, type]
-     type  = "text" | "textarea" | "select:a,b,c"
+     type  = "text" | "textarea" | "select:a,b,c" | "player" (pick from the roster)
      cols  = which keys show as columns in the console table   */
   S.schema = {
     news:    {label:"News posts", cols:["title","date","tag","status"], fields:[
@@ -361,14 +360,8 @@ window.Studs = window.Studs || {};
                ["cat","Section","select:games,tournaments,promo,coach"],
                ["vis","Visible to","select:public,member,coach"]]},
 
-    signups: {label:"Sign-ups", cols:["name","email","experience","status"], fields:[
-               ["name","Name","text"],["email","E-mail","text"],
-               ["study","Student status","text"],["experience","Experience","text"],
-               ["session","Session wanted","text"],["note","Note","textarea"],
-               ["date","Received","text"],
-               ["status","Status","select:new,contacted,joined,declined"]]},
-
     board:   {label:"Board members", cols:["name","role","email"], fields:[
+               ["pid","Pick from the current players","player"],
                ["name","Name","text"],["role","Role","text"],["email","E-mail","text"],
                ["why","Why write to them (what they sort out)","textarea"]]},
 

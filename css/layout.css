@@ -46,10 +46,9 @@ nav{display:flex;align-items:center;gap:2px}
 .navitem:hover .menu,.navitem:focus-within .menu{opacity:1;visibility:visible;transform:none}
 .menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 12px;font-family:var(--disp);font-weight:500;font-size:15px;letter-spacing:0;text-decoration:none;color:rgba(237,234,225,.8);cursor:pointer}
 .menu a:hover{background:var(--ink3);color:var(--gold)}
-.menu a i{font-style:normal;font-family:var(--mono);color:rgba(147,169,184,.75);font-size:13px}
 
 /* role badge shown next to gated menu items */
-.gate{font-family:var(--mono);font-size:13px;letter-spacing:0;padding:1px 6px;background:rgba(237,234,225,.08);opacity:.9}
+.gate{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:0;padding:1px 6px;background:rgba(237,234,225,.08);opacity:.9}
 .gate.m{color:var(--ice)} .gate.c{color:var(--ok)} .gate.a{color:var(--gold)}
 
 .hactions{display:flex;align-items:center;gap:8px}
@@ -145,7 +144,7 @@ main{display:block;position:relative;z-index:2}
   .wordmark .n{font-size:17px}
   .badge{gap:9px}
   .mark{width:36px;height:40px;flex-basis:36px}
-  .hactions .chip:not(.chip-join){display:none}
+  .hactions .chip{display:none}
   .chip,.navtoggle{padding:8px 12px;font-size:14px}
 }
 @media (max-width:620px){
@@ -155,7 +154,3 @@ main{display:block;position:relative;z-index:2}
   header .acct .an2{display:none}   /* components.css sets it to flex later in the cascade */
 }
 
-/* "Want to join?" sits in the header next to sign-in, because a
-   first-time visitor is far more likely to want that than a login. */
-.chip-join{border-color:var(--gold);color:var(--gold)}
-.chip-join:hover{background:var(--gold);color:#141210}

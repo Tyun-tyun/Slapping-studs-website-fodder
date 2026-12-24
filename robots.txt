@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# admin.html, account.html, sign-in.html and 404.html carry
+# <meta name="robots" content="noindex"> instead of a Disallow line,
+# so a crawler can still read that tag.
+
+Sitemap: https://slappingstuds.nl/sitemap.xml

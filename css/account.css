@@ -469,3 +469,11 @@ div.van{display:grid;grid-template-columns:repeat(3,minmax(0,56px));gap:8px;widt
 
 /* "Maybe" is a light grey wherever it is selected, in every list and ticket */
 .lk button.on.maybe,.lk .lk-seg button.on.maybe,.lk-ov .lk-seg button.on.maybe,.lk-game .lk-seg button.on.maybe,.lk-trio button.on.maybe,.tk .lk-trio button.on.maybe,.lk-ov .pr-row .lk-trio button.on.maybe{background:#d6d3c9;border-color:#d6d3c9;color:var(--ink)}
+
+/* games list: each game is a heading plus two boxes, as on the game page */
+.lk-gtitle{font-size:24px;font-weight:700;line-height:1.2}
+.lk-gtitle a{color:inherit;text-decoration:none}
+.lk-gameblock{margin-bottom:40px;border:1px solid var(--rule-l2);border-radius:var(--rc);padding:20px 24px}
+.lk-gameblock .lk-game{border:0;background:transparent;padding:0}
+.lk-gameblock .lk-head{margin-bottom:16px}
+@media (max-width:640px){.lk-gameblock{padding:16px}}

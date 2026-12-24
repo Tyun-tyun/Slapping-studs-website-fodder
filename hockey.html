@@ -8,6 +8,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hockey 101 &mdash; The Slapping Studs</title>
 <meta name="description" content="Never watched ice hockey? The rink, the rules, the words and the referee signals - everything you need to follow a Slapping Studs game, and what to do when you want to play.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Slapping Studs">
+<meta property="og:title" content="Hockey 101 &mdash; The Slapping Studs">
+<meta property="og:description" content="Never watched ice hockey? The rink, the rules, the words and the referee signals - everything you need to follow a Slapping Studs game, and what to do when you want to play.">
+<meta property="og:image" content="https://slappingstuds.nl/assets/icons/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
@@ -18,14 +29,14 @@
      components - the same system worked on paper - and not an
      override of the first. deck.css is last of the layout files
      because it is the one that decides how a section is sized. -->
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/grid.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/paper.css">
-<link rel="stylesheet" href="css/deck.css">
-<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/tokens.css?v=cd3b03c5">
+<link rel="stylesheet" href="css/base.css?v=1e9a4dd3">
+<link rel="stylesheet" href="css/grid.css?v=86d5ff26">
+<link rel="stylesheet" href="css/layout.css?v=6d41bc0e">
+<link rel="stylesheet" href="css/components.css?v=b5acc45a">
+<link rel="stylesheet" href="css/paper.css?v=ee25d7f4">
+<link rel="stylesheet" href="css/deck.css?v=97e2cba0">
+<link rel="stylesheet" href="css/admin.css?v=87ce0179">
 <!-- ===== /SHARED HEAD ===== -->
 
 <!-- ===== PAGE-LOCAL STYLES - Hockey 101 only =====
@@ -289,6 +300,30 @@ body[data-page="hockey"] .panel:is(#b1,#b2,#b3){--sect-pad:clamp(36px,4.4vw,64px
 .hk-close .body{margin:0 0 26px;max-width:40ch}
 .hk-ctas{display:flex;gap:12px;flex-wrap:wrap}
 
+/* ---------- close-up pairs: two strips of ice at one line, the case
+     that is allowed on the left, the whistle on the right. No frames:
+     the ice is one tone off the paper; "not allowed" is the dark gold,
+     as every violation on this page. Used for offside (the skates)
+     and for when a goal counts (the puck on the goal line). */
+.hk-cu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:980px;margin-top:clamp(40px,5vw,72px)}
+.hk-cu-lead .hk-sub{margin-bottom:12px}
+.hk-cu-lead + .hk-cu{margin-top:clamp(24px,3vw,36px)}
+.hk-cu-lead{margin-top:clamp(56px,7vw,104px)}
+.hk-cu figure{margin:0}
+.hk-cu svg{width:100%;display:block}
+.hk-cu .cu-ice{fill:var(--bone3)}
+.hk-tone .hk-cu .cu-ice{fill:var(--bone4)}
+.hk .hk-cu svg text{font-size:17px;fill:var(--ink-m)}
+.hk-cu .cu-trail{stroke:var(--ink-m);stroke-width:2;stroke-dasharray:4 6;fill:none}
+.hk-cu .cu-puck{fill:var(--ink)}
+.hk-cu .cu-touch{fill:none;stroke:var(--gold-d);stroke-width:2.5}
+.hk-cu .cu-v{font-size:17px;font-weight:700;color:var(--ink);margin:16px 0 4px}
+.hk-cu .cu-v.no{color:var(--gold-d)}
+.hk-cu .cu-why{font-size:15px;line-height:1.5;color:var(--ink-b);margin:0;max-width:40ch}
+
+.hk-goalvid{margin:clamp(24px,3vw,36px) 0 0;max-width:980px}
+.hk-goalvid video{width:100%;aspect-ratio:2/1;display:block;border-radius:12px;background:var(--bone4)}
+
 /* ---------- section rhythm: space, a little less of it than usual */
 body[data-page="hockey"] .panel:not(.panel--strip){--sect-pad:clamp(56px,7vw,104px)}
 body[data-page="hockey"] #rules + #zones > .panel__in,
@@ -327,7 +362,8 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
   .hk-time{grid-template-columns:1fr;padding-top:8px}
   .hk-per{height:auto;min-height:96px;padding-bottom:40px}
   .hk-pen b{display:none}
-  .hk-facts,.hk-also{grid-template-columns:1fr}
+  .hk-facts,.hk-also,.hk-cu{grid-template-columns:1fr}
+  .hk .hk-cu svg text{font-size:20px}
   .hk-tab{padding:8px 12px}
   body[data-page="hockey"] .panel[id]:not(#what){scroll-margin-top:calc(var(--hdr) + 110px)}
   .hk-sigs{grid-template-columns:1fr}
@@ -340,6 +376,7 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
   .hk .pos-dot text{font-size:19px}
 }
 </style>
+<link rel="stylesheet" href="css/christmas.css?v=be8abe55">
 </head>
 <!-- data-page  = which document this is; js/routes.js maps it to a URL
      data-nav   = which top-level nav item lights up -->
@@ -394,7 +431,7 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
     <div class="stat"><div class="v">5+1</div><div class="n">players on the ice per team</div></div>
     <div class="stat"><div class="v">3×20</div><div class="n">minute periods</div></div>
     <div class="stat"><div class="v">60</div><div class="n">minutes of play time</div></div>
-    <div class="stat"><div class="v">1</div><div class="n">puck, always in play</div></div>
+    <div class="stat"><div class="v">1</div><div class="n">puck, always the thing to follow</div></div>
   </div></div>
 </section>
 
@@ -548,6 +585,28 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
         <div><p class="nm">A hard, fast puck</p><p class="hk-text">165 grams of hard rubber, and over 100 km/h off a good shot. It is why everyone on the ice wears a helmet with a cage.</p></div>
         <div><p class="nm">No body checking</p><p class="hk-text">In our league contact is fine only when it comes from going for the puck. The full-checking game on TV is not the one we play.</p></div>
       </div>
+
+      <!-- close-up: when a goal counts -->
+      <div class="hk-cu-lead">
+        <h3 class="hk-sub">When does a goal count?</h3>
+        <p class="hk-text">Only when the whole puck is over the goal line, between the posts. Kicked in, or thrown in by hand, it does not count.</p>
+      </div>
+      <!-- the goal mouth from above at IIHF sizes, rendered with Remotion
+           (source: Claude outputs/goal-video). Plays only while on screen;
+           with reduced motion it stays on the poster, the "Goal" frame. -->
+      <figure class="hk-goalvid">
+        <video id="hk-goalvid" muted loop playsinline preload="metadata" poster="assets/video/goal-line-poster.jpg" aria-label="The goal mouth seen from above. A puck slides in and stops still touching the goal line: no goal. It is nudged until the whole puck is over the line: goal.">
+          <source src="assets/video/goal-line.mp4" type="video/mp4">
+        </video>
+        <figcaption class="hk-caption">Drawn to real sizes: the line is 5 cm wide, the puck 7.6 cm across, the posts 1.83 m apart.</figcaption>
+      </figure>
+      <script>
+      (function(){
+        var v=document.getElementById("hk-goalvid");
+        if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+        new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.play().catch(function(){}):v.pause()})},{threshold:.4}).observe(v);
+      })();
+      </script>
     </div></div>
   </div>
 </section>
@@ -568,8 +627,8 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
         <figure class="hk-photo">
           <svg class="hk-dia hk-play" viewBox="0 -22 640 294" role="img" aria-label="Offside: two attackers across the blue line before the puck">
             <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
-            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
-            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="35" y1="24.2" x2="35" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="24.2" x2="605" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
             <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
             <line x1="320" y1="3" x2="320" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="3" opacity="0.5"/>
 
@@ -625,6 +684,51 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
         </figure>
       </div>
 
+      <!-- close-up: the skates decide offside, not the stick -->
+      <div class="hk-cu-lead">
+        <p class="hk-text">What counts is not the stick but the skates: a player is offside only when both skates are fully over the blue line before the puck crosses it.</p>
+      </div>
+      <div class="hk-cu">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <!-- one skate seen from above, toe to the right -->
+            <g id="hk-skate">
+              <!-- colours set here, not in the sheet: page selectors do not reach inside <use> -->
+              <line x1="-10" y1="0" x2="66" y2="0" stroke="var(--ink-m)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0 -9 H38 Q60 -9 60 0 Q60 9 38 9 H0 Q-6 9 -6 0 Q-6 -9 0 -9 Z" fill="var(--ink)"/>
+              <line x1="10" y1="0" x2="36" y2="0" stroke="rgba(237,234,225,.4)" stroke-width="2" stroke-dasharray="3 3"/>
+            </g>
+          </defs>
+        </svg>
+        <figure>
+          <svg viewBox="0 0 440 240" role="img" aria-label="Onside: one skate still on the blue line as the puck comes in">
+            <rect class="cu-ice" x="0" y="0" width="440" height="240" rx="18"/>
+            <rect x="178" y="0" width="22" height="240" fill="var(--rink-blue)"/>
+            <text x="420" y="34" text-anchor="end">offensive zone</text>
+            <line class="cu-trail" x1="40" y1="190" x2="128" y2="190"/>
+            <ellipse class="cu-puck" cx="144" cy="190" rx="13" ry="9"/>
+            <use href="#hk-skate" transform="translate(160 92) scale(1.4)"/>
+            <use href="#hk-skate" transform="translate(252 140) scale(1.4)"/>
+            <circle class="cu-touch" cx="189" cy="92" r="30"/>
+          </svg>
+          <p class="cu-v">Onside</p>
+          <p class="cu-why">One skate still touches the blue line, so play goes on.</p>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 440 240" role="img" aria-label="Offside: both skates over the blue line before the puck">
+            <rect class="cu-ice" x="0" y="0" width="440" height="240" rx="18"/>
+            <rect x="178" y="0" width="22" height="240" fill="var(--rink-blue)"/>
+            <text x="420" y="34" text-anchor="end">offensive zone</text>
+            <line class="cu-trail" x1="40" y1="190" x2="128" y2="190"/>
+            <ellipse class="cu-puck" cx="144" cy="190" rx="13" ry="9"/>
+            <use href="#hk-skate" transform="translate(224 92) scale(1.4)"/>
+            <use href="#hk-skate" transform="translate(262 140) scale(1.4)"/>
+          </svg>
+          <p class="cu-v no">Offside</p>
+          <p class="cu-why">Both skates are over before the puck. Whistle, and a faceoff in the neutral zone.</p>
+        </figure>
+      </div>
+
       <div class="hk-call">
         <div>
           <h3 class="hk-sub violation">Icing</h3>
@@ -633,8 +737,8 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
         <figure class="hk-photo">
           <svg class="hk-dia hk-play" viewBox="0 0 640 272" role="img" aria-label="Icing: a shot from the defensive zone crosses the far goal line untouched">
             <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
-            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
-            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="35" y1="24.2" x2="35" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="24.2" x2="605" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
             <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
             <line x1="400" y1="3" x2="400" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.5"/>
             <line x1="320" y1="3" x2="320" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="3" opacity="0.5"/>
@@ -715,8 +819,8 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
             <rect x="3" y="3" width="634" height="266" rx="90" class="hk-sheet" fill="none" stroke="rgba(237,234,225,.28)" stroke-width="2"/>
 
             <!-- goal lines -->
-            <line x1="35" y1="3" x2="35" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
-            <line x1="605" y1="3" x2="605" y2="269" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="35" y1="24.2" x2="35" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
+            <line x1="605" y1="24.2" x2="605" y2="247.8" stroke="var(--ice)" stroke-opacity=".55" stroke-width="2"/>
 
             <!-- blue lines -->
             <line x1="240" y1="3" x2="240" y2="269" stroke="var(--gold)" stroke-width="3" opacity="0.75"/>
@@ -1066,19 +1170,36 @@ body[data-page="hockey"] #signals + #gear > .panel__in{padding-top:clamp(20px,3v
 <!-- Load order: content, roles and the URL map, then the engine.
      Plain scripts, not modules, so a page can be opened straight
      from disk without a local server. -->
-<script src="js/data.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/routes.js"></script>
-<script src="js/core.js"></script>
-<script src="js/live-games.js"></script>
-<script src="js/avatar.js"></script>
-<script src="js/deck.js"></script>
-<script src="js/views.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/app.js"></script>
-<!-- Hockey 101 only: the 3D ice machine -->
-<script src="js/three.min.js"></script>
-<script src="js/zamboni.js"></script>
+<script src="js/data.js?v=b9031f77"></script>
+<script src="js/auth.js?v=e589498f"></script>
+<script src="js/routes.js?v=72084fba"></script>
+<script src="js/core.js?v=93c9b1f1"></script>
+<script src="js/live-games.js?v=eb247a68"></script>
+<script src="js/avatar.js?v=a87dde64"></script>
+<script src="js/deck.js?v=900d82d3"></script>
+<script src="js/views.js?v=970012dd"></script>
+<script src="js/admin.js?v=4f38dbc6"></script>
+<script src="js/app.js?v=673c15f0"></script>
+<!-- Hockey 101 only: the 3D ice machine. three.min.js is 650 KB, so it and
+     zamboni.js are fetched only when the block is about a screen and a half
+     away; a reader who never scrolls that far never downloads them. -->
+<script>
+(function(){
+  var zam = document.getElementById('zam');
+  if (!zam) return;
+  function add(src, then){
+    var s = document.createElement('script');
+    s.src = src; s.onload = then || null;
+    document.body.appendChild(s);
+  }
+  function load(){ add('js/three.min.js?v=925c19dd', function(){ add('js/zamboni.js?v=ee039537'); }); }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function(es){
+    if (es.some(function(e){ return e.isIntersecting; })) { io.disconnect(); load(); }
+  }, {rootMargin: '150% 0px'});
+  io.observe(zam);
+})();
+</script>
 <script>
 /* Hockey 101 page behaviour: rail, zones, positions, gear.
    Scoped so nothing leaks next to the site's own globals. */
@@ -1248,5 +1369,6 @@ updatePlays();
   els.forEach(el=>{el.classList.add('armed');io.observe(el);});
 })();
 </script>
+<script src="js/christmas.js?v=2c04855e"></script>
 </body>
 </html>

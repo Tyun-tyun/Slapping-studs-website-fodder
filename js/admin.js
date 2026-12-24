@@ -83,7 +83,7 @@
      falls through into "Everything else" rather than vanishing. */
   var AREAS = [
     ["News and announcements", ["news","announcements","archive"]],
-    ["Team and people",        ["players","staff","board","signups"]],
+    ["Team and people",        ["players","staff","board"]],
     ["Games and results",      ["events","games","pastgames","standings",
                                 "gamesheets","sheetgoals","sheetpens","sheetlineup"]],
     ["Training and kit",       ["sessions","kit","steps","gear","rules","comps"]],
@@ -100,7 +100,6 @@
     players:"The roster on players.html, grouped by position.",
     staff:"Listed after the roster.",
     board:"Shown on about.html and used by the contact form.",
-    signups:"Practice applications sent from join.html.",
     events:"The calendar on the home page and on games.html.",
     games:"This season's fixtures and results.",
     pastgames:"Fixtures from earlier seasons.",
@@ -175,7 +174,7 @@
     var placed = {}, html = "";
     AREAS.forEach(function(a){
       a[1].forEach(function(k){ placed[k] = true; });   // admin-only ones stay out of "Everything else" too
-      var keys = a[1].filter(function(k){ return !!S.schema[k] && (k !== "pointsrule" || S.isAdmin()); });
+      var keys = a[1].filter(function(k){ return !!S.schema[k] && k !== "sessions" && (k !== "pointsrule" || S.isAdmin()); });   /* sessions: edited in the Google Sheet */
       if(!keys.length) return;
       keys.forEach(function(k){ placed[k] = true; });
       html += group(a[0], keys.map(item));
@@ -357,8 +356,6 @@
     games:      [["Fixture",["date","team","fixture","venue"]],["Result",["result","outcome"]]],
     pastgames:  [["Fixture",["season","date","team","fixture","venue"]],["Result",["result","outcome"]]],
     standings:  [["Team",["div","pos","team","us"]],["Record",["gp","w","otw","l","gd","pts"]]],
-    signups:    [["Applicant",["name","email","study","experience"]],
-                 ["Request",["session","note","date","status"]]],
     chapters:   [["Chapter",["yr","kicker","nav","h"]],
                  ["Text",["lead","body","quote"]],
                  ["Photo",["cap","img","credit","creditUrl","shots","media"]]],
@@ -439,11 +436,29 @@
             return '<option value="'+esc(o)+'"'+(String(val)===o?" selected":"")+'>'+(o?esc(o):"—")+'</option>';
           }).join("")+'</select></div>';
       }
+      if(type === "player"){
+        var pl = C().players.slice().sort(function(x,y){ return x.name.localeCompare(y.name); });
+        return '<div class="dwfield">'+head+'<select id="f-'+esc(key)+'" name="'+esc(key)+'" data-pick-player>'+
+          '<option value="">— not picked, type a name below —</option>'+
+          pl.map(function(p){
+            return '<option value="'+esc(p.id)+'"'+(String(val)===p.id?" selected":"")+'>'+esc(p.name)+' · '+esc(p.team)+(p.no ? ' #'+esc(p.no) : '')+'</option>';
+          }).join("")+'</select></div>';
+      }
       if(type === "textarea")
         return '<div class="dwfield">'+head+'<textarea id="f-'+esc(key)+'" name="'+esc(key)+'" rows="5">'+esc(val)+'</textarea></div>';
       return '<div class="dwfield">'+head+'<input id="f-'+esc(key)+'" name="'+esc(key)+'" type="text" value="'+esc(val)+'"></div>';
     }
   };
+
+  /* picking a player in the board form fills in the name; the
+     avatar on the public card follows the pick (pid) */
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if(!t || !t.matches || !t.matches("[data-pick-player]")) return;
+    var p = C().players.filter(function(x){ return x.id === t.value; })[0];
+    var nm = $("#f-name");
+    if(p && nm) nm.value = p.name;
+  });
 
   /* ---------------- the photo control -----------------------
      One picture per record, stored in the slot the public pages

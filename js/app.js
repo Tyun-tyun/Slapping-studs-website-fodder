@@ -44,16 +44,6 @@
     S.state.openAlbum = S.query("album") || null;
   }
 
-  /* The sign-up form is on two pages now, and on the home page it
-     sits half way down — so after sending, or after asking for a
-     blank one, put the part that changed on screen instead of
-     throwing the reader back to the top of the document. */
-  function showJoin(sel){
-    var el = $(sel);
-    if(el && el.scrollIntoView) el.scrollIntoView({block:"start", behavior:"smooth"});
-    else window.scrollTo(0,0);
-  }
-
   S.markNav = function(){
     var current = document.body.dataset.nav || "";
     $$(".navitem").forEach(function(n){
@@ -189,10 +179,6 @@
         case "console":  location.href = S.url("admin"); return;
         case "reset":    S.reset(); S.renderAll(); S.toast("Demo content reset"); return;
         case "export":   S.exportJSON(); return;
-        case "joinagain":
-          S.state.joinSent = null; S.renderJoin();
-          showJoin("#joinform");
-          return;
         case "newrecord":
           S.openDrawer(S.schema[S.state.adTab] ? S.state.adTab : "news", null);
           return;
@@ -360,35 +346,6 @@
       var acc = S.accounts.filter(function(a){ return a.email === email && a.pw === pw; })[0];
       if(acc){ $("#si-msg").textContent = ""; S.signIn(acc.role); }
       else $("#si-msg").textContent = "No account matches that e-mail and password.";
-    });
-
-    /* Membership application. In the demo it is filed straight
-       into the sign-ups collection, which is what the board sees
-       in the admin console. On a real site the form posts to the
-       back end and this handler goes away. */
-    var join = $("#joinformel");
-    if(join) join.addEventListener("submit", function(e){
-      e.preventDefault();
-      var rec = {
-        id: S.uid(),
-        name:       $("#j-name").value.trim(),
-        email:      $("#j-email").value.trim(),
-        study:      $("#j-study").value,
-        experience: $("#j-exp").value,
-        session:    $("#j-session").value,
-        note:       $("#j-note").value.trim(),
-        date: new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"}),
-        status: "new"
-      };
-      if(!rec.name || !rec.email){ S.toast("Name and e-mail are required"); return; }
-      S.state.content.signups.unshift(rec);
-      S.save();
-      S.state.joinSent = rec;
-      S.renderJoin();
-      S.renderAdminNav();
-      join.reset();
-      showJoin("#joindone");
-      S.toast("Sent to the board");
     });
   }
 

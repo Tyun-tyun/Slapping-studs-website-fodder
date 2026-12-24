@@ -8,6 +8,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>History &mdash; The Slapping Studs</title>
 <meta name="description" content="The story of SIJHV The Slapping Studs, student ice hockey at the University of Twente since 1982 - era by era.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Slapping Studs">
+<meta property="og:title" content="History &mdash; The Slapping Studs">
+<meta property="og:description" content="The story of SIJHV The Slapping Studs, student ice hockey at the University of Twente since 1982 - era by era.">
+<meta property="og:image" content="https://slappingstuds.nl/assets/icons/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
@@ -17,15 +28,15 @@
      components - the same system worked on paper - and not an
      override of the first. deck.css is last of the layout files
      because it is the one that decides how a section is sized. -->
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/grid.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/paper.css">
-<link rel="stylesheet" href="css/deck.css">
-<link rel="stylesheet" href="css/admin.css">
-<link rel="stylesheet" href="css/hero-puck.css">
+<link rel="stylesheet" href="css/tokens.css?v=cd3b03c5">
+<link rel="stylesheet" href="css/base.css?v=1e9a4dd3">
+<link rel="stylesheet" href="css/grid.css?v=86d5ff26">
+<link rel="stylesheet" href="css/layout.css?v=6d41bc0e">
+<link rel="stylesheet" href="css/components.css?v=b5acc45a">
+<link rel="stylesheet" href="css/paper.css?v=ee25d7f4">
+<link rel="stylesheet" href="css/deck.css?v=97e2cba0">
+<link rel="stylesheet" href="css/admin.css?v=87ce0179">
+<link rel="stylesheet" href="css/hero-puck.css?v=27b5a303">
 <!-- ===== /SHARED HEAD ===== -->
 
 <!-- ===== PAGE-LOCAL STYLES - History only =====
@@ -107,21 +118,7 @@ body[data-page="history"] .phcredit{font-size:var(--hi-small);color:#fff;backgro
   .hi-era.textonly{grid-template-areas:"head" "copy"}
   .hi-era.wide .hi-fig .ph{aspect-ratio:3/2}
 }
-
-/* ---------- closing ----------
-   The send-off stays on paper like the chapters, one tone step
-   down (bone3 against the chapters' bone) so the page lands. */
-body[data-page="history"] .hi-close.bone{background:var(--bone3)}
-.hi-close .hi-fig{margin:0}
-.hi-close .hi-fig .ph{aspect-ratio:16/8}
-.hi-close .hi-fig figcaption{font-size:var(--hi-small);line-height:1.5;color:var(--ink-m);margin-top:12px;max-width:62ch}
-.hi-close-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,4vw,64px);align-items:start;margin-top:clamp(40px,5vw,64px)}
-.hi-close .quote{font-size:var(--hi-d2);color:var(--ink);margin:0}
-.hi-close .quote em{font-style:normal;color:var(--gold-d)}
-.hi-close .body{margin:0 0 26px}
-.hi-close .formnote{font-family:"Archivo",sans-serif;font-size:var(--hi-small);margin-top:40px}
 body[data-page="history"] .btn{font-size:17px}
-@media (max-width:820px){.hi-close-row{grid-template-columns:minmax(0,1fr);row-gap:24px}.hi-close .hi-fig .ph{aspect-ratio:3/2}}
 
 /* ---------- paper: the scene, on the same bone ground as Games and Stats ----------
    The puck keeps its dark faces and its lettering (css/hero-puck.css is
@@ -201,11 +198,6 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
   .hi-era.wide{grid-template-areas:"head . ." "fig . copy"}
   .hi-era.textonly{grid-template-areas:"head . copy"}
   .hi-era.wide .hi-fig .ph{aspect-ratio:3/2}
-  body[data-page="history"] .hi-close .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--hi-gut) minmax(0,1fr);align-items:start}
-  body[data-page="history"] .hi-close .hi-fig{grid-column:1;grid-row:1}
-  body[data-page="history"] .hi-close .hi-fig .ph{aspect-ratio:3/2}
-  body[data-page="history"] .hi-close .hi-close-row{grid-column:3;grid-row:1;grid-template-columns:minmax(0,1fr);row-gap:24px;margin-top:0}
-  body[data-page="history"] .hi-close .formnote{grid-column:1;grid-row:2}
 
 }
 /* a phone: one column, and a plain band behind the pinned puck so nothing shows through it */
@@ -321,6 +313,7 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
 .hi-era.t3 .hi-voice p.v.big{color:var(--ink)}
 .hi-voice p.v.add{font-size:17px;color:var(--ink-m)}
 </style>
+<link rel="stylesheet" href="css/christmas.css?v=be8abe55">
 </head>
 <!-- data-page  = which document this is; js/routes.js maps it to a URL
      data-nav   = which top-level nav item lights up -->
@@ -540,26 +533,6 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
     <div id="hieras"></div>
   </div>
 </div>
-<!-- The send-off: the squad as it is now, on the same dark ground the
-     chapters run on, one tone step down so the page ends instead of
-     opening a second, white page. -->
-<section class="panel bone on-bone hi-close" id="today" data-label="Today">
-  <div class="panel__in">
-    <div class="wrap">
-      <figure class="hi-fig">
-        <div class="ph" data-slot="history:today" data-img="assets/photos/hero-squad-2026.jpg" data-ph="The squad, season 2025–26"></div>
-        <figcaption>The Slapping Studs, season 2025–26. Our own team photo.</figcaption>
-      </figure>
-      <div class="hi-close-row">
-        <p class="disp quote" data-ed="hi.quote">Same rink, same jersey, <em>a new team every September.</em></p>
-        <div>
-          <p class="body" data-ed="hi.close">Forty-four seasons on, new members still arrive the same way: no tryout, no experience asked for, an introduction practice and a borrowed set of gear.</p>
-          <a class="btn" href="players.html">See the current roster</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 </div>
 </main>
 
@@ -590,17 +563,17 @@ body[data-page="history"] .hp .hp-back{transform:rotateX(180deg) translateZ(50px
 <!-- Load order: content, roles and the URL map, then the engine.
      Plain scripts, not modules, so a page can be opened straight
      from disk without a local server. -->
-<script src="js/data.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/routes.js"></script>
-<script src="js/core.js"></script>
-<script src="js/live-games.js"></script>
-<script src="js/avatar.js"></script>
-<script src="js/deck.js"></script>
-<script src="js/views.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/app.js"></script>
-<script src="js/hero-puck.js"></script>
+<script src="js/data.js?v=b9031f77"></script>
+<script src="js/auth.js?v=e589498f"></script>
+<script src="js/routes.js?v=72084fba"></script>
+<script src="js/core.js?v=93c9b1f1"></script>
+<script src="js/live-games.js?v=eb247a68"></script>
+<script src="js/avatar.js?v=a87dde64"></script>
+<script src="js/deck.js?v=900d82d3"></script>
+<script src="js/views.js?v=970012dd"></script>
+<script src="js/admin.js?v=4f38dbc6"></script>
+<script src="js/app.js?v=673c15f0"></script>
+<script src="js/hero-puck.js?v=8470ce63"></script>
 <script>
 /* History page behaviour: builds the chapters from the `chapters`
    collection (js/data.js, editable in the admin console). They are
@@ -719,6 +692,31 @@ function build(){
            head + fig + copy + tools(c.id) + "</article>";
   }).join("");
 }
+
+/* a long year label ("Today") is set as large as its half of the page will hold:
+   the puck takes the middle, so the word must never run under it */
+function fitYears(){
+  document.querySelectorAll(".hi-era .hi-year").forEach(y => {
+    const room = y.parentElement && y.parentElement.clientWidth;
+    y.style.fontSize = "";
+    if (!room) return;
+    const need = y.scrollWidth;
+    if (need > room) y.style.fontSize = (parseFloat(getComputedStyle(y).fontSize) * room / need * 0.96).toFixed(1) + "px";
+  });
+}
+(function(){
+  let t = 0;
+  const run = () => { cancelAnimationFrame(t); t = requestAnimationFrame(fitYears); };
+  addEventListener("resize", run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(run);
+    const watch = () => document.querySelectorAll(".hi-era .hi-head").forEach(h => ro.observe(h));
+    new MutationObserver(watch).observe(document.getElementById("hieras") || document.body, {childList:true});
+    watch();
+  }
+  addEventListener("load", run);
+})();
 
 /* ---------- the puck follows the chapters ----------
    The puck is pinned at the top of the page (see "the pinned puck" in the
@@ -912,5 +910,6 @@ S.renderChapters = function(){ if (orig) orig.apply(this, arguments); build(); w
 if (S.state && S.state.content) { build(); if (S.applyPhotos) S.applyPhotos(); watchReveals(); markPeriods(); puckSync(true); followHash(); }
 })(window.Studs);
 </script>
+<script src="js/christmas.js?v=2c04855e"></script>
 </body>
 </html>

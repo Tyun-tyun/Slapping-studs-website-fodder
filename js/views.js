@@ -573,7 +573,7 @@
         }).join("")+'</div>'+
         '<div class="tkt__bar">'+blk(t.g1,t.t1)+blk(t.g2,t.t2)+'</div>'+
         (lenNote ? '<p class="tkt__note">'+esc(lenNote)+'</p>' : "")+
-        tools("sessions",t.id)+'</div>';
+        '</div>';   /* no edit tools: the times come from the Google Sheet (live-training.js) */
     }).join("");
 
     /* the checklist: an empty box for what you bring, a ticked one
@@ -1054,13 +1054,14 @@
       /* no league tables are published: the strip shows each squad's
          record this season, counted from the real results instead */
       if(!(C().standings||[]).length){
-        var sq = ["Studs 1","Studs 2","Stallions","Cadets"];
+        var sq = []; (C().games||[]).forEach(function(g){ if(g.team && sq.indexOf(g.team) < 0) sq.push(g.team); });
+        sq.sort(function(a,b){ var o=["Studs 1","Studs 2","Stallions","Cadets"], x=o.indexOf(a), y=o.indexOf(b); return (x<0?9:x)-(y<0?9:y) || (a<b?-1:1); });
         $("#compstrip").innerHTML = sq.map(function(t){
           var gs = (C().games||[]).filter(function(g){ return g.team===t && /\d\s*[–-]\s*\d/.test(g.result); });
           if(!gs.length) return "";
           var w = gs.filter(function(g){return g.outcome==="w";}).length,
               l = gs.filter(function(g){return g.outcome==="l";}).length;
-          var d = gs.filter(function(g){return g.outcome==="d";}).length;
+          var d = gs.length - w - l;
           return statTile(t, w+"–"+l+(d ? "–"+d : ""), gs.length+" played this season");
         }).join("");
         return;
@@ -1088,14 +1089,13 @@
 
     var rows = C().pastgames.filter(function(g){ return sel==="all" || g.season===sel; });
     $("#pastgamesbody").innerHTML = rows.length ? rows.map(function(g){
-      return trOpen(g)+'<td class="num">'+esc(g.season)+'</td><td class="num">'+esc(g.date)+'</td>'+
+      return trOpen(g)+'<td class="num">'+esc(g.date)+'</td>'+
         '<td class="num">'+esc(g.team)+'</td><td class="name">'+esc(g.fixture)+'</td>'+
-        '<td class="num">'+esc(g.venue)+'</td>'+
         '<td class="res '+esc(g.outcome)+'">'+esc(g.result)+'</td>'+
         '<td class="num">'+sheetCell(g)+
         (S.can("console.use")?' <span class="rowacts" style="display:inline-flex;margin-left:8px"><button data-edit="pastgames:'+g.id+'">Edit</button></span>':'')+'</td>'+
         '</tr>';
-    }).join("") : '<tr><td colspan="7" class="name">No games recorded for this season yet.</td></tr>';
+    }).join("") : '<tr><td colspan="5" class="name">No games recorded for this season yet.</td></tr>';
 
     /* Won / lost / drawn for whatever is on screen */
     var w = rows.filter(function(g){return g.outcome==="w";}).length;
@@ -1112,40 +1112,55 @@
   /* The table is on the archive page, the rail beside the news
      feed. Same data, two pages. */
   S.renderArchive = function(){
-    /* archive.html lists each season as a row: the season large, the
-       main story as its headline, the post count and tags under it. */
-    if($("#archivelist")) $("#archivelist").innerHTML = C().archive.map(function(a){
-      return '<div class="arow" data-item>'+
+    /* One row per season, counted from the real results the club
+       publishes (pastgames + this season's games). The club keeps no
+       news archive we can read, so there is no post count here. */
+    var rows = {};
+    function add(season, g){
+      var r = rows[season] || (rows[season] = {season:season, n:0, w:0, l:0, d:0, gf:0, ga:0});
+      r.n++;
+      if(g.outcome==="w") r.w++; else if(g.outcome==="l") r.l++; else if(/^\d+\u2013\d+/.test(g.result||"")) r.d++;
+    }
+    (C().pastgames||[]).forEach(function(g){ if(g.season) add(g.season, g); });
+    var cur = (C().games||[]).filter(function(g){ return /^\d+\u2013\d+/.test(g.result||""); });
+    if(cur.length){
+      var y = new Date().getFullYear(), m = new Date().getMonth();
+      var start = m >= 6 ? y : y-1;
+      var label = start+"\u2013"+String(start+1).slice(2);
+      cur.forEach(function(g){ add(label, g); });
+    }
+    var A = Object.keys(rows).map(function(k){ return rows[k]; })
+      .sort(function(p,q){ return q.season < p.season ? -1 : 1; });
+
+    if($("#archivelist")) $("#archivelist").innerHTML = A.map(function(a){
+      return '<div class="arow">'+
         '<div class="arseason">'+esc(a.season)+'</div>'+
         '<div class="arbody">'+
-          '<h3 class="arhl">'+esc(a.highlight)+'</h3>'+
-          '<p class="armeta"><b>'+esc(a.posts)+' posts</b>'+(a.tags ? ' &middot; '+esc(a.tags) : '')+'</p>'+
-        '</div>'+tools("archive",a.id)+'</div>';
+          '<h3 class="arhl">'+a.n+' games played</h3>'+
+          '<p class="armeta"><b>'+a.w+' won</b> &middot; '+a.d+' drawn &middot; '+a.l+' lost</p>'+
+        '</div></div>';
     }).join("");
-    if($("#archivebody")) $("#archivebody").innerHTML = C().archive.map(function(a){
-      return '<tr><td class="num">'+esc(a.season)+'</td><td class="num">'+esc(a.posts)+'</td>'+
-        '<td class="name">'+esc(a.highlight)+'</td><td class="num">'+esc(a.tags)+
-        (S.can("console.use")?' <span class="rowacts" style="display:inline-flex;margin-left:8px"><button data-edit="archive:'+a.id+'">Edit</button></span>':'')+
-        '</td></tr>';
+    if($("#archivebody")) $("#archivebody").innerHTML = A.map(function(a){
+      return '<tr><td class="num">'+esc(a.season)+'</td><td class="num">'+a.n+'</td>'+
+        '<td class="name">'+a.w+' won</td><td class="num">'+a.d+' drawn &middot; '+a.l+' lost</td></tr>';
     }).join("");
 
     if($("#arsummary")){
-      var A = C().archive.slice(), total = 0, best = null;
-      A.forEach(function(a){ var n = parseInt(a.posts,10)||0; total += n; if(!best || n > best.n) best = {n:n, a:a}; });
-      var last = A.length ? A[0] : null, first = A.length ? A[A.length-1] : null;
+      var total = 0, best = null;
+      A.forEach(function(a){ total += a.n; if(!best || a.n > best.n) best = a; });
+      var last = A[0], first = A[A.length-1];
       $("#arsummary").innerHTML =
         statTile("Seasons", A.length, first && last ? first.season+" \u2013 "+last.season : "no seasons yet")+
-        statTile("Posts", total, "in the archive")+
-        statTile("Busiest season", best ? best.a.season : "\u2014", best ? best.n+" posts" : "")+
-        statTile("Latest", last ? last.season : "\u2014", last ? last.highlight : "");
+        statTile("Games", total, "in the archive")+
+        statTile("Busiest season", best ? best.season : "\u2014", best ? best.n+" games" : "");
     }
 
-    if($("#archiverail")) $("#archiverail").innerHTML = C().archive.map(function(a){
+    if($("#archiverail")) $("#archiverail").innerHTML = A.map(function(a){
       return '<a class="ev" href="'+S.url("archive")+'">'+
         '<div class="evd"><div class="dd">'+esc(String(a.season).slice(5))+'</div>'+
         '<div class="mm">\''+esc(String(a.season).slice(2,4))+'</div></div>'+
         '<div><div class="evt">Season '+esc(a.season)+'</div>'+
-        '<div class="evs">'+esc(a.posts)+' posts</div></div></a>';
+        '<div class="evs">'+a.n+' games</div></div></a>';
     }).join("");
   };
 
@@ -1351,7 +1366,7 @@
 
     if(!$("#trainmember")) return;
     $("#trainmember").innerHTML = S.can("view.calendar") ?
-      '<p class="trjoin__note"><strong>Your next sessions</strong> &mdash; Mon 20:30, Wed 21:30, IJsbaan Twente. Fri 21:15 on the 1st, 3rd and 5th Friday. <a href="'+S.url("pictures")+'">Add to calendar</a></p>' :
+      '<p class="trjoin__note"><strong>Your next sessions</strong> &mdash; '+esc(S.sessionsLine ? S.sessionsLine(C().sessions) : "")+', IJsbaan Twente. <a href="'+S.url("pictures")+'">Add to calendar</a></p>' :
       '<p class="trjoin__note">Exact training times and rink addresses are shown to signed-in members. <a href="'+S.url("signin")+'">Sign in</a></p>';
   };
 
@@ -1359,7 +1374,7 @@
   S.renderBoard = function(){
     if(!$("#boardgrid")) return;
     $("#boardgrid").innerHTML = C().board.map(function(b){
-      return '<div class="bm" data-item><div class="bav">'+S.avatarSVG({id:b.id,name:b.name},{staff:true})+'</div>'+
+      return '<div class="bm" data-item><div class="bav">'+S.avatarSVG({id:b.pid||b.id,name:b.name},{staff:true})+'</div>'+
         '<div class="bmb"><div class="br">'+esc(b.role)+'</div>'+
         '<div class="bn">'+esc(b.name)+'</div>'+
         (b.why ? '<p class="bw">'+esc(b.why)+'</p>' : '')+
@@ -1487,57 +1502,6 @@
       (shown.length ? "" : '<div class="gatemsg" style="margin-top:20px"><p>No albums in this section yet.</p></div>');
   };
 
-  /* ---------------- sign-up page ---------------------------- */
-  S.renderJoin = function(){
-    if(!$("#joinform")) return;
-    var sent = S.state.joinSent;
-    $("#joinform").style.display = sent ? "none" : "";
-    $("#joindone").innerHTML = sent ?
-      '<div class="donebox">'+
-      '<h2 class="disp d3" style="margin:0 0 18px">Thanks, '+esc(String(sent.name).split(" ")[0])+' &mdash; received</h2>'+
-      '<p class="body">Your request is with the board. Someone will mail <strong style="color:var(--bone)">'+esc(sent.email)+
-      '</strong> within a few days with the date, what to bring, and where to meet at the rink.</p>'+
-      '<dl class="summary">'+
-        '<div><dt>Session</dt><dd>'+esc(sent.session)+'</dd></div>'+
-        '<div><dt>Experience</dt><dd>'+esc(sent.experience)+'</dd></div>'+
-        '<div><dt>Status</dt><dd>'+esc(sent.study)+'</dd></div>'+
-      '</dl>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:26px">'+
-      '<a class="btn btn-sm" href="'+S.url("hockey")+'">Read up on the game first</a>'+
-      '<button class="btn btn-sm" data-act="joinagain">Send another</button></div>'+
-      '</div>' : "";
-  };
-
-  /* ---------------- home sidebar rails ----------------------
-     Signed out this slot is the conversion, not a login box:
-     someone reading the news feed is a potential member, and
-     "sign in" means nothing to them. */
-  S.renderMemberRail = function(){
-    if(!$("#memberrail")) return;
-    var s = S.state.session;
-    $("#memberrail").innerHTML = s ?
-      '<div class="rail dark">'+
-      '<div class="railhead"><span class="mono">Your team</span>'+
-      '<span class="mono" style="color:var(--ice)">'+esc(s.sub)+'</span></div>'+
-      '<div class="ev"><div class="evd"><div class="dd">18</div><div class="mm">Apr</div></div>'+
-      '<div><div class="evt">You are on the sheet</div>'+
-      '<div class="evs">Studs 2 vs. Enschede Lions · <span class="tag home">Home</span></div></div></div>'+
-      '<div class="ev"><div class="evd"><div class="dd">2</div><div class="mm">unread</div></div>'+
-      '<div><div class="evt">Board messages</div>'+
-      '<div class="evs">Campus Card renewal · BBQ headcount</div></div></div></div>'
-      :
-      '<div class="rail joinrail">'+
-      '<div class="railhead"><span class="mono">Want to join?</span>'+
-      '<span class="mono">Free</span></div>'+
-      '<div class="joinbody">'+
-      '<p class="joinlead">Two free introduction practices a year. Skates, stick and full gear are waiting at the rink.</p>'+
-      '<ul class="joinlist">'+
-      '<li>No experience needed</li><li>Nothing to bring but sports clothes</li>'+
-      '<li>Open to UT, Saxion and non-students</li></ul>'+
-      '<a class="tlink joinmore" href="'+S.url("training")+'">How it works</a>'+
-      '</div></div>';
-  };
-
   /* ---------------- header nav ------------------------------
      Rendered rather than written into each document, because the
      Drafts, Attendance and Admin items depend on who is signed in.
@@ -1550,7 +1514,6 @@
   S.renderNav = function(){
     if(!$("#nav")) return;
     var admin = S.can("console.use"), coach = S.can("roster.edit"), gallery = S.can("view.gallery");
-    var live = C().news.filter(function(n){ return n.status !== "draft"; }).length;
     var u = S.url, pic = S.picturesUrl, h = "";
 
     h += '<div class="navitem" data-nav="home"><a href="'+u("home")+'">Home</a></div>';
@@ -1560,21 +1523,21 @@
        and they would be unreachable from the header otherwise. */
     h += '<div class="navitem hasmenu" data-nav="about"><a href="'+u("about")+'">About us</a><div class="menu">'+
          '<a href="'+u("about")+'">The association</a>'+
-         '<a href="'+u("history")+'">History <i>1982&ndash;</i></a>'+
-         '<a href="'+u("news")+'">News <i>'+live+'</i></a>'+
-         '<a href="'+u("archive")+'">Archive <i>2010&ndash;26</i></a>'+
+         '<a href="'+u("history")+'">History</a>'+
+         '<a href="'+u("news")+'">News</a>'+
+         '<a href="'+u("archive")+'">Archive</a>'+
          (admin?'<a href="'+u("admin")+'">Drafts <span class="gate a">Admin</span></a>':'')+'</div></div>';
 
     h += '<div class="navitem hasmenu" data-nav="team"><a href="'+u("players")+'">Team</a><div class="menu">'+
-         '<a href="'+u("players")+'">Players &amp; rosters <i>'+C().players.length+'</i></a>'+
+         '<a href="'+u("players")+'">Players &amp; rosters</a>'+
          '<a href="'+u("training")+'">Training</a>'+
          '<a href="'+u("stats")+'">Stats</a>'+
          (coach?'<a href="'+u("players","staff")+'">Attendance <span class="gate c">Coach</span></a>':'')+'</div></div>';
 
     h += '<div class="navitem hasmenu" data-nav="games"><a href="'+u("games")+'">Games</a><div class="menu">'+
-         '<a href="'+u("games")+'">This season <i>'+C().games.length+'</i></a>'+
-         '<a href="'+u("pastgames")+'">Past seasons <i>'+C().pastgames.length+'</i></a>'+
-         '<a href="'+u("competitions")+'">Competitions <i>'+C().comps.length+'</i></a></div></div>';
+         '<a href="'+u("games")+'">This season</a>'+
+         '<a href="'+u("pastgames")+'">Past seasons</a>'+
+         '<a href="'+u("competitions")+'">Competitions</a></div></div>';
 
     h += '<div class="navitem hasmenu" data-nav="hockey"><a href="'+u("hockey")+'">Hockey</a><div class="menu">'+
          '<a href="'+u("hockey","what")+'">What is ice hockey</a></div></div>';
@@ -1645,6 +1608,16 @@
      Two sources, in order: an image uploaded through the site
      (content.images[slot]) or a file shipped with the project
      (data-img). In edit mode every slot grows a camera button. */
+  var photoSeen = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target;
+      if(el.dataset.lazy) el.style.backgroundImage = 'url("'+el.dataset.lazy+'")';
+      delete el.dataset.lazy;
+      photoSeen.unobserve(el);
+    });
+  }, {rootMargin: "100% 0px"}) : null;
+
   S.applyPhotos = function(){
     $$(".ph").forEach(function(el){
       var slot = el.dataset.slot;
@@ -1652,10 +1625,21 @@
       if(!src && el.dataset.img) src = el.dataset.img;
 
       if(src){
-        el.style.backgroundImage = 'url("'+src+'")';
+        /* a photo is fetched only when its slot comes within a
+           screen of the viewport, so a long page (history) does
+           not download every chapter photo up front */
+        if(photoSeen && el.style.backgroundImage !== 'url("'+src+'")'){
+          el.dataset.lazy = src;
+          photoSeen.unobserve(el);
+          photoSeen.observe(el);
+        }else if(!photoSeen){
+          el.style.backgroundImage = 'url("'+src+'")';
+        }
         el.classList.add("has-photo");
       }else{
         el.style.backgroundImage = "";
+        delete el.dataset.lazy;
+        if(photoSeen) photoSeen.unobserve(el);
         el.classList.remove("has-photo");
       }
 
@@ -1696,8 +1680,6 @@
     S.renderBoard();
     S.renderAlbums();
     S.renderSignin();
-    S.renderMemberRail();
-    S.renderJoin();
     S.renderAdminNav();
     S.renderAdminBody();
     if(S.renderLK) S.renderLK();

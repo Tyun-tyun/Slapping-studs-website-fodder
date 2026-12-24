@@ -149,9 +149,6 @@ main > .panel.pagehead:first-child .panel__in{
 .phead .eyebrow{margin:0 0 10px}
 .phead h2{margin:0}
 
-/* The rail is a mini window, not a second column of the page. */
-.panel .homeaside{display:flex;flex-direction:column;gap:14px}
-
 /* ---------------- history: the timeline ---------------------
    renderTimeline() now writes a real vertical timeline
    (<ol class="tline">), styled in css/components.css. The old
@@ -169,17 +166,6 @@ main > .panel.pagehead:first-child .panel__in{
    - that is what makes it a nav rather than a list. */
 .chapnav{align-items:stretch}
 .chapnav a{width:100%;box-sizing:border-box;justify-content:flex-start}
-
-/* ---------------- join ---------------------------------------
-   The map has to read as a map, not as a strip of texture above
-   an address. It is the only picture on the slide and the only
-   thing that tells a first-time visitor where any of this
-   happens, so it gets real height. */
-.panel#join .visitcard .ph{min-height:clamp(190px,26vh,300px)}
-.panel#join .visitcard{align-self:start}
-
-/* The note field is the one answer people write at length. */
-.panel#join #j-note{min-height:104px;resize:vertical}
 
 /* ---------------- news as pictures (home) -------------------
    Each post is a photograph. A gradient lifts off the bottom edge

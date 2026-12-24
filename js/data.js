@@ -165,253 +165,21 @@ window.Studs.seed = {
     {id:"g6",date:"22.02.26",team:"Studs 1",fixture:"Slapping Studs 1 — Slapping Studs 2",venue:"IJsbaan Twente",result:"5–3 W",outcome:"w"}
   ],
 
-  /* PLACEHOLDER — past results are not published anywhere we
-     could read them. Structure is real; fill from the club's
-     own records, season by season. */
-  pastgames:[
-    {id:"pg1",season:"2024–25",date:"29.03.25",team:"Studs 1",fixture:"Slapping Studs 1 — Zoetermeer Wild Panters",venue:"IJsbaan Twente",result:"3–2 W",outcome:"w"},
-    {id:"pg2",season:"2024–25",date:"15.03.25",team:"Stallions",fixture:"Loki Amsterdam — Slapping Studs",venue:"Jaap Eden, Amsterdam",result:"5–1 L",outcome:"l"},
-    {id:"pg3",season:"2024–25",date:"01.02.25",team:"Studs 2",fixture:"Slapping Studs 2 — OG Capitals Leeuwarden 6",venue:"IJsbaan Twente",result:"4–4 D",outcome:""},
-    {id:"pg4",season:"2023–24",date:"17.03.24",team:"Studs 1",fixture:"Blue Mountain Cougars Hoorn 3 — Slapping Studs 1",venue:"De Westfries, Hoorn",result:"2–6 W",outcome:"w"},
-    {id:"pg5",season:"2023–24",date:"03.02.24",team:"Stallions",fixture:"Slapping Studs — Slapstick Flyers Heerenveen",venue:"IJsbaan Twente",result:"2–3 L",outcome:"l"},
-    {id:"pg6",season:"2022–23",date:"11.03.23",team:"Studs 1",fixture:"NSK final round",venue:"Tilburg",result:"4th",outcome:""}
-  ],
+  /* Past results come from js/live-games.js (tools/sync-games.js). */
+  pastgames:[],
 
-  /* GAME SHEETS — rendered by game.html?id=<fixture id>.
-     One gamesheets record per published game, keyed by "game" =
-     the fixture's id in games[] or pastgames[]; the goals,
-     penalties and lineup live in their own flat collections so
-     the admin drawer can edit one row at a time.
 
-     PLACEHOLDER. Sheets exist for g6 (this season) and pg1–pg5 (the
-     archive); the NSK round pg6 has none. Studs names are the real
-     rosters from players[] above; opponents are shown as "CODE #no"
-     rather than invented people; every time, goal, penalty and stat
-     line is made up to show the layout and must be replaced from the
-     real game sheets. Referees on the archive sheets are literally
-     "Placeholder". Period splits must add up to hs / as. */
-  gamesheets:[
-    {id:"gs1",game:"g6",comp:"6th Division North · Game 14",
-     home:"Slapping Studs 1",away:"Slapping Studs 2",homeRec:"8–4–1",awayRec:"4–9–0",
-     hs:"5",as:"3",status:"FT",hp:"1-2-2",ap:"2-1-0",
-     date:"Sun 22 Feb 2026",faceoff:"20:30",venue:"IJsbaan Twente",refs:"De Vries · Hakkers",
-     star1:"Luca Patty",star1line:"2G 1A · 4 shots · won 8/11 draws",
-     star2:"Tiemen English",star2line:"18 saves on 21 · .857 SV%",
-     star3:"Charlotte van Mourik",star3line:"0G 2A · +3 · 21:04 on ice",
-     report:"Two goals down after a first period nobody wants to talk about, and then Patty decided the evening was going differently. Studs 2 travelled the length of the corridor with fifteen skaters and ran out of legs somewhere in the middle of the second; Studs 1 did not.\n\nNinety in the stands, all of them ours, half of them not sure who to cheer for."},
-    {id:"gs2",game:"pg1",comp:"6th Division North · 2024–25",
-     home:"Slapping Studs 1",away:"Zoetermeer Wild Panters",homeRec:"7–5–1",awayRec:"4–8–1",
-     hs:"3",as:"2",status:"FT",hp:"1-1-1",ap:"0-2-0",
-     date:"Sat 29 Mar 2025",faceoff:"20:30",venue:"IJsbaan Twente",refs:"Placeholder · Placeholder",
-     star1:"Iris Kouwenberg",star1line:"1G 0A · game winner",
-     star2:"Tiemen English",star2line:"24 saves on 26 · .923 SV%",
-     star3:"Luca Patty",star3line:"1G 1A · 5 shots",
-     report:"A one-goal game the whole way, settled on the power play with six minutes left."},
-    {id:"gs3",game:"pg2",comp:"5th Division North · 2024–25",
-     home:"Loki Amsterdam",away:"Striking Stallions",homeRec:"9–3–0",awayRec:"5–6–1",
-     hs:"5",as:"1",status:"FT",hp:"2-2-1",ap:"0-1-0",
-     date:"Sat 15 Mar 2025",faceoff:"19:15",venue:"Jaap Eden, Amsterdam",refs:"Placeholder · Placeholder",
-     star1:"Sylvio van Ditzhuyzen",star1line:"31 saves on 36",
-     star2:"Roman Tyunkin",star2line:"1G 0A · 4 shots",
-     star3:"Bas Pellen",star3line:"0G 1A · 24:10 on ice",
-     report:"Outshot from the first shift; the goal in the second was the one bright moment of a long bus ride home."},
-    {id:"gs4",game:"pg3",comp:"6th Division North · 2024–25",
-     home:"Slapping Studs 2",away:"OG Capitals Leeuwarden 6",homeRec:"3–7–0",awayRec:"4–6–0",
-     hs:"4",as:"4",status:"FT",hp:"1-2-1",ap:"2-1-1",
-     date:"Sat 1 Feb 2025",faceoff:"20:30",venue:"IJsbaan Twente",refs:"Placeholder · Placeholder",
-     star1:"Kylar de Boer",star1line:"1G 1A · 6 shots",
-     star2:"Kenzy Sanjaya",star2line:"1G 1A · +1",
-     star3:"Sean Lokerse",star3line:"27 saves on 31",
-     report:"Eight goals, four lead changes and a draw nobody on either bench was happy with."},
-    {id:"gs5",game:"pg4",comp:"6th Division North · 2023–24",
-     home:"Blue Mountain Cougars Hoorn 3",away:"Slapping Studs 1",homeRec:"5–7–0",awayRec:"8–4–0",
-     hs:"2",as:"6",status:"FT",hp:"1-0-1",ap:"2-2-2",
-     date:"Sun 17 Mar 2024",faceoff:"17:45",venue:"De Westfries, Hoorn",refs:"Placeholder · Placeholder",
-     star1:"Luca Patty",star1line:"2G 1A · 7 shots",
-     star2:"Charlotte van Mourik",star2line:"1G 1A · +4",
-     star3:"Branislav Javor",star3line:"19 saves on 21",
-     report:"The road win of the season. Two goals a period and never once behind."},
-    {id:"gs6",game:"pg5",comp:"5th Division North · 2023–24",
-     home:"Striking Stallions",away:"Slapstick Flyers Heerenveen",homeRec:"4–6–1",awayRec:"6–5–0",
-     hs:"2",as:"3",status:"FT",hp:"1-1-0",ap:"1-1-1",
-     date:"Sat 3 Feb 2024",faceoff:"20:30",venue:"IJsbaan Twente",refs:"Placeholder · Placeholder",
-     star1:"SFH #10",star1line:"2G 0A",
-     star2:"Kim Zwart",star2line:"1G 0A · 5 shots",
-     star3:"Sylvio van Ditzhuyzen",star3line:"28 saves on 31",
-     report:"Level twice, and then one bounce in the third that went the wrong way."}
-  ],
-  sheetgoals:[
-    {id:"sg1",game:"g6",per:"1",time:"04:12",team:"ST2",scorer:"Mark Tool",assists:"Kylar de Boer",sit:"EV",score:"0–1"},
-    {id:"sg2",game:"g6",per:"1",time:"11:47",team:"ST2",scorer:"Sef Theunissen",assists:"—",sit:"PP",score:"0–2"},
-    {id:"sg3",game:"g6",per:"1",time:"17:30",team:"ST1",scorer:"Luca Patty",assists:"Charlotte van Mourik, Daniel Simon",sit:"EV",score:"1–2"},
-    {id:"sg4",game:"g6",per:"2",time:"02:55",team:"ST1",scorer:"Daniel Simon",assists:"Charlotte van Mourik",sit:"PP",score:"2–2"},
-    {id:"sg5",game:"g6",per:"2",time:"09:18",team:"ST2",scorer:"Kylar de Boer",assists:"Kenzy Sanjaya",sit:"EV",score:"2–3"},
-    {id:"sg6",game:"g6",per:"2",time:"16:02",team:"ST1",scorer:"Luca Patty",assists:"Samuel Pozdech",sit:"EV",score:"3–3"},
-    {id:"sg7",game:"g6",per:"3",time:"07:41",team:"ST1",scorer:"Iris Kouwenberg",assists:"Luca Patty, Eva Bramer",sit:"EV",score:"4–3"},
-    {id:"sg8",game:"g6",per:"3",time:"19:12",team:"ST1",scorer:"Sean Berkenpas",assists:"—",sit:"EN",score:"5–3"},
-    {id:"sg9",game:"pg1",per:"1",time:"08:14",team:"ST1",scorer:"Luca Patty",assists:"Charlotte van Mourik",sit:"EV",score:"1–0"},
-    {id:"sg10",game:"pg1",per:"2",time:"05:40",team:"ZWP",scorer:"ZWP #9",assists:"ZWP #14",sit:"PP",score:"1–1"},
-    {id:"sg11",game:"pg1",per:"2",time:"12:02",team:"ST1",scorer:"Daniel Simon",assists:"Luca Patty, Eva Bramer",sit:"EV",score:"2–1"},
-    {id:"sg12",game:"pg1",per:"2",time:"18:55",team:"ZWP",scorer:"ZWP #21",assists:"—",sit:"EV",score:"2–2"},
-    {id:"sg13",game:"pg1",per:"3",time:"14:31",team:"ST1",scorer:"Iris Kouwenberg",assists:"Samuel Pozdech",sit:"PP",score:"3–2"},
-    {id:"sg14",game:"pg2",per:"1",time:"03:02",team:"LOK",scorer:"LOK #7",assists:"LOK #19",sit:"EV",score:"1–0"},
-    {id:"sg15",game:"pg2",per:"1",time:"15:48",team:"LOK",scorer:"LOK #11",assists:"LOK #7",sit:"PP",score:"2–0"},
-    {id:"sg16",game:"pg2",per:"2",time:"06:21",team:"LOK",scorer:"LOK #19",assists:"—",sit:"EV",score:"3–0"},
-    {id:"sg17",game:"pg2",per:"2",time:"10:05",team:"STA",scorer:"Roman Tyunkin",assists:"Kim Zwart, Bas Pellen",sit:"EV",score:"3–1"},
-    {id:"sg18",game:"pg2",per:"2",time:"17:40",team:"LOK",scorer:"LOK #7",assists:"LOK #11",sit:"EV",score:"4–1"},
-    {id:"sg19",game:"pg2",per:"3",time:"09:12",team:"LOK",scorer:"LOK #23",assists:"LOK #19",sit:"EN",score:"5–1"},
-    {id:"sg20",game:"pg3",per:"1",time:"02:47",team:"OGC",scorer:"OGC #12",assists:"OGC #4",sit:"EV",score:"0–1"},
-    {id:"sg21",game:"pg3",per:"1",time:"09:30",team:"ST2",scorer:"Kylar de Boer",assists:"Kenzy Sanjaya",sit:"EV",score:"1–1"},
-    {id:"sg22",game:"pg3",per:"1",time:"16:12",team:"OGC",scorer:"OGC #8",assists:"—",sit:"PP",score:"1–2"},
-    {id:"sg23",game:"pg3",per:"2",time:"04:55",team:"ST2",scorer:"Mark Tool",assists:"Sef Theunissen",sit:"PP",score:"2–2"},
-    {id:"sg24",game:"pg3",per:"2",time:"13:20",team:"ST2",scorer:"Kenzy Sanjaya",assists:"Kylar de Boer, Paul Harms",sit:"EV",score:"3–2"},
-    {id:"sg25",game:"pg3",per:"2",time:"19:01",team:"OGC",scorer:"OGC #12",assists:"OGC #8",sit:"EV",score:"3–3"},
-    {id:"sg26",game:"pg3",per:"3",time:"07:38",team:"ST2",scorer:"Wieland Nobel",assists:"Iris van Veldhuizen",sit:"EV",score:"4–3"},
-    {id:"sg27",game:"pg3",per:"3",time:"18:49",team:"OGC",scorer:"OGC #4",assists:"OGC #12",sit:"EV",score:"4–4"},
-    {id:"sg28",game:"pg4",per:"1",time:"05:10",team:"ST1",scorer:"Luca Patty",assists:"Daniel Simon",sit:"EV",score:"0–1"},
-    {id:"sg29",game:"pg4",per:"1",time:"11:33",team:"BMC",scorer:"BMC #16",assists:"BMC #5",sit:"EV",score:"1–1"},
-    {id:"sg30",game:"pg4",per:"1",time:"18:20",team:"ST1",scorer:"Charlotte van Mourik",assists:"Luca Patty",sit:"PP",score:"1–2"},
-    {id:"sg31",game:"pg4",per:"2",time:"03:48",team:"ST1",scorer:"Daniel Simon",assists:"Eva Bramer",sit:"EV",score:"1–3"},
-    {id:"sg32",game:"pg4",per:"2",time:"15:07",team:"ST1",scorer:"Sean Berkenpas",assists:"Iris Kouwenberg, Benthe Evers",sit:"EV",score:"1–4"},
-    {id:"sg33",game:"pg4",per:"3",time:"06:25",team:"ST1",scorer:"Luca Patty",assists:"Charlotte van Mourik",sit:"EV",score:"1–5"},
-    {id:"sg34",game:"pg4",per:"3",time:"12:50",team:"BMC",scorer:"BMC #5",assists:"BMC #16",sit:"PP",score:"2–5"},
-    {id:"sg35",game:"pg4",per:"3",time:"19:31",team:"ST1",scorer:"Iris Kouwenberg",assists:"—",sit:"EN",score:"2–6"},
-    {id:"sg36",game:"pg5",per:"1",time:"07:19",team:"STA",scorer:"Frank Lammers",assists:"Ruben Bralts",sit:"EV",score:"1–0"},
-    {id:"sg37",game:"pg5",per:"1",time:"13:44",team:"SFH",scorer:"SFH #10",assists:"SFH #27",sit:"EV",score:"1–1"},
-    {id:"sg38",game:"pg5",per:"2",time:"08:02",team:"SFH",scorer:"SFH #27",assists:"—",sit:"PP",score:"1–2"},
-    {id:"sg39",game:"pg5",per:"2",time:"16:36",team:"STA",scorer:"Kim Zwart",assists:"Roman Tyunkin, Casper Lastdrager",sit:"EV",score:"2–2"},
-    {id:"sg40",game:"pg5",per:"3",time:"14:58",team:"SFH",scorer:"SFH #10",assists:"SFH #6",sit:"EV",score:"2–3"}
-  ],
-  sheetpens:[
-    {id:"sp1",game:"g6",per:"1",time:"07:44",player:"ST2 · #88 Mark Tool",inf:"Tripping",min:"2:00"},
-    {id:"sp2",game:"g6",per:"1",time:"10:31",player:"ST1 · #19 Samuel Pozdech",inf:"Hooking",min:"2:00"},
-    {id:"sp3",game:"g6",per:"2",time:"01:20",player:"ST2 · #21 Kenzy Sanjaya",inf:"Slashing",min:"2:00"},
-    {id:"sp4",game:"g6",per:"2",time:"13:58",player:"ST1 · #26 Iris Kouwenberg",inf:"Too many players",min:"2:00"},
-    {id:"sp5",game:"g6",per:"3",time:"11:05",player:"ST2 · #18 Paul Harms",inf:"Roughing",min:"2+10"},
-    {id:"sp6",game:"pg1",per:"1",time:"11:20",player:"ST1 · #19 Samuel Pozdech",inf:"Hooking",min:"2:00"},
-    {id:"sp7",game:"pg1",per:"2",time:"04:58",player:"ST1 · #97 Emil Gravier",inf:"Tripping",min:"2:00"},
-    {id:"sp8",game:"pg1",per:"3",time:"13:10",player:"ZWP · #14",inf:"Slashing",min:"2:00"},
-    {id:"sp9",game:"pg2",per:"1",time:"14:30",player:"STA · #83 Joël Harms",inf:"Interference",min:"2:00"},
-    {id:"sp10",game:"pg2",per:"2",time:"02:11",player:"LOK · #11",inf:"Tripping",min:"2:00"},
-    {id:"sp11",game:"pg2",per:"3",time:"05:44",player:"STA · #40 Matthias Kruit",inf:"Roughing",min:"2:00"},
-    {id:"sp12",game:"pg3",per:"1",time:"15:02",player:"ST2 · #18 Paul Harms",inf:"Hooking",min:"2:00"},
-    {id:"sp13",game:"pg3",per:"2",time:"03:40",player:"OGC · #4",inf:"Tripping",min:"2:00"},
-    {id:"sp14",game:"pg3",per:"3",time:"10:15",player:"ST2 · #88 Mark Tool",inf:"Cross-checking",min:"2:00"},
-    {id:"sp15",game:"pg4",per:"1",time:"17:02",player:"BMC · #5",inf:"Holding",min:"2:00"},
-    {id:"sp16",game:"pg4",per:"3",time:"11:58",player:"ST1 · #66 Benthe Evers",inf:"Tripping",min:"2:00"},
-    {id:"sp17",game:"pg5",per:"2",time:"06:50",player:"STA · #61 Vito Böke",inf:"Slashing",min:"2:00"},
-    {id:"sp18",game:"pg5",per:"2",time:"12:15",player:"SFH · #6",inf:"Hooking",min:"2:00"},
-    {id:"sp19",game:"pg5",per:"3",time:"17:40",player:"STA · #10 Bas Pellen",inf:"Too many players",min:"2:00"}
-  ],
-  sheetlineup:[
-    {id:"sl01",game:"g6",side:"home",pos:"Goalies", no:"48",name:"Tiemen English",stat:"18/21"},
-    {id:"sl02",game:"g6",side:"home",pos:"Goalies", no:"45",name:"Branislav Javor",stat:"DNP"},
-    {id:"sl03",game:"g6",side:"home",pos:"Defense", no:"7", name:"Eva Bramer",stat:"0/1/0"},
-    {id:"sl04",game:"g6",side:"home",pos:"Defense", no:"19",name:"Samuel Pozdech",stat:"0/1/2"},
-    {id:"sl05",game:"g6",side:"home",pos:"Defense", no:"66",name:"Benthe Evers",stat:"0/0/0"},
-    {id:"sl06",game:"g6",side:"home",pos:"Defense", no:"97",name:"Emil Gravier",stat:"0/0/0"},
-    {id:"sl07",game:"g6",side:"home",pos:"Forwards",no:"8", name:"Luca Patty",stat:"2/1/0"},
-    {id:"sl08",game:"g6",side:"home",pos:"Forwards",no:"26",name:"Iris Kouwenberg",stat:"1/0/2"},
-    {id:"sl09",game:"g6",side:"home",pos:"Forwards",no:"44",name:"Daniel Simon",stat:"1/1/0"},
-    {id:"sl10",game:"g6",side:"home",pos:"Forwards",no:"68",name:"Charlotte van Mourik",stat:"0/2/0"},
-    {id:"sl11",game:"g6",side:"home",pos:"Forwards",no:"71",name:"Sean Berkenpas",stat:"1/0/0"},
-    {id:"sl12",game:"g6",side:"away",pos:"Goalies", no:"31",name:"Sean Lokerse",stat:"22/27"},
-    {id:"sl13",game:"g6",side:"away",pos:"Defense", no:"2", name:"Kira Khalil",stat:"0/0/0"},
-    {id:"sl14",game:"g6",side:"away",pos:"Defense", no:"18",name:"Paul Harms",stat:"0/0/12"},
-    {id:"sl15",game:"g6",side:"away",pos:"Defense", no:"88",name:"Mark Tool",stat:"1/0/2"},
-    {id:"sl16",game:"g6",side:"away",pos:"Defense", no:"0", name:"Sef Theunissen",stat:"1/0/0"},
-    {id:"sl17",game:"g6",side:"away",pos:"Forwards",no:"21",name:"Kenzy Sanjaya",stat:"0/1/2"},
-    {id:"sl18",game:"g6",side:"away",pos:"Forwards",no:"24",name:"Kylar de Boer",stat:"1/1/0"},
-    {id:"sl19",game:"g6",side:"away",pos:"Forwards",no:"27",name:"Iris van Veldhuizen",stat:"0/0/0"},
-    {id:"sl20",game:"g6",side:"away",pos:"Forwards",no:"58",name:"Roselieke Kuiken",stat:"0/0/0"},
-    {id:"sl21",game:"pg1",side:"home",pos:"Goalies",no:"48",name:"Tiemen English",stat:"24/26"},
-    {id:"sl22",game:"pg1",side:"home",pos:"Goalies",no:"45",name:"Branislav Javor",stat:"DNP"},
-    {id:"sl23",game:"pg1",side:"home",pos:"Defense",no:"7",name:"Eva Bramer",stat:"—"},
-    {id:"sl24",game:"pg1",side:"home",pos:"Defense",no:"19",name:"Samuel Pozdech",stat:"—"},
-    {id:"sl25",game:"pg1",side:"home",pos:"Defense",no:"66",name:"Benthe Evers",stat:"—"},
-    {id:"sl26",game:"pg1",side:"home",pos:"Defense",no:"97",name:"Emil Gravier",stat:"—"},
-    {id:"sl27",game:"pg1",side:"home",pos:"Forwards",no:"8",name:"Luca Patty",stat:"—"},
-    {id:"sl28",game:"pg1",side:"home",pos:"Forwards",no:"26",name:"Iris Kouwenberg",stat:"—"},
-    {id:"sl29",game:"pg1",side:"home",pos:"Forwards",no:"44",name:"Daniel Simon",stat:"—"},
-    {id:"sl30",game:"pg1",side:"home",pos:"Forwards",no:"68",name:"Charlotte van Mourik",stat:"—"},
-    {id:"sl31",game:"pg1",side:"home",pos:"Forwards",no:"71",name:"Sean Berkenpas",stat:"—"},
-    {id:"sl32",game:"pg2",side:"away",pos:"Goalies",no:"44",name:"Sylvio van Ditzhuyzen",stat:"31/36"},
-    {id:"sl33",game:"pg2",side:"away",pos:"Defense",no:"10",name:"Bas Pellen",stat:"—"},
-    {id:"sl34",game:"pg2",side:"away",pos:"Defense",no:"50",name:"Casper Lastdrager",stat:"—"},
-    {id:"sl35",game:"pg2",side:"away",pos:"Defense",no:"83",name:"Joël Harms",stat:"—"},
-    {id:"sl36",game:"pg2",side:"away",pos:"Defense",no:"0",name:"Krištof Husár",stat:"—"},
-    {id:"sl37",game:"pg2",side:"away",pos:"Forwards",no:"17",name:"Roxy Fokker",stat:"—"},
-    {id:"sl38",game:"pg2",side:"away",pos:"Forwards",no:"22",name:"Kim Zwart",stat:"—"},
-    {id:"sl39",game:"pg2",side:"away",pos:"Forwards",no:"33",name:"Ruben Bralts",stat:"—"},
-    {id:"sl40",game:"pg2",side:"away",pos:"Forwards",no:"36",name:"Frank Lammers",stat:"—"},
-    {id:"sl41",game:"pg2",side:"away",pos:"Forwards",no:"40",name:"Matthias Kruit",stat:"—"},
-    {id:"sl42",game:"pg2",side:"away",pos:"Forwards",no:"52",name:"Roman Tyunkin",stat:"—"},
-    {id:"sl43",game:"pg2",side:"away",pos:"Forwards",no:"61",name:"Vito Böke",stat:"—"},
-    {id:"sl44",game:"pg3",side:"home",pos:"Goalies",no:"31",name:"Sean Lokerse",stat:"27/31"},
-    {id:"sl45",game:"pg3",side:"home",pos:"Defense",no:"2",name:"Kira Khalil",stat:"—"},
-    {id:"sl46",game:"pg3",side:"home",pos:"Defense",no:"18",name:"Paul Harms",stat:"—"},
-    {id:"sl47",game:"pg3",side:"home",pos:"Defense",no:"88",name:"Mark Tool",stat:"—"},
-    {id:"sl48",game:"pg3",side:"home",pos:"Defense",no:"0",name:"Sef Theunissen",stat:"—"},
-    {id:"sl49",game:"pg3",side:"home",pos:"Forwards",no:"21",name:"Kenzy Sanjaya",stat:"—"},
-    {id:"sl50",game:"pg3",side:"home",pos:"Forwards",no:"24",name:"Kylar de Boer",stat:"—"},
-    {id:"sl51",game:"pg3",side:"home",pos:"Forwards",no:"27",name:"Iris van Veldhuizen",stat:"—"},
-    {id:"sl52",game:"pg3",side:"home",pos:"Forwards",no:"58",name:"Roselieke Kuiken",stat:"—"},
-    {id:"sl53",game:"pg3",side:"home",pos:"Forwards",no:"75",name:"Andries-Jan van der Werff",stat:"—"},
-    {id:"sl54",game:"pg3",side:"home",pos:"Forwards",no:"77",name:"Wieland Nobel",stat:"—"},
-    {id:"sl55",game:"pg4",side:"away",pos:"Goalies",no:"48",name:"Tiemen English",stat:"DNP"},
-    {id:"sl56",game:"pg4",side:"away",pos:"Goalies",no:"45",name:"Branislav Javor",stat:"19/21"},
-    {id:"sl57",game:"pg4",side:"away",pos:"Defense",no:"7",name:"Eva Bramer",stat:"—"},
-    {id:"sl58",game:"pg4",side:"away",pos:"Defense",no:"19",name:"Samuel Pozdech",stat:"—"},
-    {id:"sl59",game:"pg4",side:"away",pos:"Defense",no:"66",name:"Benthe Evers",stat:"—"},
-    {id:"sl60",game:"pg4",side:"away",pos:"Defense",no:"97",name:"Emil Gravier",stat:"—"},
-    {id:"sl61",game:"pg4",side:"away",pos:"Forwards",no:"8",name:"Luca Patty",stat:"—"},
-    {id:"sl62",game:"pg4",side:"away",pos:"Forwards",no:"26",name:"Iris Kouwenberg",stat:"—"},
-    {id:"sl63",game:"pg4",side:"away",pos:"Forwards",no:"44",name:"Daniel Simon",stat:"—"},
-    {id:"sl64",game:"pg4",side:"away",pos:"Forwards",no:"68",name:"Charlotte van Mourik",stat:"—"},
-    {id:"sl65",game:"pg4",side:"away",pos:"Forwards",no:"71",name:"Sean Berkenpas",stat:"—"},
-    {id:"sl66",game:"pg5",side:"home",pos:"Goalies",no:"44",name:"Sylvio van Ditzhuyzen",stat:"28/31"},
-    {id:"sl67",game:"pg5",side:"home",pos:"Defense",no:"10",name:"Bas Pellen",stat:"—"},
-    {id:"sl68",game:"pg5",side:"home",pos:"Defense",no:"50",name:"Casper Lastdrager",stat:"—"},
-    {id:"sl69",game:"pg5",side:"home",pos:"Defense",no:"83",name:"Joël Harms",stat:"—"},
-    {id:"sl70",game:"pg5",side:"home",pos:"Defense",no:"0",name:"Krištof Husár",stat:"—"},
-    {id:"sl71",game:"pg5",side:"home",pos:"Forwards",no:"17",name:"Roxy Fokker",stat:"—"},
-    {id:"sl72",game:"pg5",side:"home",pos:"Forwards",no:"22",name:"Kim Zwart",stat:"—"},
-    {id:"sl73",game:"pg5",side:"home",pos:"Forwards",no:"33",name:"Ruben Bralts",stat:"—"},
-    {id:"sl74",game:"pg5",side:"home",pos:"Forwards",no:"36",name:"Frank Lammers",stat:"—"},
-    {id:"sl75",game:"pg5",side:"home",pos:"Forwards",no:"40",name:"Matthias Kruit",stat:"—"},
-    {id:"sl76",game:"pg5",side:"home",pos:"Forwards",no:"52",name:"Roman Tyunkin",stat:"—"},
-    {id:"sl77",game:"pg5",side:"home",pos:"Forwards",no:"61",name:"Vito Böke",stat:"—"}
-  ],
+  /* Game sheets: the club publishes them per game; js/live-games.js fills the list on every page
+     and game.html loads one js/sheets/<game>.js for its rows (tools/sync-games.js). Nothing is invented here. */
+  gamesheets:[],
+  sheetgoals:[],
+  sheetpens:[],
+  sheetlineup:[],
 
-  /* Division tables, rendered on games.html.
-     div is what groups the rows; "us" marks a Studs squad so the
-     table can show a gold dot against it.
-
-     PARTLY PLACEHOLDER. The teams are the club's real opponents
-     (see comps, below) and the two placings the club states
-     elsewhere on this site are correct: the Striking Stallions
-     won the 5th Division North, Slapping Studs 1 were second in
-     the 6th. Every other position, and every number in every
-     row, is invented to show the table and must be replaced from
-     the league's own results before launch. */
-  standings:[
-    {id:"sd01",div:"6th Division North",pos:"1",team:"Enschede Lions",gp:"14",w:"11",otw:"1",l:"2",gd:"+31",pts:"34",us:""},
-    {id:"sd02",div:"6th Division North",pos:"2",team:"Slapping Studs 1",gp:"14",w:"9",otw:"1",l:"4",gd:"+18",pts:"28",us:"yes"},
-    {id:"sd03",div:"6th Division North",pos:"3",team:"HELA Amsterdam",gp:"14",w:"8",otw:"0",l:"6",gd:"+7",pts:"24",us:""},
-    {id:"sd04",div:"6th Division North",pos:"4",team:"Blue Mountain Cougars Hoorn 3",gp:"14",w:"6",otw:"1",l:"7",gd:"-2",pts:"19",us:""},
-    {id:"sd05",div:"6th Division North",pos:"5",team:"OG Capitals Leeuwarden 6",gp:"14",w:"5",otw:"0",l:"9",gd:"-11",pts:"15",us:""},
-    {id:"sd06",div:"6th Division North",pos:"6",team:"Slapping Studs 2",gp:"14",w:"4",otw:"0",l:"10",gd:"-19",pts:"12",us:"yes"},
-    {id:"sd07",div:"6th Division North",pos:"7",team:"Zoetermeer Wild Panters",gp:"14",w:"2",otw:"1",l:"11",gd:"-24",pts:"8",us:""},
-
-    {id:"sd08",div:"5th Division North",pos:"1",team:"Striking Stallions",gp:"16",w:"13",otw:"1",l:"2",gd:"+38",pts:"40",us:"yes"},
-    {id:"sd09",div:"5th Division North",pos:"2",team:"Leiden Blues",gp:"16",w:"11",otw:"1",l:"4",gd:"+24",pts:"34",us:""},
-    {id:"sd10",div:"5th Division North",pos:"3",team:"Slapstick Flyers Heerenveen",gp:"16",w:"9",otw:"2",l:"5",gd:"+15",pts:"29",us:""},
-    {id:"sd11",div:"5th Division North",pos:"4",team:"Loki Amsterdam",gp:"16",w:"8",otw:"1",l:"7",gd:"+6",pts:"25",us:""},
-    {id:"sd12",div:"5th Division North",pos:"5",team:"Gijs Groningen 4",gp:"16",w:"6",otw:"1",l:"9",gd:"-4",pts:"19",us:""},
-    {id:"sd13",div:"5th Division North",pos:"6",team:"OG Capitals Leeuwarden 5",gp:"16",w:"5",otw:"1",l:"10",gd:"-13",pts:"16",us:""},
-    {id:"sd14",div:"5th Division North",pos:"7",team:"Blue Mountain Cougars Hoorn 2",gp:"16",w:"4",otw:"0",l:"12",gd:"-26",pts:"12",us:""},
-    {id:"sd15",div:"5th Division North",pos:"8",team:"Leiden Key Town Tigers",gp:"16",w:"2",otw:"1",l:"13",gd:"-40",pts:"8",us:""}
-  ],
+  /* Division tables: none. The leagues keep them, the club does not publish
+     them, and the old draft rows (invented numbers) are gone. The page
+     competitions.html shows each squad's own record from the game sheets. */
+  standings:[],
 
   /* The week's ice, rendered on training.html (gold strip + tickets).
 
@@ -451,10 +219,10 @@ window.Studs.seed = {
   /* body: a blank line starts a new paragraph; the first one is set large as
      the one-line answer. gold: the one competition that is the title. */
   comps:[
-    {id:"c1",title:"Fifth division North",gold:true,body:"The Striking Stallions won it: the first divisional title in the club's history.\n\nEight teams played the 2025–26 season, and the Stallions finished first with 40 points from 16 games and a goal difference of +38.\n\nThe deciding game went to the last period. Down 3–1 after two, the Stallions won it 4–3, in front of supporters who had travelled with the team.\n\nIt was not a one-horse race. Leiden Blues finished second with 34 points, six behind, and Slapstick Flyers Heerenveen third with 29, so the title was decided over the whole season and not in a single week.\n\nThe full table, with every team's wins, overtime wins, losses and goal difference, is further down this page."},
-    {id:"c2",title:"Sixth division North",body:"Two of our squads play here: Slapping Studs 1 and Slapping Studs 2.\n\nSeven teams make up the division: HELA Amsterdam, Blue Mountain Cougars Hoorn 3, OG Capitals Leeuwarden 6, Enschede Lions and Zoetermeer Wild Panters, plus the two Studs squads, who also meet each other.\n\nAt the moment Studs 1 are second with 28 points and Studs 2 sixth with 12.\n\nStuds 1 have won nine of their 14 games and one more in overtime, with a goal difference of +18. Studs 2 have won four. Enschede Lions lead the division with 34 points.\n\nBecause both squads are in the same division, they meet each other in competition. It is the one fixture nobody on either bench needs reminding about."},
-    {id:"c3",title:"NSK",body:"The Dutch Student Championship closes the season.\n\nIt is a two-day tournament, hosted by a different student ice hockey team each year, so the host changes every year.\n\nFor the Studs it has been the yearly highlight since 1987: against other student teams the levels are closer than in the regular league.\n\nThat suits a club where most members start in the Cadets and nobody is expected to arrive knowing how to play. The most recent NSK result in the archive is the final round in Tilburg in 2022–23, where Studs 1 finished fourth.\n\nLook for the dates and the host in the club calendar and in the announcements on the home page."},
-    {id:"c4",title:"Night tournament",body:"Our own tournament, played at the end of the season at IJsbaan Twente.\n\nHockey and a party, played into the night, on the ice where the club trains.\n\nIt is the one competition of the four that the club hosts itself.\n\nThe 2026 edition is on 26 April: ice from 20:00 until 04:00 the next morning. Sign-up opened on 2 March, announced by the Off-Ice Committee.\n\nThe night is photographed too: 312 photos from the 2026 edition are in the member albums."}
+    {id:"c1",title:"Fifth division North",gold:true,body:"The Striking Stallions won it in 2025–26: the first divisional title in the club's history.\n\nThe deciding game was 3–1 down, and the Stallions came back to win it 4–3."},
+    {id:"c2",title:"Sixth division North",body:"Studs 1 and Studs 2 play here, in the same division.\n\nIn 2025–26 Studs 1 finished second and Studs 2 sixth.\n\nBeing in one division means the two squads also play each other."},
+    {id:"c3",title:"NSK",body:"The Dutch student championship, played over two days at the end of the season.\n\nA different student team hosts it each year, and everybody competes for the massive trophy. For the Studs it is the yearly highlight: against other student teams the levels are closer than in the league.\n\nThe latest result in the archive is fourth place for Studs 1 in Tilburg, 2022–23."},
+    {id:"c4",title:"Night tournament",body:"Our own tournament at IJsbaan Twente: hockey and a party, played through the night.\n\nIt is the one competition the club hosts itself.\n\nThe 2026 edition was on 26 April, ice from 20:00 until 04:00. Its 312 photos are in the member albums."}
   ],
 
   /* vis: "public" | "member" | "coach"  — who may open it
@@ -470,12 +238,14 @@ window.Studs.seed = {
     {id:"al6",title:"Studs 2 vs. Enschede Lions",meta:"18 April 2026 · 96 photos",vis:"member",cat:"games",cover:"",photos:[]}
   ],
 
-  /* Real board, from slappingstuds.nl. Update after each AGM. */
+  /* Real board, from slappingstuds.nl/contact: the 45th (Lustrum) Board,
+     appointed 13 October 2026. Update after each AGM. */
   board:[
-    {id:"b1",name:"Anthony Mammoliti",role:"Chairman · Voorzitter",email:"voorzitter@slappingstuds.nl",why:"Write to the chairman about the club as a whole: where it is heading, partnerships with the university and the rink, complaints, or anything that does not fit another role."},
-    {id:"b2",name:"Roselieke Kuiken",role:"Secretary · Secretaris",email:"secretaris@slappingstuds.nl",why:"Write to the secretary about joining and membership: signing up, leaving the club, official letters and papers, and who to ask when you are not sure."},
-    {id:"b3",name:"Iris van Veldhuizen",role:"Treasurer · Penningmeester",email:"penningmeester@slappingstuds.nl",why:"Write to the treasurer about money: membership fees, payments and invoices, reimbursements, and sponsorship contributions."},
-    {id:"b4",name:"Danny van der Goot",role:"Game coordinator · Wedstrijdsecretaris",email:"wedstrijdsecretaris@slappingstuds.nl",why:"Write to the game coordinator about games and fixtures: match schedules, referees, tournaments, travel, and missing a game."}
+    {id:"b1",pid:"pl09",name:"Paul Harms",role:"Chairman · Voorzitter",email:"voorzitter@slappingstuds.nl",why:"Write to the chairman about the club as a whole: where it is heading, partnerships with the university and the rink, complaints, or anything that does not fit another role."},
+    {id:"b2",pid:"pl29",name:"Puck Heijstek",role:"Secretary · Secretaris",email:"secretaris@slappingstuds.nl",why:"Write to the secretary about joining and membership: signing up, leaving the club, official letters and papers, and who to ask when you are not sure."},
+    {id:"b3",pid:"pl10",name:"Samuel Pozdech",role:"Treasurer · Penningmeester",email:"penningmeester@slappingstuds.nl",why:"Write to the treasurer about money: membership fees, payments and invoices, reimbursements, and sponsorship contributions."},
+    {id:"b4",pid:"pl26",name:"Thomas Ryder-Hansen",role:"Game coordinator · Wedstrijdsecretaris",email:"wedstrijdsecretaris@slappingstuds.nl",why:"Write to the game coordinator about games and fixtures: match schedules, referees, tournaments, travel, and missing a game."},
+    {id:"b5",pid:"pl48",name:"Roman Tyunkin",role:"General board member · Algemeen bestuurslid",email:"bestuur@slappingstuds.nl",why:"Write to the board member at large about anything for the whole board: general questions, ideas and help with club events."}
   ],
 
   /* The scrolling timeline on history.html. renderTimeline() in
@@ -536,7 +306,7 @@ window.Studs.seed = {
   /* bump this number whenever the chapters below are rewritten: a browser that
      saved the old chapters (an edit in the console) swaps them for these once,
      see S.load in js/core.js */
-  chaptersRev:8,
+  chaptersRev:9,
   /* bump when the training times in sessions[] change: a browser that
      saved the old times takes these once, then they are the editor's again */
   sessionsRev:5,
@@ -558,14 +328,14 @@ window.Studs.seed = {
      statL:"founders, February 1982",
      log:"1982|Five students found the club, inside the Enschede Lions.\n1982|First league: Heerenveen, Leeuwarden, Groningen, Assen.\n1982|Friendlies against Eindhoven, Nijmegen and Rheine.",
      cap:"Ice hockey on an Amsterdam canal, January 1982. The winter the club was founded, the Netherlands played on frozen canals.",
-     img:"assets/nog-veel-mensen-op-het-ijs-ijshockey.jpg",
+     img:"assets/nog-veel-mensen-op-het-ijs-ijshockey.webp",
      credit:"Photo: Hans van Dijk / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:Nog_veel_mensen_op_het_ijs._IJshockey_op_Amsterdamse_grachten,_Bestanddeelnr_931-9165.jpg",
      shots:"1",
      media:"side"},
     {id:"c6",
      yr:"1987",
-     nav:"A league of their own",
+     nav:"Own league",
      kicker:"1987–1991",
      h:"A league\nof their own",
      lead:"Five years in, the student clubs got what they had been missing: a championship and a league of their own.",
@@ -575,7 +345,7 @@ window.Studs.seed = {
      statL:"members",
      log:"1987|The NSK and the NSHL begin; the league is set up with Hooking, Eindhoven.\n1987|The Bertus Workel night tournament, and yellow shirts from its sponsor.\n1992|Ten years old. The NSK is played in Enschede.",
      cap:"Stand-in picture: a match on the Leidseplein in Amsterdam, December 1985.",
-     img:"assets/ijshockeywedstrijd-op-het-leidseplein-te-amsterdam-tussen.jpg",
+     img:"assets/ijshockeywedstrijd-op-het-leidseplein-te-amsterdam-tussen.webp",
      credit:"Photo: Bart Molendijk / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:IJshockeywedstrijd_op_het_Leidseplein_te_Amsterdam_tussen_leden_van_college_van_,_Bestanddeelnr_933-5129.jpg",
      shots:"1",
@@ -592,14 +362,14 @@ window.Studs.seed = {
      statL:"members, give or take",
      log:"1992|Students may join the university's sports associations; about thirty members.\n1992|Training weekends in Assen and Leeuwarden.\n1992|Tournaments in the Czech Republic.\n1997|The first old-timers' team plays.",
      cap:"Stand-in picture: a match on the Leidseplein in Amsterdam, December 1985.",
-     img:"assets/ijshockeywedstrijd-op-het-leidseplein-te-amsterdam-tussen.jpg",
+     img:"assets/ijshockeywedstrijd-op-het-leidseplein-te-amsterdam-tussen.webp",
      credit:"Photo: Bart Molendijk / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:IJshockeywedstrijd_op_het_Leidseplein_te_Amsterdam_tussen_leden_van_college_van_,_Bestanddeelnr_933-5129.jpg",
      shots:"1",
      media:"side"},
     {id:"c7",
      yr:"1997",
-     nav:"A coach and foreigners",
+     nav:"New faces",
      kicker:"1997–2001",
      h:"A coach,\nand new faces",
      lead:"Marko Strijland took over as coach, and the first players from abroad joined the squad.",
@@ -609,7 +379,7 @@ window.Studs.seed = {
      statL:"NSK finals in a row, 1998–2001",
      log:"1997|Marko Strijland becomes coach; the first foreign players join.\n1998|The first of four NSK finals in a row.\n1999|NSK champions.\n2001|The fourth final. Camps in Náchod, Czech Republic.",
      cap:"Stand-in picture: the campus of the Technische Hogeschool Twente in 1964.",
-     img:"assets/technische-hogeschool-twente-en-de-campus-interieur.jpg",
+     img:"assets/technische-hogeschool-twente-en-de-campus-interieur.webp",
      credit:"Photo: Joop van Bilsen / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:Technische_Hogeschool_Twente_en_de_campus_(interieur),_Bestanddeelnr_916-7797.jpg",
      shots:"1",
@@ -626,7 +396,7 @@ window.Studs.seed = {
      statL:"members, a record",
      log:"2002|About fifty members; recruitment paused for lack of ice.\n2002|Subsidies from the University of Twente.\n2002|From the Ton Menken hall to a new, shared rink.\n2007|The fifth lustrum: twenty-five years.",
      cap:"The campus of the Technische Hogeschool Twente in 1964. The school became the University of Twente in 1986.",
-     img:"assets/technische-hogeschool-twente-en-de-campus-interieur.jpg",
+     img:"assets/technische-hogeschool-twente-en-de-campus-interieur.webp",
      credit:"Photo: Joop van Bilsen / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:Technische_Hogeschool_Twente_en_de_campus_(interieur),_Bestanddeelnr_916-7797.jpg",
      shots:"1",
@@ -643,14 +413,14 @@ window.Studs.seed = {
      statL:"teams, from 2010",
      log:"2007|Timo Benthem becomes an honorary member.\n2007|Arie Aantjes dies, 7 April.\n2008|Mark Poeteray dies, 8 May.\n2010|A second team enters competition.",
      cap:"Inside IJsbaan Twente with the roof lifted off: the 400-metre oval and, in its middle, the 30 by 60 metre rink. A model drawn for this page from the map.",
-     img:"assets/ijsbaan-twente-inside.jpg",
+     img:"assets/ijsbaan-twente-inside.webp",
      credit:"Map data © OpenStreetMap contributors",
      creditUrl:"https://www.openstreetmap.org/copyright",
      shots:"1",
      media:"side"},
     {id:"c9",
      yr:"2012",
-     nav:"The unwritten years",
+     nav:"Unwritten",
      kicker:"2012–2016",
      h:"The years\nnobody wrote down",
      lead:"Timo's history stops in 2007. From there on, the club's story lives in memory and in team photos.",
@@ -660,7 +430,7 @@ window.Studs.seed = {
      statL:"seasons still to be written",
      log:"2007|The written history stops.\n2026|This chapter waits for photographs and stories.",
      cap:"Stand-in picture: ice hockey on an Amsterdam canal, January 1982.",
-     img:"assets/nog-veel-mensen-op-het-ijs-ijshockey.jpg",
+     img:"assets/nog-veel-mensen-op-het-ijs-ijshockey.webp",
      credit:"Photo: Hans van Dijk / Anefo, CC0",
      creditUrl:"https://commons.wikimedia.org/wiki/File:Nog_veel_mensen_op_het_ijs._IJshockey_op_Amsterdamse_grachten,_Bestanddeelnr_931-9165.jpg",
      shots:"1",
@@ -693,7 +463,7 @@ window.Studs.seed = {
      statL:"the decider, 2025/26",
      log:"2026|The Striking Stallions win the 5th division North.\n2026|Studs 1 second, Studs 2 sixth.\n2026|About 59 players in four squads.",
      cap:"IJsbaan Twente in Enschede, the club's home rink, with its car parks, ponds and woods. A model drawn for this page from the map.",
-     img:"assets/ijsbaan-twente-model.jpg",
+     img:"assets/ijsbaan-twente-model.webp",
      credit:"Map data © OpenStreetMap contributors",
      creditUrl:"https://www.openstreetmap.org/copyright",
      shots:"1",
@@ -742,22 +512,9 @@ window.Studs.seed = {
     {id:"st4",n:"Step 4",title:"Get your own gear",body:"Once you're staying, you'll want your own skates and protection. We'll tell you what to buy first, what to buy second, and what to borrow for another season."}
   ],
 
-  /* PLACEHOLDER below 2025–26 — invented to show the layout. */
-  archive:[
-    {id:"a1",season:"2025–26",posts:"18",highlight:"Stallions champions, 5th div. North",tags:"result · season report · event"},
-    {id:"a2",season:"2024–25",posts:"23",highlight:"Night tournament returns",tags:"event · rookies"},
-    {id:"a3",season:"2023–24",posts:"19",highlight:"Third team enters competition",tags:"club · competition"},
-    {id:"a4",season:"2022–23",posts:"21",highlight:"NSK hosted in Enschede",tags:"nsk · event"}
-  ],
+  /* The season archive is counted from pastgames + games in views.js. */
+  archive:[],
 
-  /* Membership applications submitted through join.html. The board
-     reviews them in the admin console. Seeded with one example
-     so the review queue is not empty on a first look. */
-  signups:[
-    {id:"su1",name:"Example applicant",email:"example@student.utwente.nl",study:"UT student",
-     experience:"Never played",session:"Intro practice · 11 October",note:"Can I borrow skates in size 46?",
-     date:"03 September 2026",status:"new"}
-  ],
 
   /* ---------------- member area (account.html) -----------------
      SAMPLE DATA for the three demo accounts in js/auth.js (u1 the
@@ -770,11 +527,11 @@ window.Studs.seed = {
 
   /* One row per account: what the member set on their profile.
      avatar = traits for js/avatar.js; empty keys fall back to the
-     generated face. photo / roster: "yes" | "no". */
+     generated face. photo: "yes" | "no". */
   profiles:[
-    {id:"u1",shirt:"M",emergency:"",photo:"yes",roster:"yes",avatar:{}},
-    {id:"u2",shirt:"L",emergency:"Marieke Bakker (partner)",photo:"yes",roster:"yes",avatar:{}},
-    {id:"u3",shirt:"S",emergency:"",photo:"no",roster:"yes",avatar:{}}
+    {id:"u1",shirt:"M",emergency:"",photo:"yes",avatar:{}},
+    {id:"u2",shirt:"L",emergency:"Marieke Bakker (partner)",photo:"yes",avatar:{}},
+    {id:"u3",shirt:"S",emergency:"",photo:"no",avatar:{}}
   ],
 
   /* Training replies. status: "in" | "out". No row = no reply yet. */

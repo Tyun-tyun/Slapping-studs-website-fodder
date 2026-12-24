@@ -210,4 +210,5 @@ async function main(){
   console.log("Scopes: "+Object.keys(ordered).length+" · current season "+current+": "+
     (cur ? cur.players.length+" skaters, "+cur.games+" games" : "not found"));
 }
-main().catch(e => { console.error(e); process.exit(1); });
+main().then(() => require("./stamp.js")())   /* new data, new ?v= on the pages */
+  .catch(e => { console.error(e); process.exit(1); });
